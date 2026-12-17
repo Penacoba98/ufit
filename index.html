@@ -390,6 +390,37 @@ footer.band{padding-bottom:110px!important}
 .tile b{font-size:17px;line-height:1.2}.tile span{font-size:13px;color:#a9b2e8;line-height:1.3}
 .tile.big{grid-column:1/-1;background:var(--grad);color:#060c4a;border:0;flex-direction:row;align-items:center;min-height:0;padding:18px}
 .tile.big svg{color:#060c4a;width:38px;height:38px}.tile.big span{color:#3a2a00}
+/* Ajustes para que nada se salga de la pantalla del móvil */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+h1,h2,h3,.tile b,.pcard b{overflow-wrap:break-word}
+input,select,textarea,button{max-width:100%}
+.ov{z-index:95;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.vbox{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));box-sizing:border-box}
+#pl{z-index:96;padding-top:env(safe-area-inset-top);overflow:hidden}
+#pl .ptop{padding:10px 0}
+#plMain{overflow-y:auto;overscroll-behavior:contain}
+#pl .pctl{padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visibility:hidden}
+@media(max-width:760px){
+ #pl .ptop b{font-size:24px}
+ .pclock{width:min(30vh,58vw)}
+ #plSec{font-size:clamp(56px,11vh,110px)}
+ .pinfo h2{font-size:clamp(22px,6.4vw,30px)}
+ .pfig{width:min(100%,240px);max-height:22vh;aspect-ratio:4/3}
+ .pc{padding:0 14px;font-size:16px}.pc.big{min-width:120px;min-height:54px;font-size:20px}
+}
+@media(max-height:640px) and (max-width:760px){.pfig{display:none}.pclock{width:min(26vh,50vw)}}
+.days{flex-wrap:wrap;overflow-x:visible}
+.days button{padding:0 12px}
+@media(max-width:420px){
+ .band{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .panel{padding:16px}
+ .abar .tit{font-size:15px}
+ #vh h2{font-size:23px}
+ .tile{padding:14px 12px;min-height:108px}.tile b{font-size:15.5px}
+}
+@media(max-width:340px){.tiles{gap:8px}.tile span{display:none}.tile{min-height:84px}.abar .logo{font-size:22px}.abar .ham{width:42px;height:42px}}
 /* Barra inferior */
 #barra{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);background:#0a1260;border-top:2px solid #1f3bff;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 #barra a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:#a9b2e8;text-decoration:none;font-size:12.5px;font-weight:800;border-radius:14px;min-height:52px;box-sizing:border-box}
