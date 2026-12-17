@@ -343,6 +343,59 @@ footer.band{color:var(--muted)}
 .prow .go{width:auto;flex:1 1 260px}
 .prow .ghost{min-height:48px}
 #tris[hidden]{display:none}
+/* ===== Pantallas con menú (app) ===== */
+header.band{position:sticky;top:0;z-index:40;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))!important;box-shadow:0 6px 24px -10px rgba(31,59,255,.6)}
+header .top{display:none}
+.abar{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto}
+.abar .ham{width:46px;height:46px;flex:none;border-radius:14px;border:1.5px solid #24308f;background:#0e1866;color:#fff;display:grid;place-items:center;cursor:pointer}
+.abar .ham svg{width:24px;height:24px}
+.abar .logo{font-size:26px;font-weight:900;letter-spacing:-.5px;text-decoration:none;color:#fff;line-height:1}
+.abar .logo .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abar .tit{margin:0 0 0 4px;font-size:17px;font-weight:800;color:#a9b2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+main{margin-top:0!important}
+main.band{padding-top:18px!important;padding-bottom:110px!important}
+#ve .grid,#vn .grid{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto}
+#ve>.in,#vn>.in,#vc>.in,#vh>.in{max-width:820px;margin-inline:auto}
+#progs>.seg:first-child,#nOut>nav.seg{display:none}
+body:not([data-s=inicio]) footer.band{display:none}
+#retoBar{display:none}
+@media(max-width:860px){body[data-s=compite] #rDet{display:none}body[data-s=reto] #vc .chead,body[data-s=reto] .cgrid>section:first-child{display:none}body[data-s=reto] #retoBar{display:flex}}
+footer.band{padding-bottom:110px!important}
+.sesbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sesbar a{color:#fff;font-weight:800;text-decoration:none;border:1.5px solid #24308f;border-radius:999px;padding:9px 16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+/* Menú lateral */
+#menu{position:fixed;inset:0;z-index:90;visibility:hidden}
+#menu.abierto{visibility:visible}
+#menu .velo{position:absolute;inset:0;background:rgba(2,7,49,.7);opacity:0;transition:opacity .2s}
+#menu.abierto .velo{opacity:1}
+#menu .caja{position:absolute;top:0;bottom:0;left:0;width:min(86vw,340px);background:#0a1260;border-right:2px solid #1f3bff;transform:translateX(-100%);transition:transform .22s ease;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+#menu.abierto .caja{transform:none}
+@media (prefers-reduced-motion:reduce){#menu .caja,#menu .velo{transition:none}}
+#menu .mcab{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#menu .mcab b{font-size:28px;font-weight:900}#menu .mcab b .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu .cerrar{width:44px;height:44px;border-radius:12px;border:1.5px solid #24308f;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+#menu h3{margin:14px 8px 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:#a9b2e8}
+#menu a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:16.5px;min-height:48px;box-sizing:border-box}
+#menu a svg,.tile svg,#barra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#menu a[aria-current=page]{background:var(--grad);color:#060c4a}
+#menu a:not([aria-current=page]):hover{background:#0e1866}
+#menuCuenta{margin-top:auto;padding:14px 8px 0;border-top:1px solid #24308f}
+#menuCuenta .ucab{margin-top:0}
+/* Inicio */
+#vh h2{margin:0 0 4px;font-size:26px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:8px;padding:16px 14px;border-radius:18px;background:#0e1866;border:1.5px solid #24308f;color:#fff;text-decoration:none;min-height:120px;box-sizing:border-box}
+.tile svg{width:30px;height:30px;color:#ffa000}
+.tile b{font-size:17px;line-height:1.2}.tile span{font-size:13px;color:#a9b2e8;line-height:1.3}
+.tile.big{grid-column:1/-1;background:var(--grad);color:#060c4a;border:0;flex-direction:row;align-items:center;min-height:0;padding:18px}
+.tile.big svg{color:#060c4a;width:38px;height:38px}.tile.big span{color:#3a2a00}
+/* Barra inferior */
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);background:#0a1260;border-top:2px solid #1f3bff;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+#barra a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:#a9b2e8;text-decoration:none;font-size:12.5px;font-weight:800;border-radius:14px;min-height:52px;box-sizing:border-box}
+#barra a[aria-current=page]{color:#ffa000}
+#barra a[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(255,160,0,.6))}
+
 @media(max-width:600px){
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .pcard{padding:12px;gap:3px;border-radius:12px}
@@ -384,9 +437,171 @@ footer.band{color:var(--muted)}
 .ses .sw{margin-top:10px}
 .zon .ses li{font-size:15px}
 </style>
+<script>window.UFIT_API="https://ufit-api.onrender.com";</script>
+<script>/* Cuentas de Ufit: página de inicio (entrar / crear cuenta) y conexión de Compite con el servidor.
+   Se carga ANTES que la página, en la app del móvil y en el enlace fijo. Necesita window.UFIT_API.
+   Ofrece a la página el mismo window.claude.use('db' | 'user' | 'assets') que tiene en Claude. */
+(function(){
+  var API=window.UFIT_API;
+  if(!API)return;
+  window.UFIT_BLOB=API+'/videos/';
+  var TK='ufit-sesion',INV='ufit-invitado';
+  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+  var recargar=function(hash){
+    if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify({t:'reload',hash:hash||null}));return}
+    if(hash)location.hash=hash;location.reload();
+  };
+  function req(m,path,body,form,espera){
+    var h={},t=ls.get(TK);if(t)h.Authorization='Bearer '+t;
+    if(body&&!form){h['Content-Type']='application/json';body=JSON.stringify(body)}
+    var ctl=window.AbortController?new AbortController():null,to=ctl?setTimeout(function(){ctl.abort()},espera||70000):0;
+    return fetch(API+path,{method:m,headers:h,body:body,signal:ctl&&ctl.signal}).then(function(r){
+      clearTimeout(to);
+      if(r.status===401&&t)ls.del(TK);
+      if(!r.ok)return r.json().catch(function(){return{}}).then(function(d){var x=d&&d.detail;var e=new Error(typeof x==='string'?x:Array.isArray(x)?'Revisa los datos: '+(x[0]&&x[0].msg||''):'Error del servidor ('+r.status+')');e.http=r.status;throw e});
+      return r.status===204?null:r.json();
+    },function(e){clearTimeout(to);var x=new Error('sin-conexion');x.red=true;throw x});
+  }
+
+  /* ---------- Sesión ---------- */
+  var yo=null;
+  var yoP=ls.get(TK)?req('GET','/yo').then(function(u){yo=u;return u},function(e){if(e.red)return 'red';return null}):Promise.resolve(null);
+
+  /* ---------- window.claude para Compite ---------- */
+  var vig=[];
+  var db={
+    collection:function(col){return{onSnapshot:function(ok,ko){
+      var v=-1,parar=false,timer=null;
+      var tick=function(){clearTimeout(timer);if(parar)return;
+        req('GET','/col/'+col+'?v='+v).then(function(r){if(r.docs){v=r.version;ok({docs:r.docs.map(function(d){return{id:d.id,data:function(){return d.data}}})})}})
+          .catch(function(e){if(v<0&&ko)ko(e)}).then(function(){timer=setTimeout(tick,v<0?5000:8000)});
+      };
+      vig.push(tick);tick();return function(){parar=true;clearTimeout(timer)};
+    }}},
+    doc:function(path){var p=path.split('/');return{set:function(data){return req('PUT','/doc/'+p[0]+'/'+encodeURIComponent(p[1]),data).then(function(){vig.forEach(function(f){f()})})}}}
+  };
+  var user={
+    id:function(){return yoP.then(function(){return yo?yo.id:null})},
+    canEdit:function(){return yoP.then(function(){return!!(yo&&yo.juez)})},
+    profiles:function(ids){return ids.length?req('GET','/perfiles?ids='+ids.map(encodeURIComponent).join(',')):Promise.resolve({})}
+  };
+  var assets={upload:function(file){var fd=new FormData();fd.append('video',file,file.name||'video.mp4');return req('POST','/videos',fd,true,180000)}};
+  try{Object.defineProperty(window,'claude',{value:{use:function(n){return Promise.resolve(n==='db'?db:n==='user'?user:n==='assets'?assets:null)}},configurable:true})}catch(e){}
+
+  /* ---------- Estilos ---------- */
+  var css=''
+   +'#uIni{position:fixed;inset:0;z-index:100;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#0a1260 0%,#060c4a 45%,#020731 100%);color:#fff;font-family:Nunito,"Varela Round","Segoe UI",system-ui,sans-serif;padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}'
+   +'#uIni .uc{max-width:420px;margin:0 auto;display:grid;gap:16px}'
+   +'#uIni .ulogo{display:grid;justify-items:center;gap:6px;margin:12px 0 6px;text-align:center}'
+   +'#uIni .ulogo svg{width:92px;height:92px;filter:drop-shadow(0 10px 18px rgba(0,0,22,.55))}'
+   +'#uIni h1{margin:0;font-size:48px;font-weight:900;letter-spacing:-1px;line-height:1}'
+   +'#uIni h1 .u{background:linear-gradient(160deg,#ffe100,#ffa000 50%,#ff4d00);-webkit-background-clip:text;background-clip:text;color:transparent}'
+   +'#uIni .lema{margin:0;color:#a9b2e8;font-size:16px}'
+   +'#uIni form{background:#0e1866;border:1.5px solid #1f3bff;border-radius:22px;padding:20px;display:grid;gap:14px;box-shadow:0 14px 40px -12px rgba(31,59,255,.5)}'
+   +'#uIni h2{margin:0;font-size:22px;font-weight:900}'
+   +'#uIni .ut{display:flex;gap:4px;background:#060c4a;border:1px solid #24308f;border-radius:999px;padding:4px}'
+   +'#uIni .ut button{flex:1;border:0;background:transparent;color:#a9b2e8;font:inherit;font-weight:800;min-height:42px;border-radius:999px;cursor:pointer}'
+   +'#uIni .ut button[aria-pressed=true]{background:linear-gradient(160deg,#ffe100,#ffa000 50%,#ff4d00);color:#060c4a}'
+   +'#uIni label{display:grid;gap:6px;font-weight:800;font-size:15px}'
+   +'#uIni .campo{position:relative}'
+   +'#uIni input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid #24308f;background:#060c4a;color:#fff;min-height:48px}'
+   +'#uIni input:focus-visible{outline:2px solid #ffd400;outline-offset:1px}'
+   +'#uIni .ojo{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a9b2e8;font:inherit;font-size:14px;font-weight:800;min-height:40px;padding:0 10px;cursor:pointer}'
+   +'#uIni .ayuda{margin:0;color:#a9b2e8;font-size:13.5px;font-weight:600}'
+   +'#uIni .err{margin:0;color:#ff8f8f;font-weight:800;min-height:1.2em}'
+   +'#uIni .go2{border:0;border-radius:999px;min-height:52px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;background:linear-gradient(160deg,#ffe100,#ffa000 50%,#ff4d00);color:#060c4a;box-shadow:0 8px 24px -8px rgba(255,120,0,.7)}'
+   +'#uIni .go2:disabled{opacity:.6}'
+   +'#uIni .sec{border:1.5px solid #24308f;border-radius:999px;min-height:46px;font:inherit;font-weight:800;background:transparent;color:#fff;cursor:pointer;padding:0 16px}'
+   +'#uIni .aviso{background:rgba(255,138,0,.14);border:1px solid rgba(255,138,0,.45);border-radius:14px;padding:12px 14px;font-size:14.5px;display:grid;gap:10px}'
+   +'#uIni .pie{text-align:center;color:#a9b2e8;font-size:13px;margin:0}'
+   +'.ucab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:#a9b2e8}.ucab b{color:#fff}'
+   +'.ucab button,.ucta button{font:inherit;font-weight:800;border-radius:999px;cursor:pointer;min-height:36px;padding:0 14px;border:1.5px solid #24308f;background:transparent;color:#fff}'
+   +'.ucab .ue,.ucta .ue{background:linear-gradient(160deg,#ffe100,#ffa000 50%,#ff4d00);color:#060c4a;border:0}'
+   +'.ucta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:15px;color:#a9b2e8}.ucta b{color:#fff}';
+  var PESA='<svg viewBox="200 260 620 620" aria-hidden="true"><defs><linearGradient id="uG" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffe100"/><stop offset=".55" stop-color="#ffa000"/><stop offset="1" stop-color="#ff4d00"/></linearGradient></defs><path d="M338 560 V352 Q338 286 404 286 H620 Q686 286 686 352 V560" fill="none" stroke="url(#uG)" stroke-width="72" stroke-linejoin="round"/><path d="M362 846 A252 252 0 1 1 662 846 Z" fill="url(#uG)"/><text x="512" y="740" text-anchor="middle" font-family="Nunito,Segoe UI,Arial,sans-serif" font-size="270" font-weight="900" fill="#060c4a">U</text></svg>';
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  /* ---------- Página de inicio ---------- */
+  var modo='entrar',ini=null,datosForm={};
+  function pintarInicio(estado){
+    if(!ini){ini=document.createElement('div');ini.id='uIni';ini.setAttribute('role','dialog');ini.setAttribute('aria-modal','true');ini.setAttribute('aria-labelledby','uIniT');document.body.appendChild(ini);document.documentElement.style.overflow='hidden'}
+    var reg=modo==='registro';
+    ini.innerHTML='<div class="uc"><div class="ulogo">'+PESA+'<h1 id="uIniT"><span class="u">U</span>fit</h1><p class="lema">Tu entrenador personal en el bolsillo</p></div>'
+     +(estado==='red'?'<div class="aviso" role="alert"><span><b>No podemos conectar con el servidor de Ufit.</b> Si es la primera visita del día puede tardar hasta un minuto en despertar.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" data-a="reintentar">Reintentar</button><button type="button" class="sec" data-a="invitado">Entrar sin cuenta</button></div></div>':'')
+     +'<form novalidate><div class="ut" role="group" aria-label="Entrar o crear cuenta"><button type="button" data-m="entrar" aria-pressed="'+!reg+'">Entrar</button><button type="button" data-m="registro" aria-pressed="'+reg+'">Crear cuenta</button></div>'
+     +'<h2>'+(reg?'Crea tu cuenta':'Entra en tu cuenta')+'</h2>'
+     +(reg?'<label>Nombre o apodo<input name="nombre" autocomplete="nickname" maxlength="30" required value="'+esc(datosForm.nombre||'')+'"></label><p class="ayuda" style="margin-top:-8px">Es lo que verá el resto en la clasificación de Compite.</p>':'')
+     +'<label>Correo electrónico<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required value="'+esc(datosForm.email||'')+'"></label>'
+     +'<label>Contraseña<span class="campo"><input name="clave" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" required style="padding-right:84px"><button type="button" class="ojo" data-a="ojo" aria-label="Mostrar la contraseña">Mostrar</button></span></label>'
+     +(reg?'<p class="ayuda" style="margin-top:-8px">Mínimo 8 caracteres.</p><label>Repite la contraseña<input name="clave2" type="password" autocomplete="new-password" required></label>':'')
+     +'<p class="err" role="alert"></p><button class="go2" type="submit">'+(reg?'Crear cuenta y empezar':'Entrar')+'</button>'
+     +(reg?'<p class="ayuda">Tus entrenos y tu dieta se guardan en tu móvil. En el servidor solo guardamos tu nombre, tu correo y lo que subas a Compite. Puedes borrar tu cuenta cuando quieras.</p>':'')
+     +'</form><p class="pie">'+(reg?'¿Ya tienes cuenta? Pulsa «Entrar».':'¿Primera vez en Ufit? Pulsa «Crear cuenta».')+'</p></div>';
+    var f=ini.querySelector('form');
+    f.onsubmit=function(ev){ev.preventDefault();enviar(f)};
+    ini.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
+      if(b.dataset.m){guardaForm(f);modo=b.dataset.m;pintarInicio(estado);return}
+      if(b.dataset.a==='ojo'){var i=f.querySelector('[name=clave]'),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Mostrar';b.setAttribute('aria-label',v?'Ocultar la contraseña':'Mostrar la contraseña');return}
+      if(b.dataset.a==='reintentar'){b.disabled=true;b.textContent='Conectando…';req('GET','/salud',null,false,70000).then(function(){pintarInicio()},function(){b.disabled=false;b.textContent='Reintentar'});return}
+      if(b.dataset.a==='invitado'){ls.set(INV,'1');cerrarInicio();return}
+    };
+    var primero=f.querySelector('input:not([value]),input[value=""]')||f.querySelector('input');if(primero)setTimeout(function(){primero.focus()},50);
+  }
+  function guardaForm(f){[].forEach.call(f.querySelectorAll('input[name=nombre],input[name=email]'),function(i){datosForm[i.name]=i.value})}
+  function cerrarInicio(){if(ini){ini.remove();ini=null;document.documentElement.style.overflow=''}}
+  function enviar(f){
+    var e=f.querySelector('.err'),b=f.querySelector('.go2'),d={};
+    [].forEach.call(f.querySelectorAll('input'),function(i){d[i.name]=i.name.indexOf('clave')===0?i.value:i.value.trim()});
+    var reg=modo==='registro',mal=function(t,n){e.textContent=t;var i=n&&f.querySelector('[name='+n+']');if(i)i.focus()};
+    if(reg&&d.nombre.length<2)return mal('Escribe tu nombre o apodo.','nombre');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))return mal('Escribe un correo válido.','email');
+    if(!d.clave)return mal('Escribe tu contraseña.','clave');
+    if(reg&&d.clave.length<8)return mal('La contraseña necesita al menos 8 caracteres.','clave');
+    if(reg&&d.clave!==d.clave2)return mal('Las dos contraseñas no coinciden.','clave2');
+    delete d.clave2;
+    b.disabled=true;e.textContent='';b.textContent=reg?'Creando tu cuenta…':'Entrando…';
+    req('POST',reg?'/auth/registro':'/auth/entrar',d).then(function(r){ls.set(TK,r.token);ls.del(INV);recargar()},
+      function(x){b.disabled=false;b.textContent=reg?'Crear cuenta y empezar':'Entrar';
+        e.textContent=x.red?'No podemos conectar con el servidor de Ufit. Inténtalo de nuevo en un momento.':x.message});
+  }
+  window.ufitLogin=function(){modo='entrar';pintarInicio()};
+
+  /* ---------- Al cargar: inicio o barra de cuenta ---------- */
+  document.addEventListener('DOMContentLoaded',function(){
+    var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+    yoP.then(function(r){
+      if(!yo&&!ls.get(INV)){
+        if(r==='red'){pintarInicio('red');return}
+        // Sin sesión: comprobamos que el servidor responde antes de pedir la cuenta.
+        req('GET','/salud',null,false,70000).then(function(){pintarInicio()},function(){pintarInicio('red')});
+      }
+      var cab=document.getElementById('menuCuenta')||document.querySelector('header .in, header');
+      if(cab){var bar=document.createElement('div');bar.className='ucab';
+        bar.innerHTML=yo?'<span>Hola, <b></b>'+(yo.juez?' · juez':'')+'</span><button type="button" data-a="salir">Salir</button>':'<span>Estás usando Ufit sin cuenta.</span><button type="button" class="ue" data-a="entrar">Entrar o crear cuenta</button>';
+        if(yo)bar.querySelector('b').textContent=yo.nombre;cab.appendChild(bar);
+        bar.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
+          if(b.dataset.a==='entrar'){ls.del(INV);modo='entrar';pintarInicio()}
+          if(b.dataset.a==='salir'&&confirm('¿Salir de tu cuenta? Tus entrenos y tu dieta siguen guardados en este móvil.')){ls.del(TK);recargar()}
+        };
+      }
+      var vc=document.querySelector('#vc .chead');
+      if(vc){var cb=document.createElement('div');cb.className='ucta';
+        cb.innerHTML=yo?'<span>Compites como <b></b></span><button type="button" data-a="borrar">Borrar mi cuenta</button>':'<span>Para subir tus marcas necesitas una cuenta.</span><button type="button" class="ue" data-a="entrar">Entrar o crear cuenta</button>';
+        if(yo)cb.querySelector('b').textContent=yo.nombre;vc.appendChild(cb);
+        cb.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
+          if(b.dataset.a==='entrar'){ls.del(INV);modo='entrar';pintarInicio()}
+          if(b.dataset.a==='borrar'&&confirm('¿Borrar tu cuenta de Ufit? Se borran tus marcas y tus vídeos de Compite. No se puede deshacer.'))
+            req('DELETE','/yo').then(function(){ls.del(TK);recargar('#compite')},function(e){alert(e.red?'No hay conexión con el servidor.':e.message)});
+        };
+      }
+    });
+  });
+})();
+</script>
 </head>
 <body>
 <header class="band">
+<div class="abar"><button type="button" class="ham" id="ham" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#inicio" aria-label="Ufit, inicio"><span class="u">U</span>fit</a><p class="tit" id="aTit" aria-live="polite"></p></div>
   <div class="in top">
     <div>
       <h1><span class="u">U</span><span class="d">fit</span></h1>
@@ -400,8 +615,11 @@ footer.band{color:var(--muted)}
   </div>
 </header>
 
-<main class="band" style="padding-top:0">
-<div class="in" style="margin-bottom:24px"><section class="panel" id="progs" aria-live="polite"></section></div>
+<div id="menu" aria-hidden="true"><div class="velo" data-cerrar></div><nav class="caja" aria-label="Menú de Ufit"><div class="mcab"><b><span class="u">U</span>fit</b><button type="button" class="cerrar" data-cerrar aria-label="Cerrar el menú">✕</button></div><a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><h3>Entrenar</h3><a href="#entrena" data-k="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar hoy</a><a href="#sesion" data-k="sesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Mi sesión</a><a href="#programas" data-k="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas por objetivo</a><a href="#carreras" data-k="carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Preparar una carrera</a><h3>Competir</h3><a href="#compite" data-k="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><h3>Nutrición</h3><a href="#ndatos" data-k="ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mis datos</a><a href="#dieta" data-k="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Mi dieta</a><a href="#compra" data-k="compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Lista de la compra</a><a href="#supl" data-k="supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg>Suplementación</a><div id="menuCuenta"></div></nav></div>
+<nav id="barra" aria-label="Secciones principales"><a href="#inicio" data-g="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#entrena" data-g="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrena</a><a href="#compite" data-g="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><a href="#dieta" data-g="nutricion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Nutrición</a></nav>
+<main id="vh" class="band" hidden><div class="in"><h2>Hola, ¿qué hacemos hoy?</h2><p class="hint" style="margin:0">Elige a dónde ir. También tienes todo en el menú ☰.</p><div class="tiles"><a class="tile big" href="#entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><div><b style="display:block;font-size:19px">Empezar a entrenar</b><span>Tiempo, lugar y material: lo montamos por ti</span></div></a><a class="tile" href="#programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Programas</b><span>Planes de varias semanas</span></a><a class="tile" href="#carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>Preparar carrera</b><span>10k, maratón, Hyrox, triatlón</span></a><a class="tile" href="#compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><b>Compite</b><span>Retos con vídeo y clasificación</span></a><a class="tile" href="#dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg><b>Mi dieta</b><span>Menú según tus datos</span></a><a class="tile" href="#compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><b>Lista de la compra</b><span>Con tu presupuesto</span></a><a class="tile" href="#supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg><b>Suplementación</b><span>Según tu objetivo</span></a><a class="tile" href="#ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>Mis datos</b><span>Peso, alergias y salud</span></a></div></div></main>
+<main id="ve" class="band" style="padding-top:0">
+<div class="in" style="margin-bottom:24px" id="pgw"><section class="panel" id="progs" aria-live="polite"></section></div>
 <div class="in grid">
   <form class="panel" id="f" autocomplete="off">
     <fieldset>
@@ -467,7 +685,7 @@ footer.band{color:var(--muted)}
     <button class="go" type="submit" id="gen">Crear mi entrenamiento</button>
   </form>
 
-  <section class="panel" id="out" aria-live="polite"></section>
+  <div id="sesW"><div class="sesbar"><a href="#entrena">← Cambiar opciones</a></div><section class="panel" id="out" aria-live="polite"></section></div>
 </div>
 </main>
 <main id="vc" class="band" style="padding-top:0" hidden>
@@ -490,6 +708,7 @@ footer.band{color:var(--muted)}
       <div class="chips" id="cGroups"></div>
       <ul id="rList" class="rlist"></ul>
     </section>
+    <div class="sesbar" id="retoBar"><a href="#compite">← Todos los retos</a></div>
     <section class="panel" id="rDet" aria-live="polite"></section>
   </div>
 </div>
@@ -1207,7 +1426,7 @@ f.addEventListener('change',ev=>{
   if(t.id==='pg'&&t.checked){$('m-maq').disabled=false;$('m-maq').checked=true;$('m-nada').checked=false}
   sync();
 });
-f.addEventListener('submit',ev=>{ev.preventDefault();build(null);out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+f.addEventListener('submit',ev=>{ev.preventDefault();build(null);irSesion()});
 
 /* Guardar ajustes y rutina en este navegador */
 const KEY='ufitness-v1';
@@ -1288,7 +1507,7 @@ pg.addEventListener('click',ev=>{
     const A=PROGS.find(x=>x.id===PR.act.id),n=PR.act.ses.length;
     $('t'+A.t).checked=true;if(A.emb)$('n-emb').checked=true;sync();
     state.mode=A.mode;build({id:A.id,w:Math.floor(n/A.dpw),d:n%A.dpw});
-    out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    irSesion();
   }
 });
 /* ---------- Compite: retos con clasificación y vídeo ---------- */
@@ -1326,7 +1545,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 let cdb=null,cu=null,cas=null,ME=null,CAN=false,ROWS=new Map(),JUD=new Map(),NAMES={},ready=false;
 let selR=RETOS[0].id,grp='Todos',fCat='',fPer='all';
-const vc=$('vc'),ve=document.querySelector('main:not(#vc):not(#vn)');
+const vc=$('vc'),ve=$('ve');
 
 const best=r=>{
   const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime();
@@ -1395,13 +1614,13 @@ vc.addEventListener('change',ev=>{const t=ev.target;
   if(t.id==='cCat'&&cdb&&ME){const d=ROWS.get(ME)||{};cdb.doc('marcas/'+ME).set({cat:t.value,marcas:d.marcas||{}}).catch(()=>stat('No se pudo guardar tu categoría.',1))}
 });
 vc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.r){selR=b.dataset.r;renderList();renderDet();if(innerWidth<860)$('rDet').scrollIntoView({block:'start'})}
+  if(b.dataset.r){selR=b.dataset.r;renderList();renderDet();if(innerWidth<860)location.hash='#reto'}
   if(b.dataset.vid)openCV(b.dataset.vid);
 });
 vc.addEventListener('submit',async ev=>{
   ev.preventDefault();const r=RETOS.find(x=>x.id===selR),msg=$('cMsg'),btn=$('cSend');
   const say=(t,err)=>{msg.textContent=t;msg.classList.toggle('err',!!err)};
-  if(!cdb||!ME)return say('Compite se activará muy pronto en esta app: estamos conectando el servidor de Ufit.',1);
+  if(!cdb||!ME)return window.ufitLogin?(window.ufitLogin(),say('Entra en tu cuenta para subir marcas.')):say('No se puede conectar con el servidor de Ufit. Comprueba tu conexión y vuelve a intentarlo.',1);
   const v=parseV(r,$('cVal').value);
   if(!(v>0)||v>MAXV[r.u])return say(r.u==='t'?'Escribe el tiempo como minutos:segundos, por ejemplo 3:45.':'Escribe una marca válida.',1);
   const file=$('cFile').files[0];
@@ -1425,7 +1644,7 @@ let cvKey=null,cvBack=null;
 const openCV=uid=>{
   const r=RETOS.find(x=>x.id===selR),m=ROWS.get(uid)?.marcas?.[r.id];if(!m)return;
   cvBack=document.activeElement;cvKey={uid,r,m};
-  $('cvV').src='/_blob/'+encodeURIComponent(m.vid);
+  $('cvV').src=(window.UFIT_BLOB||'/_blob/')+encodeURIComponent(m.vid);
   $('cvT').textContent=`${nm(uid)} · ${showV(r,m.v)}`;
   $('cvM').textContent=`${r.n} · ${new Date(m.ts).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}`;
   $('cvJ').innerHTML=CAN?`<button type="button" class="go" data-j="1" style="width:auto">Validar marca</button><button type="button" class="ghost" data-j="0">Rechazar</button>`:'';
@@ -1640,7 +1859,7 @@ const renderN=()=>{
   if(!NS.plan||!NS.prof){nBody.innerHTML='<p class="empty">Rellena tus datos y pulsa «Crear mi dieta».</p>';return}
   NS.sec==='compra'?renderShop():NS.sec==='supl'?renderSupl():renderDiet();
 };
-nf.addEventListener('submit',ev=>{ev.preventDefault();NS.prof=readProf();NS.plan=buildPlan(NS.prof);NS.day=0;NS.got=[];NS.sec='dieta';nsave();renderN();if(innerWidth<860)$('nOut').scrollIntoView({block:'start'})});
+nf.addEventListener('submit',ev=>{ev.preventDefault();NS.prof=readProf();NS.plan=buildPlan(NS.prof);NS.day=0;NS.got=[];NS.sec='dieta';nsave();renderN();location.hash='#dieta'});
 $('nOut').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.s){NS.sec=b.dataset.s;nsave();renderN();return}
   if(b.dataset.day){NS.day=+b.dataset.day;nsave();renderN();return}
@@ -1661,18 +1880,45 @@ $('nOut').addEventListener('change',ev=>{const t=ev.target;
 });
 writeProf(NS.prof);
 
-/* Pestañas: #entrena / #compite / #nutricion */
-const route=()=>{const h=location.hash==='#compite'?'compite':location.hash==='#nutricion'?'nutricion':'entrena';
-  ve.hidden=h!=='entrena';vc.hidden=h!=='compite';$('vn').hidden=h!=='nutricion';
-  ['entrena','compite','nutricion'].forEach(t=>{const a=$('tab-'+t);if(t===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(h==='compite')renderC();if(h==='nutricion')renderN()};
+/* Pantallas: cada sección en su pantalla, con menú ☰ y barra inferior */
+function irSesion(){if(location.hash==='#sesion')route();else location.hash='#sesion'}
+const TIT={inicio:'Inicio',entrena:'Entrenar hoy',sesion:'Mi sesión',programas:'Programas',carreras:'Preparar una carrera',compite:'Compite',reto:'Reto',ndatos:'Mis datos',dieta:'Mi dieta',compra:'Lista de la compra',supl:'Suplementación'};
+const GRUPO={inicio:'inicio',entrena:'entrena',sesion:'entrena',programas:'entrena',carreras:'entrena',compite:'compite',reto:'compite',ndatos:'nutricion',dieta:'nutricion',compra:'nutricion',supl:'nutricion'};
+const NSEC={dieta:'dieta',compra:'compra',supl:'supl'};
+let pant=null;
+const route=()=>{let h=location.hash.slice(1);
+  if(h==='nutricion')h=NS.plan?'dieta':'ndatos';
+  if(!TIT[h])h='inicio';
+  if(h==='sesion'&&!out.textContent.trim())h='entrena';
+  const nueva=h!==pant;pant=h;document.body.dataset.s=h;
+  $('vh').hidden=h!=='inicio';
+  ve.hidden=!['entrena','sesion','programas','carreras'].includes(h);
+  $('pgw').hidden=!['programas','carreras'].includes(h);
+  f.hidden=h!=='entrena';$('sesW').hidden=h!=='sesion';
+  vc.hidden=GRUPO[h]!=='compite';
+  $('vn').hidden=GRUPO[h]!=='nutricion';
+  nf.hidden=h!=='ndatos';$('nOut').hidden=!NSEC[h];
+  if(h==='programas'||h==='carreras'){const v=h==='carreras'?'race':'obj';if(PR.view!==v){PR.view=v;psave()}renderProgs()}
+  if(NSEC[h]&&NS.sec!==NSEC[h]){NS.sec=NSEC[h];nsave()}
+  $('aTit').textContent=h==='reto'?(RETOS.find(r=>r.id===selR)||{}).n||TIT[h]:TIT[h];document.title=h==='inicio'?'Ufit':TIT[h]+' · Ufit';
+  document.querySelectorAll('#menu a[data-k]').forEach(a=>{if(a.dataset.k===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('#barra a').forEach(a=>{if(a.dataset.g===GRUPO[h])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  cerrarMenu(false);
+  if(GRUPO[h]==='compite')renderC();if(GRUPO[h]==='nutricion')renderN();
+  if(nueva)scrollTo(0,0)};
+const menu=$('menu'),ham=$('ham');
+function abrirMenu(){menu.classList.add('abierto');menu.removeAttribute('aria-hidden');ham.setAttribute('aria-expanded','true');setTimeout(()=>(menu.querySelector('a[aria-current]')||menu.querySelector('a')).focus(),60)}
+function cerrarMenu(foco){if(!menu.classList.contains('abierto'))return;menu.classList.remove('abierto');menu.setAttribute('aria-hidden','true');ham.setAttribute('aria-expanded','false');if(foco)ham.focus()}
+ham.addEventListener('click',abrirMenu);
+menu.addEventListener('click',ev=>{if(ev.target.closest('[data-cerrar]'))cerrarMenu(true)});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&menu.classList.contains('abierto'))cerrarMenu(true)});
 addEventListener('hashchange',route);route();
 
 /* Conexión con la base de datos compartida */
 (async()=>{
-  const to=setTimeout(()=>{if(!ready)stat('No se pudo conectar con la competición. Abre Ufit desde su enlace de Claude con tu cuenta iniciada.',1)},10000);
+  const to=setTimeout(()=>{if(!ready)stat('No se puede conectar con el servidor de Ufit. Comprueba tu conexión y vuelve a intentarlo.',1)},10000);
   try{
-    const use=window.claude?.use;if(!use){clearTimeout(to);return stat('Compite se activará muy pronto en esta app: estamos conectando el servidor de Ufit.',1)}
+    const use=window.claude?.use;if(!use){clearTimeout(to);return stat('No se puede conectar con el servidor de Ufit. Comprueba tu conexión y vuelve a intentarlo.',1)}
     [cdb,cu,cas]=await Promise.all([use('db'),use('user'),use('assets')]);
     if(!cdb){clearTimeout(to);return stat('Inicia sesión en Claude para ver y subir marcas.',1)}
     ME=cu?await cu.id():null;CAN=cu?!!(await cu.canEdit()):false;
@@ -1872,7 +2118,7 @@ return el=>{
     if(b.id==='rcEdit'){editing=true;D={...PR.race.c};renderProgs();return}
     if(b.id==='rcCancel'){editing=false;renderProgs();return}
     if(b.id==='rcDel'){if(confirm('¿Borrar tu plan de competición? Las sesiones ya hechas seguirán en tu progreso.')){PR.race=null;D=null;psave();renderProgs()}return}
-    if(b.dataset.fz){$('t30').checked=true;build(null);out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+    if(b.dataset.fz){$('t30').checked=true;build(null);irSesion()}
   };
 };
 })();
