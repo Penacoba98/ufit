@@ -77,6 +77,7 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 .fig .wallL,.fig .rail{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:5;stroke-linecap:round}
 .fig .eq{fill:var(--hero)}.fig .eqs{fill:none;stroke:var(--hero);stroke-width:3.5}
 .fig .far{opacity:.55}
+.fig .hub{fill:var(--bg,#060c4a)}.fig .barL{stroke:var(--hero);stroke-width:4;stroke-linecap:round}.fig path.strap{fill:none}
 .fig .strap,.fig .cable{stroke:var(--acc);stroke-width:3}
 .fig .cable{stroke-dasharray:5 4}
 .fig .pin{fill:var(--acc)}
@@ -297,7 +298,7 @@ select,input[type=number],input[type=text],.cust input,#nf input[type=number],#n
 .fig .gr{stroke:#24308f}
 .fig .env{fill:#24308f}
 .fig .rest,.fig .plate,.fig .wallL,.fig .rail{stroke:#3a48b8}
-.fig .eq{fill:#ff8a00}.fig .eqs{stroke:#ff8a00}
+.fig .eq{fill:#ff8a00}.fig .eqs{stroke:#ff8a00}.fig .barL{stroke:#ff8a00}.fig .hub{fill:#060c4a}
 .fig .strap,.fig .cable,.fig .vest,.fig .air{stroke:#ffd400}.fig .pin,.fig .pad,.fig .air{fill:#ffd400}
 .ov{background:rgba(2,7,49,.8)}
 #pl{background:#060c4a}
@@ -661,15 +662,24 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
         <label><input type="radio" name="t" id="t30" value="30" checked><span>30′</span></label>
         <label><input type="radio" name="t" id="t45" value="45"><span>45′</span></label>
         <label><input type="radio" name="t" id="t60" value="60"><span>60′</span></label>
+        <label><input type="radio" name="t" id="t90" value="90"><span>90′</span></label>
       </div>
     </fieldset>
     <fieldset>
       <legend>¿Qué quieres trabajar?</legend>
       <div class="chips" id="grs">
         <label><input type="checkbox" id="grAll" value="all" checked><span>Cuerpo completo</span></label>
-        <label><input type="checkbox" name="gr" value="pe"><span>Pecho</span></label><label><input type="checkbox" name="gr" value="es"><span>Espalda</span></label><label><input type="checkbox" name="gr" value="ho"><span>Hombros</span></label><label><input type="checkbox" name="gr" value="br"><span>Brazos</span></label><label><input type="checkbox" name="gr" value="pi"><span>Piernas</span></label><label><input type="checkbox" name="gr" value="gl"><span>Glúteos</span></label><label><input type="checkbox" name="gr" value="ab"><span>Abdomen</span></label><label><input type="checkbox" name="gr" value="ca"><span>Cardio</span></label>
+        <label><input type="checkbox" name="gr" value="pe"><span>Pecho</span></label><label><input type="checkbox" name="gr" value="es"><span>Espalda</span></label><label><input type="checkbox" name="gr" value="ho"><span>Hombros</span></label><label><input type="checkbox" name="gr" value="bi"><span>Bíceps</span></label><label><input type="checkbox" name="gr" value="tc"><span>Tríceps</span></label><label><input type="checkbox" name="gr" value="tp"><span>Trapecio</span></label><label><input type="checkbox" name="gr" value="an"><span>Antebrazo</span></label><label><input type="checkbox" name="gr" value="ab"><span>Abdomen</span></label><label><input type="checkbox" name="gr" value="cu"><span>Cuádriceps</span></label><label><input type="checkbox" name="gr" value="fe"><span>Femoral</span></label><label><input type="checkbox" name="gr" value="gl"><span>Glúteos</span></label><label><input type="checkbox" name="gr" value="ge"><span>Gemelos</span></label><label><input type="checkbox" name="gr" value="ca"><span>Cardio</span></label>
       </div>
-      <p class="hint" id="grHint" style="margin:10px 0 0">Elige uno o varios grupos y la sesión será solo de eso. Por ejemplo, pecho y espalda.</p>
+      <p class="hint" id="grHint" style="margin:10px 0 0">Elige uno o varios grupos y la sesión será solo de eso. Por ejemplo, pecho y tríceps, o espalda y bíceps.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Tipo de entrenamiento</legend>
+      <div class="chips" id="sts">
+        <label><input type="radio" name="st" id="st-fun" value="fun" checked><span>Funcional (circuitos)</span></label>
+        <label><input type="radio" name="st" id="st-cul" value="cul"><span>Culturismo (series)</span></label>
+      </div>
+      <p class="hint" id="stHint" style="margin:10px 0 0">Circuitos con poco descanso para ponerte en forma y quemar calorías.</p>
     </fieldset>
     <fieldset>
       <legend>Tu nivel</legend>
@@ -696,6 +706,9 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
         <label><input type="checkbox" id="m-trx" value="trx"><span>TRX</span></label>
         <label><input type="checkbox" id="m-ch" value="ch"><span>Chaleco lastrado</span></label>
         <label><input type="checkbox" id="m-mc" value="mc" checked><span>Mancuernas</span></label>
+        <label><input type="checkbox" id="m-bar" value="bar"><span>Barra y discos</span></label>
+        <label><input type="checkbox" id="m-pol" value="pol"><span>Poleas</span></label>
+        <label><input type="checkbox" id="m-ban" value="ban"><span>Bandas elásticas</span></label>
       </div>
     </fieldset>
     <fieldset>
@@ -959,9 +972,242 @@ const EX=[
 const AN='squat lunge bridge wallsit stepup goblet:kbc sumo:kbc swing:kbc rdl:db2 bulgarian:db2 squatHang:db2 trxSquat trxLunge legpress legext legcurl abductor hipthrust pushup inclinepush benchdip pike dips ohp:db2 benchpress:db2 inclinepress:db2 ohp1:kb1 trxpress machinepress machineohp pullup invrow superman wallret trxrow facepull row1:db1 row1:kb1 pulldown cablerow plank sideplank birddog deadbug breath legraise trxtuck trxrollout twist:kbc farmer:kb2 farmer:db2 pallof jacks burpee climber skip march box sprint elliptical rower thruster:db2 clean:kb1'.split(' ');
 EX.forEach((e,i)=>{const[a,h]=AN[i].split(':');e.a=a;e.h=h||''});
 /* Grupos musculares que trabaja cada ejercicio (mismo orden que EX) */
-const GR={pe:'Pecho',es:'Espalda',ho:'Hombros',br:'Brazos',pi:'Piernas',gl:'Glúteos',ab:'Abdomen',ca:'Cardio'};
-const EXG=['pi gl','pi gl','gl','pi','pi gl','pi gl','pi gl','gl','gl pi','pi gl','pi gl','pi','pi gl','pi gl','pi','pi','gl','gl','pe br','pe','br','ho','pe br','ho','pe','pe ho','ho','pe','pe','ho','es br','es br','es','es ho','es br','ho es','es br','es','es br','es','ab','ab','ab','ab','ab','ab','ab','ab','ab','ab br','ab br','ab','ca','ca','ca','ca','ca','ca','ca','ca','ca','ca pi ho','ca gl'];
+const GR={pe:'Pecho',es:'Espalda',ho:'Hombros',bi:'Bíceps',tc:'Tríceps',an:'Antebrazo',tp:'Trapecio',cu:'Cuádriceps',fe:'Femoral',gl:'Glúteos',ge:'Gemelos',ab:'Abdomen',ca:'Cardio'};
+const EXG=['cu gl','cu gl','gl fe','cu','cu gl','cu gl','cu gl','gl fe','fe gl es','cu gl','cu gl','cu','cu gl','cu gl','cu','fe','gl','gl','pe tc','pe tc','tc','ho tc','pe tc','ho tc','pe tc','pe ho','ho','pe','pe tc','ho','es bi','es bi','es','es tp','es bi','ho es tp','es bi','es bi','es bi','es bi','ab','ab','ab','ab','ab','ab','ab','ab','ab','an tp ab','an tp ab','ab','ca','ca','ca','ca','ca','ca','ca','ca','ca','ca cu ho','ca gl'];
 EX.forEach((e,i)=>{e.g=EXG[i].split(' ')});
+/* Base ampliada: barra, poleas, máquinas, mancuernas, kettlebell, bandas, TRX y peso corporal */
+const EX2=`
+Sentadilla trasera con barra|pi|bar||elD|8–10 reps|90|bbsquat:bb|cu gl fe
+Sentadilla frontal con barra|pi|bar||elD|8 reps|90|frontsquat:bb|cu gl|Barra apoyada delante de los hombros y codos altos. Baja con el tronco muy erguido y sube empujando con todo el pie.
+Sentadilla en multipower (Smith)|pi|maq|||10 reps|75|smithsq:bb|cu gl
+Sentadilla hack en máquina|pi|maq||r|10 reps|75|hack|cu gl
+Sentadilla con caja con barra|pi|bar||lD|8 reps|90|bbsquat:bb|cu gl fe|Baja con la cadera atrás hasta rozar la caja sin dejarte caer y sube explosivo.
+Sentadilla goblet con mancuerna|pi|mc|||12 reps|60|goblet:db1|cu gl
+Sentadilla sumo con mancuerna|pi|mc|||12 reps|60|sumo:db1|gl cu
+Sentadilla con kettlebells en rack|pi|kb||D|10 reps|60|frontsquat:kb2|cu gl
+Sentadilla con banda elástica|pi|ban|||15 reps|40|squat|cu gl
+Sentadilla con salto|ca|peso||erD|12 reps|45|jumpsq|cu gl ca
+Sentadilla pistol asistida con TRX|pi|trx||rD|6 por pierna|60|pistol|cu gl
+Zancada con mancuernas|pi|mc||r|10 por pierna|60|lunge:db2|cu gl
+Zancada atrás con mancuernas|pi|mc||r|10 por pierna|60|lunge:db2|gl cu|Da un paso largo hacia atrás y baja la rodilla de atrás cerca del suelo. Vuelve empujando con la pierna de delante.
+Zancadas caminando con mancuernas|pi|mc||r|12 por pierna|75|lunge:db2|cu gl
+Zancada con barra|pi|bar||rD|10 por pierna|75|lungeBar:bb|cu gl
+Zancada con kettlebells|pi|kb||r|10 por pierna|60|lunge:kb2|cu gl
+Zancada cruzada (curtsy)|pi|peso||r|12 por pierna|45|lunge|gl cu|Cruza la pierna de atrás en diagonal por detrás de la otra y baja controlando. Notarás el glúteo de la pierna de delante.
+Zancada lateral|pi|peso||r|10 por lado|45|sidelunge|cu gl
+Zancada búlgara con kettlebells|pi|kb||rD|8 por pierna|60|bulgarian:kb2|cu gl
+Subida al banco con mancuernas|pi|mc||r|10 por pierna|60|stepup:db2|cu gl
+Prensa de piernas a una pierna|pi|maq||r|10 por pierna|60|legpress|cu gl
+Prensa con pies altos|pi|maq|||12 reps|75|legpress|gl fe|Pies altos y algo abiertos en la plataforma. Baja hasta que la rodilla forme 90° y empuja con los talones.
+Extensión de cuádriceps a una pierna|pi|maq||r|12 por pierna|45|legext|cu
+Curl femoral tumbado|pi|maq|||12 reps|60|legcurlLie|fe
+Curl femoral sentado|pi|maq|||12 reps|60|legcurl|fe
+Curl femoral de pie en máquina|pi|maq|||12 por pierna|45|legcurlStand|fe
+Curl femoral con TRX|pi|trx||e|10 reps|45|trxHam|fe gl
+Curl nórdico|pi|peso||rD|5 reps|90|nordic|fe
+Peso muerto rumano con barra|pi|bar||l|10 reps|90|rdl:bb|fe gl es
+Peso muerto convencional con barra|pi|bar||elD|6 reps|120|deadlift:bb|fe gl es tp
+Peso muerto sumo con barra|pi|bar||elD|6 reps|120|deadlift:bb|gl fe cu|Pies muy abiertos y manos por dentro de las rodillas. Empuja el suelo con las piernas y lleva la cadera adelante sin redondear la espalda.
+Peso muerto con piernas rígidas|pi|bar||l|10 reps|90|rdl:bb|fe gl|Piernas casi estiradas. Baja la barra pegada a las piernas llevando la cadera atrás hasta notar el estiramiento del femoral.
+Peso muerto con mancuernas|pi|mc||l|10 reps|75|deadlift:db2|fe gl es
+Peso muerto rumano a una pierna con mancuerna|pi|mc||l|8 por pierna|60|rdl1:db1|fe gl
+Peso muerto rumano con kettlebell|pi|kb||l|12 reps|60|rdl:kbc|fe gl
+Peso muerto con banda elástica|pi|ban||l|15 reps|40|deadlift|fe gl
+Buenos días con barra|pi|bar||lD|10 reps|75|goodmorning:bb|fe es gl
+Buenos días con banda|pi|ban||l|15 reps|30|goodmorning|fe gl es
+Pull-through en polea|pi|pol|||12 reps|60|pullthru|gl fe
+Hip thrust con barra|pi|bar||e|10 reps|75|hipthrust|gl fe
+Hip thrust con mancuerna|pi|mc||e|12 reps|60|hipthrust|gl
+Hip thrust a una pierna|pi|peso||e|10 por pierna|45|hipthrust|gl|Una pierna estirada en el aire. Sube la cadera empujando con el talón de apoyo hasta alinear el cuerpo, sin girar la pelvis.
+Puente de glúteo con barra|pi|bar||e|12 reps|60|bridge|gl|Barra sobre la cadera con una almohadilla. Sube apretando glúteos hasta alinear hombros, cadera y rodillas, y baja despacio.
+Puente de glúteo a una pierna|pi|peso||e|10 por pierna|40|bridge|gl fe|Una pierna estirada en el aire. Sube la cadera con la otra hasta alinear el cuerpo y baja sin apoyarte del todo.
+Patada de glúteo en polea|pi|pol|||12 por pierna|45|cablekick|gl
+Patada de glúteo a cuatro patas|pi|peso||m|15 por pierna|30|gkick|gl
+Patada de glúteo con banda|pi|ban||m|15 por pierna|30|gkick|gl
+Abducción de cadera con banda|pi|ban|||20 por pierna|30|abdStand|gl
+Abducción de cadera en polea|pi|pol|||15 por pierna|30|abdStand|gl
+Paso lateral con banda (monster walk)|pi|ban|||12 por lado|30|bandwalk|gl
+Aductores en máquina|pi|maq|||15 reps|45|adductor|cu
+Elevación de talones de pie en máquina|pi|maq|||15 reps|45|calf|ge
+Elevación de talones en multipower|pi|maq|||15 reps|45|calfSmith:bb|ge
+Elevación de talones con barra|pi|bar|||15 reps|45|calfBar:bb|ge
+Elevación de talones con mancuernas|pi|mc|||15 reps|40|calf:db2|ge
+Elevación de talones con kettlebells|pi|kb|||20 reps|30|calf:kb2|ge
+Elevación de talones a una pierna|pi|peso|||15 por pierna|30|calf|ge|Apoyado en una sola pierna y con una mano en la pared. Sube todo lo que puedas de puntillas y baja despacio.
+Elevación de talones en escalón|pi|peso|||20 reps|30|calfStep|ge
+Elevación de talones sentado en máquina|pi|maq|||15 reps|45|calfSeat|ge
+Elevación de talones sentado con mancuerna|pi|mc|||20 reps|30|calfSeat:db1|ge
+Gemelo en prensa|pi|maq|||15 reps|45|lpcalf|ge
+Swing a una mano con kettlebell|pi|kb||elD|10 por brazo|60|swing:kb1|gl fe
+Press de banca con barra|em|bar||eh|8–10 reps|90|benchpress:bb|pe tc ho|Escápulas juntas y pies firmes en el suelo. Baja la barra controlada a la parte baja del pecho y empuja hasta estirar los brazos.
+Press inclinado con barra|em|bar||eh|8–10 reps|90|inclinepress:bb|pe ho tc
+Press declinado con barra|em|bar||ehD|10 reps|90|declinepress:bb|pe tc
+Press declinado con mancuernas|em|mc|g|e|10 reps|75|declinepress:db2|pe tc
+Press de banca en multipower|em|maq||eh|10 reps|75|benchpress:bb|pe tc
+Press de banca con agarre cerrado|em|bar||ehm|10 reps|75|benchpress:bb|tc pe|Manos a la anchura de los hombros y codos pegados al cuerpo. Baja la barra a la parte baja del pecho y empuja con los tríceps.
+Press de pecho inclinado en máquina|em|maq|||12 reps|60|machinepress|pe ho
+Press en suelo con mancuernas|em|mc||e|12 reps|60|floorpress:db2|pe tc
+Press en suelo con kettlebells|em|kb||e|12 reps|60|floorpress:kb2|pe tc
+Aperturas con mancuernas en banco|em|mc||eh|12 reps|60|fly:db2|pe
+Aperturas inclinadas con mancuernas|em|mc||h|12 reps|60|fly:db2|pe ho|Banco inclinado 30°. Abre los brazos con los codos algo flexionados hasta notar el estiramiento del pecho y ciérralos arriba.
+Cruce de poleas alto|em|pol|||12 reps|60|cross|pe
+Cruce de poleas bajo|em|pol|||12 reps|60|crossLow|pe ho
+Aperturas en máquina (pec deck)|em|maq|||12 reps|60|pecdeck|pe
+Aperturas con banda elástica|em|ban|||15 reps|40|cross|pe
+Press de pecho de pie con banda|em|ban|||15 reps|40|standpress|pe tc
+Flexiones con agarre ancho|em|peso||hm|12 reps|45|pushup|pe|Manos más abiertas que los hombros. Baja el pecho cerca del suelo con el cuerpo recto y empuja.
+Flexiones diamante|em|peso||hmD|10 reps|60|pushup|tc pe|Manos juntas bajo el pecho formando un rombo. Baja con los codos pegados al cuerpo y empuja con los tríceps.
+Flexiones con pies elevados|em|peso||ehmD|10 reps|60|declinepush|pe ho
+Flexiones de rodillas|em|peso||m|12 reps|40|kneepush|pe tc
+Flexiones con palmada|em|peso||hmD|8 reps|60|pushup|pe tc|Baja controlado y empuja tan fuerte que las manos se despeguen del suelo. Da una palmada y aterriza con los codos blandos.
+Flexiones de tríceps contra la pared|em|peso||m|15 reps|30|wallpush|tc pe
+Plancha a flexión (arriba y abajo)|em|peso||m|10 reps|45|sphinx|tc pe ab
+Pino contra la pared|em|peso||ehmD|20 s|60|handstand|ho tc
+Fondos en máquina asistida|em|maq||h|10 reps|60|dips|tc pe
+Fondos con lastre|em|peso|gp|hD|8 reps|90|dips|pe tc
+Pullover con mancuerna|em|mc||eh|12 reps|60|pullover:db1|pe es
+Press de pecho con TRX abierto (aperturas)|em|trx||hmD|10 reps|45|trxpress|pe|Brazos casi estirados al frente. Ábrelos en cruz bajando el pecho entre las asas y vuelve a cerrarlos apretando el pecho.
+Press militar con barra de pie|em|bar||hl|8 reps|90|ohp:bb|ho tc|De pie, barra apoyada en la parte alta del pecho. Empuja en vertical pasando la cabeza y termina con los brazos estirados sobre ella.
+Press de hombro sentado con mancuernas|em|mc||h|10 reps|75|ohpSeat:db2|ho tc
+Press Arnold con mancuernas|em|mc||h|10 reps|60|ohpSeat:db2|ho|Empieza con las palmas hacia ti a la altura de la cara. Gira las muñecas mientras empujas hacia arriba y deshaz el giro al bajar.
+Press de hombro en multipower|em|maq||h|10 reps|75|ohpSeat:bb|ho tc
+Press de hombro con banda|em|ban||h|15 reps|40|ohp|ho
+Push press con barra|em|bar||hlD|6 reps|90|pushpress:bb|ho tc cu
+Elevaciones laterales con mancuernas|em|mc||h|12–15 reps|45|lateral:db2|ho
+Elevaciones laterales en polea|em|pol||h|12 por brazo|45|lateralC|ho
+Elevaciones laterales en máquina|em|maq||h|15 reps|45|lateral|ho
+Elevaciones laterales con banda|em|ban||h|15 reps|30|lateral|ho
+Elevaciones frontales con mancuernas|em|mc||h|12 reps|45|frontraise:db2|ho
+Elevaciones frontales con disco|em|bar||h|12 reps|45|frontraise:bb|ho
+Elevaciones frontales en polea|em|pol||h|12 reps|45|frontraiseC|ho
+Extensión de tríceps en polea con barra|em|pol|||12 reps|45|pushdown|tc
+Extensión de tríceps en polea con cuerda|em|pol|||12 reps|45|pushdown|tc|Codos pegados al cuerpo. Baja la cuerda y abre las manos al final para apretar el tríceps; sube despacio.
+Extensión de tríceps a una mano en polea|em|pol|||12 por brazo|45|pushdown|tc
+Extensión de tríceps con banda|em|ban|||15 reps|30|pushdown|tc
+Extensión de tríceps sobre la cabeza con mancuerna|em|mc||h|12 reps|45|ohext:db1|tc
+Extensión de tríceps sobre la cabeza en polea|em|pol||h|12 reps|45|ohextC|tc
+Extensión de tríceps sobre la cabeza con kettlebell|em|kb||h|12 reps|45|ohext:kb1|tc
+Press francés con barra Z|em|bar||e|10 reps|60|skull:bb|tc
+Press francés con mancuernas|em|mc||e|12 reps|60|skull:db2|tc
+Patada de tríceps con mancuerna|em|mc|||12 por brazo|45|kickback:db1|tc
+Patada de tríceps en polea|em|pol|||12 por brazo|45|kickback|tc
+Fondos en banco con pies elevados|em|peso||hmD|12 reps|45|benchdip|tc
+Extensión de tríceps en máquina|em|maq|||12 reps|45|tricMach|tc
+Extensión de tríceps con TRX|em|trx||mD|10 reps|45|trxext|tc
+Remo al mentón con barra|tr|bar||h|10 reps|60|uprow:bb|ho tp
+Remo al mentón con mancuernas|tr|mc||h|12 reps|45|uprow:db2|ho tp
+Remo al mentón en polea|tr|pol||h|12 reps|45|uprow:bb|ho tp
+Remo al mentón con kettlebell|tr|kb||h|12 reps|45|uprow:kbc|ho tp
+Pájaros con mancuernas (deltoides posterior)|tr|mc|||12–15 reps|45|revfly:db2|ho es
+Pájaros en máquina (contractor inverso)|tr|maq|||15 reps|45|revfly|ho es
+Pájaros en polea|tr|pol|||15 reps|45|revfly|ho es
+Separación de banda (band pull-apart)|tr|ban|||15 reps|30|revfly|ho es tp|Brazos estirados al frente con la banda tensa. Ábrelos en cruz juntando las escápulas y vuelve despacio.
+Face pull en polea|tr|pol|||15 reps|45|facepullC|ho tp es
+Face pull con banda|tr|ban|||15 reps|30|facepullC|ho tp
+Elevación en Y con TRX|tr|trx||h|12 reps|45|trxY|ho es tp
+Encogimientos con barra|tr|bar|||12 reps|45|shrug:bb|tp
+Encogimientos con mancuernas|tr|mc|||15 reps|45|shrug:db2|tp
+Encogimientos en multipower|tr|maq|||12 reps|45|shrug:bb|tp
+Encogimientos con kettlebells|tr|kb|||15 reps|45|shrug:kb2|tp
+Curl de bíceps con barra|tr|bar|||10 reps|60|curl:bb|bi an
+Curl con barra Z|tr|bar|||10 reps|60|curl:bb|bi
+Curl de bíceps con mancuernas|tr|mc|||12 reps|45|curl:db2|bi
+Curl alterno con mancuernas|tr|mc|||10 por brazo|45|curlAlt:db2|bi
+Curl martillo con mancuernas|tr|mc|||12 reps|45|curlAlt:db2|bi an|Agarre neutro, con las palmas mirándose. Sube la mancuerna sin mover el codo y baja controlando.
+Curl inclinado con mancuernas|tr|mc|g||10 reps|45|curlInc:db2|bi
+Curl concentrado|tr|mc|||10 por brazo|45|conc:db1|bi
+Curl en banco Scott con barra|tr|bar|g||10 reps|60|preacher:bb|bi
+Curl en banco Scott con mancuerna|tr|mc|g||10 por brazo|45|preacher:db1|bi
+Curl en máquina Scott|tr|maq|||12 reps|45|preacher|bi
+Curl en polea baja|tr|pol|||12 reps|45|curlC|bi
+Curl martillo en polea con cuerda|tr|pol|||12 reps|45|curlC|bi an|Agarre neutro con la cuerda. Sube sin mover los codos y separa un poco las manos arriba.
+Curl de bíceps con banda|tr|ban|||15 reps|30|curlBand|bi
+Curl de bíceps con kettlebells|tr|kb|||12 reps|45|curl:kb2|bi an
+Curl 21|tr|bar|||21 reps|60|curl:bb|bi|7 repeticiones de abajo a la mitad, 7 de la mitad arriba y 7 completas, sin descanso.
+Curl de bíceps con TRX|tr|trx|||12 reps|45|trxcurl|bi
+Curl isométrico con toalla|tr|peso|||30 s|30|curl|bi|Pisa el centro de una toalla y tira de los extremos con los codos a 90°. Aprieta fuerte sin soltar el aire.
+Curl invertido con barra|tr|bar|||12 reps|45|curl:bb|an bi|Agarre con las palmas hacia abajo. Sube la barra sin mover los codos y baja despacio.
+Curl de muñeca con barra|tr|bar|||15 reps|30|wrist:bb|an
+Curl de muñeca con mancuernas|tr|mc|||15 reps|30|wrist:db2|an
+Curl de muñeca invertido|tr|mc|||15 reps|30|wrist:db2|an|Antebrazos apoyados con las palmas hacia abajo. Sube el dorso de la mano y baja despacio.
+Colgarse de la barra (dead hang)|tr|peso|gp|h|30 s|45|hang|an es
+Paseo de la maleta con kettlebell|co|kb|||30 s por lado|45|farmer:kb1|ab an tp|Un solo peso en una mano. Camina sin inclinarte hacia el lado de la carga, con el abdomen firme.
+Dominadas supinas (chin-up)|tr|peso|gp|hD|6–8 reps|90|pullup|es bi|Palmas hacia ti y manos a la anchura de los hombros. Sube hasta pasar la barbilla de la barra y baja del todo.
+Dominadas con agarre neutro|tr|peso|gp|hD|6–8 reps|90|pullup|es bi
+Dominadas asistidas en máquina|tr|maq||h|10 reps|75|pullup|es bi
+Dominadas con lastre|tr|peso|gp|hD|5 reps|120|pullup|es bi
+Dominadas con banda de asistencia|tr|ban|gp|h|8 reps|75|pullup|es bi
+Dominadas negativas|tr|peso|gp|h|5 reps|90|pullup|es bi|Sube con un salto o un apoyo y baja lo más despacio que puedas, unos 5 segundos.
+Jalón al pecho agarre estrecho|tr|maq|||12 reps|60|pulldown|es bi
+Jalón al pecho agarre supino|tr|maq|||12 reps|60|pulldown|es bi
+Jalón a una mano en polea|tr|pol|||12 por brazo|45|pulldown|es
+Jalón con banda elástica|tr|ban|||15 reps|30|pulldown|es bi
+Pullover en polea alta con brazos rectos|tr|pol|||12 reps|45|straightpull|es
+Pullover con banda|tr|ban|||15 reps|30|straightpull|es
+Remo con barra|tr|bar||l|8–10 reps|75|bbrow:bb|es bi tp
+Remo Pendlay|tr|bar||lD|6 reps|90|bbrow:bb|es|Torso paralelo al suelo y la barra parte del suelo en cada repetición. Tira explosivo hacia el abdomen y bájala controlada.
+Remo con barra T|tr|bar|g|l|10 reps|75|bbrow:bb|es tp
+Remo con mancuernas a dos manos|tr|mc||l|10 reps|60|bbrow:db2|es bi
+Remo gorila con kettlebells|tr|kb||l|8 por brazo|60|bbrow:kb2|es
+Remo en máquina|tr|maq|||12 reps|60|cablerow|es bi
+Remo sentado en polea agarre abierto|tr|pol|||12 reps|60|cablerow|es ho tp
+Remo en polea a una mano|tr|pol|||12 por brazo|45|cablerow|es
+Remo sentado con banda|tr|ban|||15 reps|30|bandrow|es bi
+Remo con pecho apoyado en banco inclinado|tr|mc|g||10 reps|60|bbrow:db2|es ho|Pecho apoyado en el banco inclinado. Tira de las mancuernas llevando los codos atrás sin despegar el pecho.
+Remo renegado con mancuernas|tr|mc||mlD|8 por brazo|60|renegade:db2|es ab
+Remo a una mano con TRX|tr|trx|||8 por brazo|45|trxrow|es bi
+Remo invertido con agarre supino|tr|peso|gp||10 reps|60|invrow|es bi
+Rack pull|tr|bar|g|l|6 reps|120|rackpull:bb|es tp gl
+Hiperextensiones en banco|tr|maq||l|12 reps|45|hyper|es gl fe
+Crunch abdominal|co|peso||e|15 reps|30|crunch|ab
+Crunch inverso|co|peso||e|12 reps|30|revcrunch|ab
+Crunch bicicleta|co|peso||e|12 por lado|30|bicycle|ab
+Crunch en polea alta de rodillas|co|pol||l|12 reps|45|cablecrunch|ab
+Crunch de rodillas con banda|co|ban||l|15 reps|30|cablecrunch|ab
+Crunch en máquina|co|maq|||15 reps|45|crunchMach|ab
+Abdominales completos (sit-up)|co|peso||elD|12 reps|45|situp|ab
+Elevación de rodillas colgado|co|peso|gp|h|12 reps|45|kneeraise|ab
+Elevación de piernas tumbado|co|peso||e|12 reps|30|lyingLeg|ab
+Elevación de piernas en silla romana|co|maq||h|12 reps|45|captain|ab
+Toes to bar|co|peso|gp|hD|8 reps|60|legraise|ab|Colgado de la barra, sube las piernas estiradas hasta tocar la barra con los pies y baja sin balancearte.
+V-ups|co|peso||elD|10 reps|45|vup|ab
+Hollow hold|co|peso||e|20 s|30|hollow|ab
+Plancha con toque de hombro|co|peso||m|10 por lado|30|plankTap|ab ho
+Plancha lateral con elevación de cadera|co|peso||h|10 por lado|30|sideplank|ab|De lado sobre el antebrazo. Baja la cadera casi hasta el suelo y súbela hasta alinear el cuerpo.
+Tijeras abdominales (flutter kicks)|co|peso||e|30 s|30|flutter|ab
+Leñador en polea (woodchopper)|co|pol||l|10 por lado|30|chop|ab
+Leñador con banda|co|ban||l|12 por lado|30|chop|ab
+Leñador con mancuerna|co|mc||l|10 por lado|30|chop:dbc|ab
+Russian twist con mancuerna|co|mc||el|20 reps|30|twist:dbc|ab
+Russian twist sin peso|co|peso||el|20 reps|30|twist|ab|Sentado con el tronco inclinado atrás y los pies apoyados o en el aire. Gira el tronco de lado a lado tocando el suelo con las manos.
+Pallof press con banda|co|ban|||12 por lado|30|pallof|ab
+Pike con TRX|co|trx||emD|10 reps|45|trxpike|ab
+Comba (saltar a la cuerda)|ca|peso||er|60 s|30|rope|ca ge
+Dobles a la comba|ca|peso||erD|30 s|45|rope|ca ge|Salta un poco más alto y gira la cuerda rápido para que pase dos veces por salto.
+Bicicleta estática|ca|maq|||5 min|60|bike|ca cu
+Air bike (sprint)|ca|maq|||30 s|60|bike|ca|Pedalea y empuja los brazos a la vez al máximo durante el intervalo.
+Cinta de correr a ritmo vivo|ca|maq||r|5 min|60|run|ca
+Cinta inclinada caminando|ca|maq|||8 min|30|walkInc|ca gl ge
+Escaladora (stairmaster)|ca|maq||r|5 min|60|stair|ca gl
+SkiErg|ca|maq||l|2 min|60|ski|ca es
+Battle ropes|ca|maq||h|30 s|45|ropes|ca ho
+Saltos al cajón|ca|peso|g|erD|10 reps|60|boxjump|ca cu gl
+Saltos de zancada|ca|peso||erD|10 por pierna|45|lungejump|ca cu gl
+Saltos de patinador|ca|peso||er|20 reps|30|skater|ca gl
+Empuje de trineo|ca|maq|||20 m|90|sled|ca cu gl
+Thruster con barra|ca|bar||ehlD|10 reps|75|thruster:bb|ca cu ho
+Snatch con kettlebell|ca|kb||ehlD|8 por brazo|60|snatch:kb1|ca gl ho
+Cargada y press con mancuernas|ca|mc||ehl|8 reps|60|cleanpress:db2|ca ho cu
+Escaladores con TRX|ca|trx||em|30 s|30|climber|ca ab
+Remo ergómetro a intervalos|ca|maq||l|30 s fuerte|60|rower|ca es
+Elíptica a intervalos|ca|maq|||30 s fuerte|45|elliptical|ca
+Carrera suave|ca|peso|p||5 min|60|jog|ca
+Subir escaleras o cuestas|ca|peso|p|r|60 s|60|stair|ca gl cu
+Sprint en cuesta|ca|peso|p|erD|15 s|75|sprint|ca gl
+Boxeo con mancuernas ligeras|ca|mc|||45 s|30|box:db2|ca ho
+`;
+const MATP={maq:'g',pol:'g',bar:'cg'};
+EX2.trim().split('\n').forEach(l=>{const[n,c,m,p,x,r,d,an,g,cue]=l.split('|'),[a,h]=an.split(':');EX.push({n,c,m,p:p||MATP[m]||'cgp',x,r,d:+d,a,h:h||'',g:g.split(' '),cue:cue||'',id:EX.length})});
 
 const PAT={
  squat:{k:[{},{T:40,th:85,sh:-20,ua:85,fa:85}],cue:'Pies a la anchura de los hombros. Lleva la cadera atrás y abajo con la espalda recta y el pecho alto, y sube empujando el suelo.'},
@@ -1026,11 +1272,117 @@ const PAT={
  thruster:{k:[{T:35,th:85,sh:-20,ua:30,fa:170},{ua:178,fa:178}],ms:700,cue:'Mancuernas en los hombros. Baja en sentadilla y, al subir, aprovecha el impulso para empujarlas por encima de la cabeza.'},
  clean:{k:[{T:60,th:25,sh:-10,ua:0,fa:0,ua2:30,fa2:30},{T:0,ua:15,fa:165,ua2:30,fa2:30}],ms:700,cue:'Kettlebell entre las piernas. Con un golpe de cadera súbela pegada al cuerpo hasta apoyarla en el antebrazo, a la altura del hombro.'}
 };
+Object.assign(PAT,{
+ bbsquat:{k:[{ua:-40,fa:160},{T:40,th:85,sh:-20,ua:0,fa:200}],cue:'Barra sobre la parte alta de la espalda y abdomen firme. Baja con la cadera atrás hasta que los muslos queden paralelos y sube empujando con todo el pie.'},
+ frontsquat:{k:[{ua:60,fa:200},{T:20,th:90,sh:-25,ua:80,fa:220}],cue:'Peso delante de los hombros y codos altos. Baja con el tronco erguido y sube empujando con todo el pie.'},
+ hack:{k:[{T:-12,ua:-50,fa:150},{T:8,th:90,sh:-25,ua:-30,fa:170}],env:'hack',cue:'Espalda pegada al respaldo y hombros bajo las almohadillas. Baja hasta 90° de rodilla y empuja con todo el pie.'},
+ lungeBar:{k:[{ua:-40,fa:160},{th:80,sh:0,th2:-15,sh2:-80,ua:-40,fa:160}],cue:'Barra sobre la espalda. Da un paso largo, baja la rodilla de atrás cerca del suelo y vuelve empujando con la pierna de delante.'},
+ sidelunge:{v:'f',anc:'hg',k:[{th:20,sh:20,th2:20,sh2:20,ua:25,fa:-40},{th:48,sh:-5,th2:32,sh2:32,ua:25,fa:-40}],cue:'Da un paso amplio hacia un lado y baja la cadera atrás doblando esa rodilla; la otra pierna queda estirada. Vuelve empujando.'},
+ pistol:{k:[{th2:15,sh2:15,ua:75,fa:75},{T:40,th:95,sh:-25,th2:85,sh2:88,ua:75,fa:75}],env:'strapW',ta:[70,-110],cue:'Agarra las asas y estira una pierna al frente. Baja despacio sobre la otra todo lo que puedas y sube ayudándote lo justo con los brazos.'},
+ legcurlLie:{anc:'hf',k:[{T:90,th:-90,sh:-90,ua:55,fa:55},{T:90,th:-90,sh:-172,ua:55,fa:55}],env:'benchLie',cue:'Tumbado boca abajo con el rodillo sobre los tobillos. Lleva los talones hacia los glúteos sin despegar la cadera y baja despacio.'},
+ legcurlStand:{k:[{T:8,ua:70,fa:70},{T:8,sh2:-110,ua:70,fa:70}],env:'wallF',cue:'De pie frente a la máquina, apoyado en las asas. Lleva el talón hacia el glúteo sin mover la rodilla y baja despacio.'},
+ trxHam:{anc:'hf',k:[{T:-100,th:95,sh:95,ua:70,fa:80},{T:-115,th:140,sh:40,ua:70,fa:80}],env:'strapFootTop',cue:'Boca arriba con los talones en las asas. Sube la cadera y lleva los talones hacia los glúteos; estira las piernas sin bajar la cadera.'},
+ nordic:{k:[{T:0,th:0,sh:-90,ua:10,fa:150},{T:60,th:60,sh:-90,ua:100,fa:100}],ms:1300,cue:'De rodillas con los tobillos sujetos. Déjate caer hacia delante con el cuerpo recto, frenando con los femorales todo lo que puedas, y vuelve.'},
+ deadlift:{k:[{T:65,th:55,sh:-25,ua:0,fa:0},{T:0,ua:0,fa:0}],cue:'Peso pegado a las espinillas y espalda recta. Empuja el suelo con las piernas y extiende la cadera llevando el peso pegado al cuerpo.'},
+ rackpull:{k:[{T:40,th:25,sh:-10,ua:0,fa:0},{T:0,ua:0,fa:0}],env:'rack',cue:'Barra apoyada en los soportes a la altura de las rodillas. Tira extendiendo la cadera con la espalda recta hasta quedar erguido y baja controlando.'},
+ rdl1:{k:[{ua:0,fa:0},{T:80,th:10,sh:-5,th2:-80,sh2:-80,ua:0,fa:0}],cue:'Apoyado en una pierna con la rodilla algo flexionada. Inclina el tronco mientras la otra pierna sube atrás en línea, y vuelve apretando el glúteo.'},
+ goodmorning:{k:[{th:5,sh:-5,ua:-40,fa:160},{T:75,th:12,sh:-8,ua:35,fa:235}],cue:'Peso sobre la espalda y rodillas algo flexionadas. Inclina el tronco llevando la cadera atrás con la espalda recta y sube apretando glúteos.'},
+ pullthru:{k:[{T:70,th:15,sh:-5,ua:-20,fa:-20},{T:0,ua:5,fa:5}],env:'cableBack',cue:'De espaldas a la polea baja con la cuerda entre las piernas. Lleva la cadera atrás y vuelve a extenderla apretando glúteos, sin tirar con los brazos.'},
+ cablekick:{k:[{T:15,ua:70,fa:70},{T:15,th2:-45,sh2:-40,ua:70,fa:70}],env:'cableAnk',cue:'Tobillera enganchada a la polea baja y manos en el soporte. Lleva la pierna atrás apretando el glúteo, sin arquear la espalda.'},
+ gkick:{anc:'hf',k:[{T:72,th:0,sh:-90,ua:0,fa:0},{T:72,th:0,sh:-90,th2:-100,sh2:-170,ua:0,fa:0}],ms:900,cue:'A cuatro patas con la espalda neutra. Empuja un talón hacia el techo con la rodilla doblada y baja sin arquear la zona lumbar.'},
+ abdStand:{v:'f',anc:'hg',k:[{th:4,sh:4,ua:10,fa:10},{th:38,sh:38,ua:10,fa:10}],ms:800,cue:'De pie y apoyado si lo necesitas. Separa la pierna hacia el lado sin inclinar el tronco y vuelve despacio.'},
+ bandwalk:{v:'f',anc:'hg',k:[{th:15,sh:8,th2:15,sh2:8,ua:25,fa:-40},{th:30,sh:22,th2:8,sh2:2,ua:25,fa:-40}],ms:520,cue:'Banda por encima de las rodillas y semisentadilla. Da pasos laterales cortos manteniendo la tensión de la banda y sin juntar los pies.'},
+ calf:{k:[{ua:5,fa:5},{ua:5,fa:5,ft:55}],ms:700,cue:'De pie con el peso en la parte delantera del pie. Sube todo lo que puedas de puntillas, aguanta un segundo arriba y baja despacio.'},
+ calfBar:{k:[{ua:-40,fa:160},{ua:-40,fa:160,ft:55}],ms:700,cue:'Barra sobre la espalda y piernas estiradas. Sube de puntillas todo lo que puedas, aguanta arriba y baja despacio.'},
+ calfStep:{k:[{ua:5,fa:5,lift:18},{ua:5,fa:5,ft:55,lift:18}],ms:700,env:'step',cue:'Punta del pie en el borde de un escalón y talones en el aire. Baja el talón para estirar y sube todo lo que puedas.'},
+ calfSeat:{anc:'hf',k:[{T:-5,th:90,sh:0,ua:40,fa:60,lift:8},{T:-5,th:100,sh:-4,ua:40,fa:60,ft:45,lift:8}],ms:700,env:'calfPad',cue:'Sentado con las rodillas bajo las almohadillas o el peso sobre ellas. Sube los talones todo lo que puedas y baja hasta estirar el gemelo.'},
+ lpcalf:{anc:'hf',k:[{T:-50,th:118,sh:118,ua:60,fa:60,lift:30},{T:-50,th:118,sh:118,ua:60,fa:60,ft:45,lift:30}],ms:700,env:'legpress',cue:'Piernas casi estiradas y solo la punta de los pies en la plataforma. Empuja con los dedos estirando el tobillo y vuelve despacio.'},
+ declinepress:{anc:'hf',k:[{T:-100,th:60,sh:0,ua:-10,fa:170},{T:-100,th:60,sh:0,ua:172,fa:172}],env:'benchDecl',cue:'Tumbado en el banco declinado con los pies sujetos. Baja el peso a la parte baja del pecho y empuja hasta estirar los brazos.'},
+ floorpress:{k:[{T:-90,th:135,sh:10,ua:-15,fa:175},{T:-90,th:135,sh:10,ua:180,fa:180}],cue:'Tumbado en el suelo con las rodillas dobladas. Baja hasta apoyar suavemente los codos en el suelo y empuja hasta estirar los brazos.'},
+ fly:{v:'f',k:[{ua:88,fa:95},{ua:30,fa:-35}],cue:'Codos ligeramente flexionados durante todo el recorrido. Abre los brazos en arco hasta notar el estiramiento del pecho y ciérralos apretando.'},
+ cross:{v:'f',k:[{ua:115,fa:120},{ua:30,fa:-35}],env:'cross',cue:'Un paso adelante entre las poleas y codos algo flexionados. Junta las manos delante del cuerpo en arco, aprieta el pecho y vuelve despacio.'},
+ crossLow:{v:'f',k:[{ua:30,fa:25},{ua:75,fa:-115}],env:'crossLo',cue:'Poleas abajo y codos algo flexionados. Sube las manos en arco hasta juntarlas a la altura del pecho y baja controlando.'},
+ pecdeck:{v:'f',anc:'hf',ts:.4,k:[{th:8,sh:0,ua:88,fa:95,lift:4},{th:8,sh:0,ua:30,fa:-35,lift:4}],env:'seatF',cue:'Espalda pegada al respaldo y codos a la altura del pecho. Junta los brazos delante apretando el pecho y abre despacio.'},
+ standpress:{k:[{T:5,ua:-40,fa:85},{T:5,ua:85,fa:88}],env:'cableBackMid',cue:'Banda anclada a tu espalda a la altura del pecho. Empuja las manos al frente hasta estirar los brazos y vuelve despacio.'},
+ declinepush:{anc:'wg',k:[{T:105,th:-105,sh:-105,ua:0,fa:0},{T:112,th:-112,sh:-112,ua:-100,fa:10}],env:'feetBox',cue:'Pies en un banco y manos en el suelo, cuerpo recto. Baja el pecho hacia el suelo y empuja; trabaja más la parte alta del pecho.'},
+ kneepush:{anc:'kg',k:[{T:51,th:-51,sh:-90,ua:0,fa:0},{T:79,th:-79,sh:-90,ua:-110,fa:10}],cue:'Rodillas en el suelo y cuerpo recto desde las rodillas a la cabeza. Baja el pecho con los codos a 45° y empuja.'},
+ wallpush:{k:[{T:20,th:-20,sh:-20,ua:80,fa:80},{T:32,th:-32,sh:-32,ua:40,fa:153}],env:'wallF',cue:'Manos en la pared a la altura del pecho y juntas. Baja el pecho hacia la pared con los codos pegados al cuerpo y empuja.'},
+ sphinx:{k:[{T:77,th:-77,sh:-77,ua:0,fa:90},{T:65,th:-65,sh:-65,ua:0,fa:0}],ms:900,cue:'Desde plancha sobre antebrazos, apoya una mano y luego la otra hasta quedar con los brazos estirados. Baja de nuevo sin mover la cadera.'},
+ handstand:{anc:'wg',k:[{T:180,th:180,sh:180,ua:0,fa:0},{T:178,th:182,sh:182,ua:0,fa:0}],ms:1600,env:'wall',cue:'Manos en el suelo a un palmo de la pared y pies apoyados arriba. Mantén los brazos estirados, el abdomen firme y la mirada entre las manos.'},
+ pullover:{anc:'hf',k:[{T:-90,th:60,sh:0,ua:-115,fa:-115},{T:-90,th:60,sh:0,ua:-180,fa:-180}],env:'benchFlat',cue:'Tumbado en el banco con el peso sobre el pecho y los brazos casi estirados. Llévalo hacia atrás por encima de la cabeza hasta notar el estiramiento y vuelve.'},
+ ohpSeat:{anc:'hf',k:[{T:-5,th:90,sh:0,ua:20,fa:170,lift:10},{T:-5,th:90,sh:0,ua:175,fa:178,lift:10}],env:'benchIncl',cue:'Sentado con la espalda apoyada. Empuja el peso por encima de la cabeza hasta estirar los brazos y baja a la altura de las orejas.'},
+ pushpress:{k:[{ua:20,fa:170},{T:4,th:22,sh:-22,ua:20,fa:170},{ua:175,fa:178}],ms:600,cue:'Barra en los hombros. Flexiona un poco las rodillas y extiéndelas con fuerza para impulsar la barra por encima de la cabeza.'},
+ lateral:{v:'f',k:[{ua:12,fa:15},{ua:88,fa:95}],cue:'Codos ligeramente flexionados. Sube los brazos por los lados hasta la altura de los hombros, sin encoger el cuello, y baja despacio.'},
+ lateralC:{v:'f',k:[{ua:12,fa:15,ua2:8,fa2:8},{ua:88,fa:95,ua2:8,fa2:8}],env:'cableX',cue:'De lado a la polea baja, agarrándola con la mano de fuera. Sube el brazo por el lado hasta la altura del hombro y baja despacio.'},
+ frontraise:{k:[{ua:5,fa:5},{ua:95,fa:95}],cue:'Brazos casi estirados. Sube el peso por delante hasta la altura de los ojos sin balancear el cuerpo y baja controlando.'},
+ frontraiseC:{k:[{ua:5,fa:5},{ua:95,fa:95}],env:'cableBack',cue:'De espaldas a la polea baja con el agarre entre las piernas. Sube los brazos por delante hasta la altura de los ojos y baja controlando.'},
+ pushdown:{k:[{T:8,ua:-8,fa:100},{T:8,ua:-8,fa:2}],env:'cableHi',cue:'Codos pegados al cuerpo y quietos. Empuja hacia abajo hasta estirar los brazos y sube despacio hasta 90°.'},
+ ohext:{k:[{ua:168,fa:-25},{ua:172,fa:-185}],cue:'Peso detrás de la cabeza con los codos apuntando al techo. Estira los brazos hacia arriba sin abrir los codos y baja despacio.'},
+ ohextC:{k:[{ua:168,fa:-25},{ua:172,fa:-185}],env:'cableBack',cue:'De espaldas a la polea con la cuerda detrás de la cabeza. Estira los brazos hacia arriba sin mover los codos y vuelve despacio.'},
+ skull:{anc:'hf',k:[{T:-90,th:60,sh:0,ua:-168,fa:-168},{T:-90,th:60,sh:0,ua:-160,fa:-40}],env:'benchFlat',cue:'Tumbado con los brazos estirados sobre el pecho. Dobla solo los codos bajando el peso hacia la frente y estira sin mover los brazos.'},
+ kickback:{k:[{T:75,th:12,sh:-5,ua:-100,fa:0,ua2:0,fa2:0},{T:75,th:12,sh:-5,ua:-100,fa:-100,ua2:0,fa2:0}],env:'benchRow',cue:'Tronco inclinado y codo pegado al costado. Estira el brazo hacia atrás, aprieta el tríceps y vuelve sin mover el codo.'},
+ tricMach:{anc:'hf',k:[{T:-5,th:90,sh:0,ua:-5,fa:95,lift:10},{T:-5,th:90,sh:0,ua:-5,fa:5,lift:10}],env:'machine',cue:'Sentado con la espalda apoyada y los codos pegados. Empuja las asas hacia abajo hasta estirar los brazos y sube despacio.'},
+ trxext:{k:[{T:30,th:-30,sh:-30,ua:140,fa:140},{T:42,th:-42,sh:-42,ua:150,fa:260}],env:'strapW',ta:[-120,-120],cue:'De espaldas al anclaje con los brazos estirados por encima de la cabeza. Dobla los codos llevando las manos a la frente y estira empujando con los tríceps.'},
+ uprow:{v:'f',k:[{ua:8,fa:8},{ua:110,fa:-74}],cue:'Agarre algo más estrecho que los hombros. Sube el peso pegado al cuerpo llevando los codos hacia arriba y afuera hasta la altura del pecho.'},
+ revfly:{v:'f',k:[{ua:10,fa:5},{ua:85,fa:80}],cue:'Tronco inclinado hacia delante con la espalda recta. Abre los brazos hacia los lados juntando las escápulas y baja despacio.'},
+ facepullC:{k:[{ua:85,fa:88},{ua:100,fa:250}],env:'cableMid',cue:'Polea a la altura de la cara y agarre con cuerda. Tira hacia la cara separando las manos, con los codos altos, y vuelve despacio.'},
+ trxY:{k:[{T:-35,th:35,sh:35,ua:125,fa:125},{T:-25,th:25,sh:25,ua:170,fa:170}],env:'strapW',ta:[82,-57],cue:'Inclinado hacia atrás con los brazos estirados al frente. Sube los brazos en forma de Y por encima de la cabeza llevando el cuerpo con ellos.'},
+ shrug:{v:'f',k:[{ua:4,fa:4},{ua:4,fa:4,sg:9}],ms:800,cue:'Brazos estirados y el peso colgando. Sube los hombros hacia las orejas, aguanta un segundo y baja sin girarlos.'},
+ curl:{k:[{ua:5,fa:8},{ua:12,fa:150}],cue:'Codos pegados al cuerpo. Sube el peso doblando los codos sin balancear el tronco y baja despacio hasta estirar los brazos.'},
+ curlAlt:{k:[{ua:5,fa:150,ua2:5,fa2:8},{ua:5,fa:8,ua2:5,fa2:150}],cue:'Codos pegados al cuerpo. Sube un brazo y, al bajarlo, sube el otro, sin balancear el tronco.'},
+ curlC:{k:[{ua:5,fa:8},{ua:12,fa:150}],env:'cableLo',cue:'De cara a la polea baja y codos pegados al cuerpo. Sube el agarre hacia los hombros sin mover los codos y baja despacio.'},
+ curlBand:{k:[{ua:5,fa:8},{ua:12,fa:150}],env:'bandFoot',cue:'Pisa la banda con los pies. Sube las manos hacia los hombros con los codos pegados y baja despacio.'},
+ curlInc:{anc:'hf',k:[{T:-45,th:80,sh:0,ua:-15,fa:-15},{T:-45,th:80,sh:0,ua:-10,fa:130}],env:'benchIncl',cue:'Respaldo inclinado unos 45° y brazos colgando por detrás del cuerpo. Sube las mancuernas sin adelantar los codos y baja del todo.'},
+ conc:{anc:'hf',k:[{T:40,th:85,sh:-5,ua:15,fa:10},{T:40,th:85,sh:-5,ua:15,fa:150}],env:'seatOnly',cue:'Sentado, con el codo apoyado en la cara interna del muslo. Sube la mancuerna hacia el hombro sin mover el codo y baja del todo.'},
+ preacher:{anc:'hf',k:[{T:15,th:90,sh:0,ua:55,fa:60,lift:6},{T:15,th:90,sh:0,ua:55,fa:165,lift:6}],env:'preach',cue:'Brazos apoyados en el banco Scott. Sube el peso sin despegar los codos y baja despacio casi hasta estirar.'},
+ trxcurl:{k:[{T:-35,th:35,sh:35,ua:125,fa:125},{T:-25,th:25,sh:25,ua:110,fa:230}],env:'strapW',ta:[82,-57],cue:'De cara al anclaje, inclinado hacia atrás con las palmas hacia arriba. Dobla los codos llevando las manos a la frente sin bajar los codos.'},
+ wrist:{anc:'hf',wr:1,k:[{T:25,th:90,sh:0,ua:40,fa:95,wr:-50,lift:6},{T:25,th:90,sh:0,ua:40,fa:95,wr:40,lift:6}],ms:700,env:'seatOnly',cue:'Sentado con los antebrazos apoyados en los muslos y las muñecas por fuera. Sube el peso solo con la muñeca y baja despacio.'},
+ hang:{anc:'ww',k:[{ua:178,fa:178,th:3,sh:-5},{ua:178,fa:178,th:6,sh:-8}],ms:1600,env:'barTop',cue:'Cuélgate de la barra con los brazos estirados y los hombros activos. Aguanta respirando con calma.'},
+ straightpull:{k:[{T:25,th:10,sh:-5,ua:150,fa:150},{T:25,th:10,sh:-5,ua:-10,fa:-10}],env:'cableHi',cue:'Brazos casi estirados y tronco algo inclinado. Lleva el agarre hacia los muslos en arco apretando la espalda y vuelve despacio.'},
+ bbrow:{k:[{T:70,th:22,sh:-8,ua:0,fa:0},{T:70,th:22,sh:-8,ua:-95,fa:5}],cue:'Tronco inclinado y espalda recta. Tira del peso hacia el abdomen llevando los codos atrás y bájalo controlando.'},
+ bandrow:{anc:'hf',k:[{T:15,th:80,sh:60,ua:90,fa:90,lift:8},{T:-8,th:80,sh:60,ua:-45,fa:85,lift:8}],env:'bandFoot',cue:'Sentado con las piernas estiradas y la banda en los pies. Tira hacia el abdomen juntando las escápulas y vuelve estirando los brazos.'},
+ renegade:{k:[{T:65,th:-65,sh:-65,ua:0,fa:0},{T:65,th:-65,sh:-65,ua:-90,fa:0,ua2:0,fa2:0}],cue:'En plancha alta con las manos sobre las mancuernas y los pies abiertos. Rema una mancuerna hacia la cadera sin girar el tronco y alterna.'},
+ hyper:{anc:'hf',k:[{T:150,th:-70,sh:-70,ua:-10,fa:240},{T:75,th:-70,sh:-70,ua:-85,fa:165}],env:'hyper',cue:'Cadera apoyada en el cojín y tobillos sujetos. Baja el tronco con la espalda recta y sube hasta alinearlo con las piernas, sin pasarte.'},
+ crunch:{anc:'hf',k:[{T:-90,th:125,sh:53,ua:100,fa:100},{T:-62,th:125,sh:53,ua:115,fa:115}],cue:'Boca arriba con las rodillas dobladas y los brazos hacia las rodillas. Despega los hombros del suelo contrayendo el abdomen y baja despacio, sin tirar del cuello.'},
+ revcrunch:{anc:'hf',k:[{T:-90,th:150,sh:60,ua:90,fa:90},{T:-90,th:200,sh:110,ua:90,fa:90}],cue:'Boca arriba con las rodillas dobladas en el aire. Lleva las rodillas al pecho despegando un poco la cadera y baja despacio.'},
+ bicycle:{anc:'hf',k:[{T:-70,th:185,sh:95,th2:115,sh2:115,ua:-120,fa:60},{T:-70,th:115,sh:115,th2:185,sh2:95,ua:-120,fa:60}],ms:700,cue:'Hombros despegados y manos junto a la cabeza. Lleva un codo hacia la rodilla contraria mientras estiras la otra pierna, y alterna.'},
+ cablecrunch:{k:[{T:10,th:0,sh:-90,ua:170,fa:-10},{T:70,th:15,sh:-90,ua:230,fa:50}],env:'cableHi',cue:'De rodillas frente a la polea, con la cuerda junto a la cabeza. Flexiona el tronco llevando los codos hacia los muslos y vuelve despacio, sin mover la cadera.'},
+ crunchMach:{anc:'hf',k:[{T:-5,th:90,sh:0,ua:160,fa:-20,lift:10},{T:35,th:90,sh:0,ua:200,fa:20,lift:10}],env:'machine',cue:'Sentado con las asas junto a los hombros. Flexiona el tronco contrayendo el abdomen y vuelve despacio sin tirar con los brazos.'},
+ situp:{anc:'hf',k:[{T:-90,th:125,sh:53,ua:100,fa:100},{T:-5,th:125,sh:53,ua:80,fa:80}],ms:1000,cue:'Boca arriba con las rodillas dobladas y los pies apoyados. Sube el tronco entero hasta sentarte y baja despacio vértebra a vértebra.'},
+ kneeraise:{anc:'ww',k:[{ua:178,fa:178,th:0,sh:0},{ua:178,fa:178,th:100,sh:5}],env:'barTop',cue:'Colgado de la barra sin balancearte. Sube las rodillas hacia el pecho contrayendo el abdomen y baja despacio.'},
+ lyingLeg:{anc:'hf',k:[{T:-90,th:95,sh:95,ua:90,fa:90},{T:-90,th:180,sh:180,ua:90,fa:90}],cue:'Tumbado boca arriba con las manos bajo los glúteos. Sube las piernas estiradas hasta la vertical y bájalas despacio sin tocar el suelo.'},
+ captain:{anc:'ww',k:[{ua:0,fa:90,th:0,sh:0},{ua:0,fa:90,th:95,sh:5}],env:'captain',cue:'Antebrazos en los apoyos y espalda pegada al respaldo. Sube las rodillas hacia el pecho sin balancearte y baja despacio.'},
+ vup:{anc:'hf',k:[{T:-90,th:92,sh:92,ua:-90,fa:-90},{T:-35,th:145,sh:145,ua:-215,fa:-215}],ms:900,cue:'Tumbado con brazos y piernas estirados. Sube a la vez tronco y piernas hasta tocar los pies con las manos y baja controlando.'},
+ hollow:{anc:'hf',k:[{T:-75,th:105,sh:105,ua:-105,fa:-105},{T:-78,th:102,sh:102,ua:-102,fa:-102}],ms:1400,cue:'Boca arriba, despega hombros y piernas del suelo con la zona lumbar pegada. Aguanta la forma de plátano respirando.'},
+ plankTap:{k:[{T:65,th:-65,sh:-65,ua:0,fa:0},{T:65,th:-65,sh:-65,ua:30,fa:200,ua2:0,fa2:0}],ms:800,cue:'En plancha alta con los pies algo separados. Toca el hombro contrario con una mano sin mover la cadera y alterna.'},
+ flutter:{anc:'hf',k:[{T:-88,th:115,sh:115,th2:98,sh2:98,ua:90,fa:90},{T:-88,th:98,sh:98,th2:115,sh2:115,ua:90,fa:90}],ms:400,cue:'Boca arriba con la zona lumbar pegada al suelo. Mueve las piernas estiradas arriba y abajo alternando, sin tocar el suelo.'},
+ chop:{v:'f',k:[{T:-8,ua:150,fa:150,ua2:-150,fa2:-150},{T:8,ua:-30,fa:-30,ua2:30,fa2:30}],ms:900,cue:'Agarre arriba a un lado. Baja en diagonal hasta la cadera contraria girando el tronco con los brazos estirados y vuelve despacio.'},
+ trxpike:{anc:'wg',k:[{T:90,th:-90,sh:-90,ua:0,fa:0},{T:150,th:-30,sh:-30,ua:-10,fa:-10}],env:'strapFootTop',cue:'Pies en las asas y manos bajo los hombros. Sube la cadera hacia el techo con las piernas estiradas formando una V invertida y vuelve a plancha.'},
+ rope:{anc:'hg',k:[{ua:25,fa:70},{ua:25,fa:70,lift:9,ft:30}],ms:330,cue:'Saltos pequeños sobre la punta de los pies, con los codos pegados y girando la cuerda con las muñecas.'},
+ bike:{anc:'hf',k:[{T:30,th:70,sh:-10,th2:110,sh2:30,ua:65,fa:75},{T:30,th:110,sh:30,th2:70,sh2:-10,ua:65,fa:75}],ms:450,env:'bike',cue:'Sillín a la altura de la cadera y espalda recta. Pedalea con una cadencia constante ajustando la resistencia al ritmo que te pidan.'},
+ run:{anc:'hg',k:[{T:12,th:55,sh:-30,th2:-25,sh2:-70,ua:-40,fa:40,ua2:40,fa2:130,lift:4},{T:12,th:-25,sh:-70,th2:55,sh2:-30,ua:40,fa:130,ua2:-40,fa2:40,lift:4}],ms:330,env:'tread',cue:'Tronco erguido, brazos a 90° y zancada corta y ligera. Ajusta la velocidad para correr cómodo pero exigente.'},
+ jog:{anc:'hg',k:[{T:8,th:40,sh:-25,th2:-20,sh2:-50,ua:-30,fa:50,ua2:30,fa2:120,lift:3},{T:8,th:-20,sh:-50,th2:40,sh2:-25,ua:30,fa:120,ua2:-30,fa2:50,lift:3}],ms:400,cue:'Ritmo suave en el que puedas hablar. Pisa debajo de la cadera y mantén los hombros relajados.'},
+ walkInc:{anc:'hg',k:[{T:10,th:25,sh:0,th2:-20,sh2:-25,ua:-20,fa:0,ua2:20,fa2:40},{T:10,th:-20,sh:-25,th2:25,sh2:0,ua:20,fa:40,ua2:-20,fa2:0}],ms:550,env:'tread',cue:'Cinta con pendiente alta y paso firme, sin agarrarte a la barandilla. Inclina ligeramente el cuerpo hacia delante.'},
+ stair:{anc:'hg',k:[{T:10,th:70,sh:-10,th2:0,sh2:0,ua:20,fa:60},{T:10,th:0,sh:0,th2:70,sh2:-10,ua:20,fa:60}],ms:550,cue:'Sube escalón a escalón apoyando todo el pie y empujando con el glúteo. Tronco erguido sin cargar los brazos.'},
+ ski:{k:[{T:0,ua:165,fa:165},{T:50,th:20,sh:-15,ua:-10,fa:-10}],ms:700,env:'cableHi',cue:'Brazos arriba agarrando las asas. Tira hacia abajo flexionando cadera y rodillas a la vez, como un esquiador, y vuelve arriba.'},
+ ropes:{k:[{T:20,th:30,sh:-30,ua:40,fa:80,ua2:80,fa2:110},{T:20,th:30,sh:-30,ua:80,fa:110,ua2:40,fa2:80}],ms:300,env:'ropes',cue:'Semisentadilla con una cuerda en cada mano. Sube y baja los brazos alternando rápido para hacer ondas sin perder la postura.'},
+ boxjump:{anc:'hg',k:[{T:40,th:85,sh:-20,ua:-20,fa:-20},{T:0,ua:150,fa:150,lift:22,ft:40}],ms:600,env:'boxAhead',cue:'Frente al cajón con los pies a la anchura de la cadera. Salta con los brazos y aterriza arriba con las dos piernas, suave. Baja andando.'},
+ jumpsq:{anc:'hg',k:[{T:40,th:85,sh:-20,ua:-20,fa:-20},{T:0,ua:150,fa:150,lift:18,ft:40}],ms:600,cue:'Baja en sentadilla y salta todo lo alto que puedas. Aterriza suave flexionando rodillas y encadena la siguiente.'},
+ lungejump:{anc:'hg',k:[{th:80,sh:0,th2:-15,sh2:-80,ua:30,fa:60},{th:-5,sh:-5,th2:5,sh2:-5,lift:14,ua:-20,fa:20},{th:-15,sh:-80,th2:80,sh2:0,ua:-20,fa:30}],ms:450,cue:'Desde zancada, salta y cambia de pierna en el aire. Aterriza suave con la rodilla delantera sobre el tobillo.'},
+ skater:{v:'f',anc:'hg',k:[{T:12,th:30,sh:0,th2:-20,sh2:-20,ua:-50,fa:-50,ua2:40,fa2:40,lift:3},{T:-12,th:-20,sh:-20,th2:30,sh2:0,ua:40,fa:40,ua2:-50,fa2:-50,lift:3}],ms:450,cue:'Salta de lado a lado aterrizando sobre una pierna, con la otra cruzada detrás. Acompaña con los brazos.'},
+ sled:{anc:'hg',k:[{T:55,th:60,sh:-20,th2:-35,sh2:-60,ua:80,fa:80},{T:55,th:-35,sh:-60,th2:60,sh2:-20,ua:80,fa:80}],ms:550,env:'sled',cue:'Brazos estirados en los postes y cuerpo inclinado. Empuja con pasos cortos y potentes manteniendo la espalda recta.'},
+ snatch:{k:[{T:70,th:25,sh:-10,ua:-25,fa:-30},{T:-5,ua:178,fa:178}],ms:650,cue:'Kettlebell entre las piernas. Con un golpe de cadera súbela pegada al cuerpo y termina con el brazo estirado por encima de la cabeza.'},
+ cleanpress:{k:[{T:60,th:25,sh:-10,ua:0,fa:0},{T:0,ua:15,fa:165},{ua:175,fa:178}],ms:650,cue:'Sube las mancuernas a los hombros con un golpe de cadera y, desde ahí, empújalas por encima de la cabeza. Baja controlando.'}
+});
+PAT.smithsq={...PAT.bbsquat,env:'smith',cue:'La barra va guiada por la máquina. Pies algo adelantados; baja hasta 90° de rodilla y sube sin bloquear del todo.'};
+PAT.calfSmith={...PAT.calfBar,env:'smith',cue:'Barra de la máquina sobre la espalda y punta de los pies en un disco o escalón. Sube de puntillas todo lo que puedas y baja despacio.'};
+PAT.adductor={...PAT.abductor,k:[...PAT.abductor.k].reverse(),cue:'Espalda apoyada y piernas abiertas contra las almohadillas. Júntalas apretando la cara interna del muslo y abre despacio.'};
 
+const cueOf=e=>e.cue||PAT[e.a].cue;
 const RAD=Math.PI/180,dv=a=>[Math.sin(a*RAD),Math.cos(a*RAD)],ad=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l],mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-const full=p=>{const q={T:0,ua:5,fa:5,th:0,sh:0,lift:0,b:0,...p};for(const k of['ua','fa','th','sh'])if(q[k+'2']==null)q[k+'2']=q[k];return q};
+const full=p=>{const q={T:0,ua:5,fa:5,th:0,sh:0,lift:0,b:0,sg:0,ft:0,wr:0,...p};for(const k of['ua','fa','th','sh'])if(q[k+'2']==null)q[k+'2']=q[k];return q};
 const skel=(q,pt)=>{
-  const tv=[Math.sin(q.T*RAD),-Math.cos(q.T*RAD)],H=[0,0],S=ad(H,tv,46),Hd=ad(H,tv,61),ts=pt.ts||1,ss=pt.ss||1;
+  const tv=[Math.sin(q.T*RAD),-Math.cos(q.T*RAD)],H=[0,0],S=ad(H,tv,46+q.sg),Hd=ad(H,tv,61),ts=pt.ts||1,ss=pt.ss||1;
   if(pt.v==='f'){
     const pp=[Math.cos(q.T*RAD),Math.sin(q.T*RAD)],m=v=>[-v[0],v[1]];
     const Sr=ad(S,pp,13),Sl=ad(S,pp,-13),Hr=ad(H,pp,8),Hl=ad(H,pp,-8);
@@ -1040,13 +1392,13 @@ const skel=(q,pt)=>{
   }
   const E=ad(S,dv(q.ua),28),W=ad(E,dv(q.fa),26),E2=ad(S,dv(q.ua2),28),W2=ad(E2,dv(q.fa2),26);
   const K=ad(H,dv(q.th),40*ts),A=ad(K,dv(q.sh),38*ss),K2=ad(H,dv(q.th2),40*ts),A2=ad(K2,dv(q.sh2),38*ss);
-  return{H,S,Hd,E,W,E2,W2,K,A,K2,A2,F:ad(A,dv(q.sh+90),10),F2:ad(A2,dv(q.sh2+90),10)};
+  return{H,S,Hd,E,W,E2,W2,K,A,K2,A2,F:ad(A,dv(q.sh+90-q.ft),10),F2:ad(A2,dv(q.sh2+90-q.ft),10)};
 };
 const maxY=P=>Math.max(...Object.entries(P).map(([k,p])=>p[1]+(k==='Hd'?10:0)));
 const shift=(P,dx,dy)=>{for(const k in P)P[k]=[P[k][0]+dx,P[k][1]+dy];return P};
 const place=(q,pt,C)=>{
   const P=skel(q,pt),a=pt.anc||'fg';
-  const dx=a[0]==='f'?-P.A[0]:a[0]==='w'?-P.W[0]:-P.H[0];
+  const dx=a[0]==='f'?-P.A[0]:a[0]==='w'?-P.W[0]:a[0]==='k'?-P.K[0]:-P.H[0];
   const dy=a[1]==='g'?-q.lift-maxY(P):a[1]==='w'?-P.W[1]:C.H0-q.lift+C.L0;
   return shift(P,dx,dy);
 };
@@ -1088,6 +1440,39 @@ const ENV={
   ellip:(F,F0,G)=>({s:bx(F0.H[0]-55,G-10,120,10)+ln([F0.H[0]+52,G-10],F.W,'cable'),p:[]}),
   rower:(F,F0,G)=>{const y=F0.H[1]+10,fw=[F0.A[0]+30,y-14];return{s:ln([F0.A[0]-175,y],[F0.A[0]+30,y],'rail')+bx(F.H[0]-12,F.H[1]+4,24,6,'eq')+ci(fw,14,'env')+ln(F.W,fw,'cable'),p:[[F0.A[0]-175,y],[fw[0]+16,fw[1]-16]]}}
 };
+const pts=F=>['H','S','Hd','E','W','E2','W2','K','A','K2','A2','F','F2'].map(k=>F[k]).filter(Boolean);
+const fX=F=>Math.max(...pts(F).map(p=>p[0]))+42,bX=F=>Math.min(...pts(F).map(p=>p[0]))-42,tY=F=>Math.min(...pts(F).map(p=>p[1]))-24;
+const cab=(pl,from,G,c='cable')=>ln([pl[0],G],[pl[0],Math.min(pl[1]-10,G)],'wallL')+ci(pl,6,'pin')+ln(from,pl,c);
+Object.assign(ENV,{
+  cableHi:(F,F0,G)=>{const pl=[fX(F0),tY(F0)];return{s:cab(pl,F.W,G),p:[pl,[pl[0]+12,pl[1]-12]]}},
+  cableMid:(F,F0,G)=>{const pl=[fX(F0),F0.W[1]];return{s:cab(pl,F.W,G),p:[pl,[pl[0]+12,pl[1]-12]]}},
+  cableLo:(F,F0,G)=>{const pl=[fX(F0),G-8];return{s:cab(pl,F.W,G),p:[pl,[pl[0]+12,pl[1]-30]]}},
+  cableBack:(F,F0,G)=>{const pl=[bX(F0),G-8];return{s:cab(pl,F.W,G),p:[pl,[pl[0]-12,pl[1]-30]]}},
+  cableBackMid:(F,F0,G)=>{const pl=[bX(F0),F0.W[1]];return{s:cab(pl,F.W,G),p:[pl,[pl[0]-12,pl[1]-12]]}},
+  cableAnk:(F,F0,G)=>{const pl=[fX(F0),G-8];return{s:cab(pl,F.A2,G)+ln([pl[0],G],[pl[0],F0.W[1]],'wallL'),p:[pl,[pl[0]+12,F0.W[1]]]}},
+  cross:(F,F0,G)=>{const y=tY(F0),a=[F0.Sr[0]+78,y],b=[F0.Sl[0]-78,y];return{s:cab(a,F.W,G)+cab(b,F.W2,G),p:[a,b,[a[0]+10,y-10],[b[0]-10,y-10]]}},
+  crossLo:(F,F0,G)=>{const y=G-8,a=[F0.Sr[0]+70,y],b=[F0.Sl[0]-70,y];return{s:cab(a,F.W,G)+cab(b,F.W2,G),p:[a,b]}},
+  cableX:(F,F0,G)=>{const pl=[F0.Sl[0]-46,G-8];return{s:cab(pl,F.W,G),p:[pl,[pl[0]-10,pl[1]-30]]}},
+  bandFoot:(F,F0,G)=>({s:ln(F.F,F.W,'strap'),p:[]}),
+  smith:(F,F0,G)=>{const x=F0.W[0],y=tY(F0);return{s:ln([x,G],[x,y],'rail'),p:[[x,y]]}},
+  hack:(F,F0,G)=>{const y=tY(F0);return{s:ln([F0.H[0]-6,G],[F0.S[0]-40,y],'rail')+ln([F0.H[0]-14,G],[F0.H[0]-14,y+40],'wallL'),p:[[F0.S[0]-46,y]]}},
+  seatOnly:(F,F0,G)=>({s:bx(F0.H[0]-24,F0.H[1]+8,50,G-F0.H[1]-8),p:[]}),
+  seatF:(F,F0,G)=>({s:bx(F0.H[0]-30,F0.S[1]-8,60,F0.H[1]-F0.S[1]+12,'env far')+bx(F0.H[0]-32,F0.H[1]+6,64,G-F0.H[1]-6),p:[]}),
+  preach:(F,F0,G)=>({s:bx(F0.H[0]-24,F0.H[1]+8,50,G-F0.H[1]-8)+ln([F0.S[0]+3,F0.S[1]+16],[F0.E[0]+5,F0.E[1]+9],'rest')+ln([F0.E[0]-2,F0.E[1]+12],[F0.E[0]-8,G],'wallL'),p:[]}),
+  calfPad:(F,F0,G)=>({s:bx(F0.H[0]-24,F0.H[1]+8,50,G-F0.H[1]-8)+bx(F.K[0]-12,F.K[1]-14,26,8,'pad'),p:[]}),
+  benchLie:(F,F0,G)=>{const x0=Math.min(F0.S[0],F0.K[0]),x1=Math.max(F0.S[0],F0.K[0]),t=Math.max(F0.S[1],F0.H[1])+8;return{s:bx(x0-8,t,x1-x0+16,G-t),p:[]}},
+  benchDecl:(F,F0,G)=>{const a=[F0.S[0],F0.S[1]+9],b=[F0.K[0],F0.K[1]+9],m=mid(a,b);return{s:ln(a,b,'rest')+ln(m,[m[0],G],'wallL')+ln(b,[b[0],G],'wallL'),p:[]}},
+  hyper:(F,F0,G)=>({s:ln([F0.H[0]-4,F0.H[1]+8],[F0.H[0]-24,G],'wallL')+bx(F0.H[0]-9,F0.H[1]+2,18,9,'pad')+ln([F0.A[0],F0.A[1]+8],[F0.A[0]-6,G],'wallL')+ci([F0.A[0],F0.A[1]+6],5,'pad'),p:[]}),
+  feetBox:(F,F0,G)=>{const t=Math.max(F0.A[1],F0.F[1])+3;return{s:bx(Math.min(F0.A[0],F0.F[0])-16,t,40,G-t),p:[]}},
+  wallF:(F,F0,G)=>{const x=Math.max(F0.W[0],F0.W2[0])+5;return{s:ln([x,G],[x,G-175],'wallL'),p:[[x+6,G-175]]}},
+  rack:(F,F0,G)=>({s:ln([F0.W[0]+4,G],[F0.W[0]+4,F0.W[1]+10],'wallL')+ci([F0.W[0]+4,F0.W[1]+10],4,'pin'),p:[]}),
+  captain:(F,F0,G)=>({s:ln([F0.H[0]-16,G],[F0.H[0]-16,F0.S[1]-6],'wallL')+ln([F0.H[0]-9,F0.H[1]+2],[F0.S[0]-9,F0.S[1]-4],'rest')+ln([F0.E[0]-4,F0.E[1]+7],[F0.W[0]+4,F0.W[1]+7],'rest'),p:[]}),
+  tread:(F,F0,G)=>{const x=F0.H[0];return{s:ln([x-80,G-4],[x+70,G-4],'rail')+ln([x+70,G-4],[x+84,F0.H[1]-26],'wallL'),p:[[x-80,G],[x+90,F0.H[1]-30]]}},
+  bike:(F,F0,G)=>({s:ln([F0.H[0]+2,F0.H[1]+8],[F0.H[0]+16,G],'wallL')+ln([F0.W[0]+2,F0.W[1]+4],[F0.W[0]-6,G],'wallL')+ci([F0.H[0]+30,G-18],15,'env')+bx(F0.H[0]-14,F0.H[1]+5,28,6,'eq'),p:[[F0.H[0]+48,G]]}),
+  ropes:(F,F0,G,pt,q)=>{const pl=[fX(F0)+80,G-4],w=(a,u)=>{const m=mid(a,pl);return`<path d="M${f1(a[0])} ${f1(a[1])}Q${f1(m[0])} ${f1(m[1]+u)} ${f1(pl[0])} ${f1(pl[1])}" class="strap"/>`};return{s:w(F.W,(q.ua-60)*1.4)+w(F.W2,(60-q.ua2)*1.4)+ci(pl,5,'pin'),p:[pl]}},
+  sled:(F,F0,G)=>({s:bx(F0.W[0]+6,G-30,46,30)+ln([F0.W[0]+2,F0.W[1]],[F0.W[0]+10,G-30],'wallL'),p:[[F0.W[0]+56,G-30]]}),
+  boxAhead:(F,F0,G)=>({s:bx(F0.A[0]+30,G-40,52,40),p:[[F0.A[0]+86,G-40]]})
+});
 /* Precálculo por patrón: fotogramas clave, anclajes y encuadre */
 const CACHE={};
 const prep=key=>{
@@ -1107,6 +1492,7 @@ const prep=key=>{
 };
 const equip=(h,p,far)=>{
   const c=far?' far':'';
+  if(h==='bb')return`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="13" class="eq${c}"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="3" class="hub"/>`;
   if(h[0]==='d')return`<rect x="${f1(p[0]-10)}" y="${f1(p[1]-5)}" width="20" height="10" rx="3" class="eq${c}"/>`;
   return`<path d="M${f1(p[0]-5)} ${f1(p[1]+3)}Q${f1(p[0])} ${f1(p[1]-7)} ${f1(p[0]+5)} ${f1(p[1]+3)}" class="eqs${c}"/><circle cx="${f1(p[0])}" cy="${f1(p[1]+10)}" r="8" class="eq${c}"/>`;
 };
@@ -1121,15 +1507,18 @@ const drawFig=(ex,t,vest)=>{
     s+=`<polyline points="${pl(F.Hl,F.Hr)}" class="b"/>${ln(F.H,F.S,'b t')}<polyline points="${pl(F.Sl,F.Sr)}" class="b"/>`;
     s+=`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="10" class="hd"/>`;
     s+=`<polyline points="${pl(F.Sl,F.E2,F.W2)}" class="b"/><polyline points="${pl(F.Sr,F.E,F.W)}" class="b"/>`;
-    if(h==='kbc')s+=equip('kb',mid(F.W,F.W2));
+    if(h==='kbc'||h==='dbc')s+=equip(h,mid(F.W,F.W2));
+    else if(h==='bb'){const a=ad(F.W2,[-1,0],16),b=ad(F.W,[1,0],16);s+=ln(a,b,'barL')+bx(a[0]-3,a[1]-15,7,30,'eq')+bx(b[0]-4,b[1]-15,7,30,'eq')}
+    else if(h){s+=equip(h,F.W);if(two)s+=equip(h,F.W2)}
   }else{
     if(two)s+=equip(h,F.W2,1);
     s+=`<polyline points="${pl(F.S,F.E2,F.W2)}" class="bf"/><polyline points="${pl(F.H,F.K2,F.A2,F.F2)}" class="bf"/>`;
     s+=ln(F.H,F.S,'b t');
     if(vest)s+=ln(mid(F.H,F.S,.2),mid(F.H,F.S,.9),'vest');
     s+=`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="10" class="hd"/>`;
-    s+=`<polyline points="${pl(F.H,F.K,F.A,F.F)}" class="b"/><polyline points="${pl(F.S,F.E,F.W)}" class="b"/>`;
-    if(h)s+=equip(h,F.W);
+    const hp=pt.wr?ad(F.W,dv(q.fa+q.wr),8):F.W;
+    s+=`<polyline points="${pl(F.H,F.K,F.A,F.F)}" class="b"/><polyline points="${pl(F.S,F.E,F.W,hp)}" class="b"/>`;
+    if(h)s+=equip(h,hp);
   }
   return s;
 };
@@ -1153,7 +1542,7 @@ const tick=ts=>{
 requestAnimationFrame(tick);
 const CAT={pi:'Piernas',em:'Empuje',tr:'Tracción',co:'Core',ca:'Cardio'};
 const ORDER=['pi','em','tr','co','ca','pi','em','tr'];
-const PLAN={20:{n:4,w:3,f:2},30:{n:5,w:4,f:3},45:{n:6,w:5,f:4},60:{n:8,w:7,f:5}};
+const PLAN={20:{n:4,w:3,f:2},30:{n:5,w:4,f:3},45:{n:6,w:5,f:4},60:{n:8,w:7,f:5},90:{n:10,w:8,f:6}};
 const WARM=['Movilidad de tobillos, caderas y hombros','Marcha con elevación de rodillas','Rotaciones de tronco','Sentadillas lentas sin peso'];
 const COOL=['Estiramiento de cuádriceps e isquios','Estiramiento de pecho y hombros','Postura del niño y respiración profunda'];
 
@@ -1183,7 +1572,8 @@ const cfg=()=>{
     tri:+f.querySelector('[name=tri]:checked').value,
     les,
     zones:les?q('#zones input:checked'):[],
-    gr:q('#grs input[name=gr]:checked')
+    gr:q('#grs input[name=gr]:checked'),
+    st:(f.querySelector('[name=st]:checked')||{}).value||'fun'
   };
 };
 
@@ -1192,13 +1582,16 @@ const fits=(e,c)=>{
   if(e.m!=='peso'&&!c.mats.includes(e.m))return false;
   if(c.emb&&e.x.includes('e'))return false;
   if(c.zones.some(z=>e.x.includes(z)))return false;
-  if(lvOf(c)===1&&HARD.has(e.n))return false;
-  if(c.emb&&c.tri===3&&HARD.has(e.n))return false;
+  const hard=HARD.has(e.n)||e.x.includes('D');
+  if(lvOf(c)===1&&hard)return false;
+  if(c.emb&&c.tri===3&&hard)return false;
   return true;
 };
 const pick=(list)=>list[Math.floor(Math.random()*list.length)];
 const choose=(cat,c,used)=>{
   let cands=EX.filter(e=>e.c===cat&&fits(e,c)&&!used.includes(e.id));
+  /* en circuitos, sobre todo ejercicios multiarticulares */
+  const cp=cands.filter(e=>COMP.has(e.a)||e.c==='co'||e.c==='ca');if(cp.length&&Math.random()<.8)cands=cp;
   /* da preferencia al material elegido frente al peso corporal */
   const eq=cands.filter(e=>e.m!=='peso');
   if(eq.length&&Math.random()<.7)cands=eq;
@@ -1213,8 +1606,72 @@ const chooseG=(gs,c,used)=>{
   if(eq.length&&Math.random()<.7)cands=eq;
   return cands.length?pick(cands):null;
 };
+/* ---------- Culturismo: ejercicios por grupo, series, repeticiones y descansos ---------- */
+const COMP=new Set('squat squatHang goblet sumo trxSquat lunge bulgarian trxLunge stepup legpress hipthrust rdl swing pushup inclinepush benchdip pike dips ohp ohp1 benchpress inclinepress trxpress machinepress machineohp pullup invrow trxrow row1 pulldown cablerow thruster clean bbsquat frontsquat smithsq hack lungeBar sidelunge pistol deadlift rackpull rdl1 goodmorning pullthru nordic declinepress floorpress declinepush kneepush wallpush sphinx handstand ohpSeat pushpress bbrow bandrow renegade hyper uprow'.split(' '));
+const isComp=e=>COMP.has(e.a);
+const isB=(c=state.cfg)=>!!c&&c.st==='cul';
+const BIG=new Set(['pe','es','cu','fe','gl','ho']);
+const FULLB=['cu','pe','es','ho','fe','bi','tc','ab'];
+const BB={1:{sc:3,si:3,rc:'10–12',ri:'12–15'},2:{sc:4,si:3,rc:'8–10',ri:'10–12'},3:{sc:4,si:4,rc:'6–8',ri:'10–12'}};
+const WARMB=['5 minutos de cardio suave (bici, elíptica o cinta)','Movilidad de las articulaciones que vas a entrenar','2 series de aproximación ligeras del primer ejercicio (15 y 8 repeticiones)'];
+const timed=e=>/^\d+\s*(s|min|m)\b/.test(e.r);
+const setsOf=(e,c)=>{let n=isComp(e)?BB[lvOf(c)].sc:BB[lvOf(c)].si;if(c.emb)n=Math.min(n,3);if(c.pk&&c.pk<.85)n--;return Math.max(2,n)};
+const repsB=(e,c)=>{
+  if(timed(e))return scaleR(e.r,kOf(c));
+  if(/^21 /.test(e.r))return e.r;
+  const L=BB[lvOf(c)],m=e.r.match(/por (brazo|pierna|lado)/);
+  return (isComp(e)?L.rc:L.ri)+(m?' '+m[0]:' reps');
+};
+const restB=(e,c)=>{let r=isComp(e)?(lvOf(c)===1?90:100):60;if(e.c==='ca')r=60;if(fast())r=Math.round(r*.6/5)*5;return r+(c.emb?15:0)};
+const workB=(e,c)=>{if(timed(e)){const m=repsB(e,c).match(/^(\d+)\s*(s|min|m)/);const v=m[2]==='min'?+m[1]*60:m[2]==='m'?60:+m[1];return Math.min(v,300)}return isComp(e)?45:40};
+const exSecB=(e,c)=>{const n=setsOf(e,c);return n*workB(e,c)+(n-1)*restB(e,c)+(fast()?45:90)+(fast()?0:15)};
+const chooseB=(gs,c,used,comp)=>{
+  let cands=EX.filter(e=>!used.includes(e.id)&&fits(e,c)&&e.g.some(g=>gs.includes(g)));
+  if(!gs.includes('ca'))cands=cands.filter(e=>e.c!=='ca');
+  const main=cands.filter(e=>gs.includes(e.g[0]));if(main.length)cands=main;
+  const eq=cands.filter(e=>e.m!=='peso'||isComp(e));if(eq.length)cands=eq;
+  const ua=used.map(id=>EX[id].a),fresh=cands.filter(e=>!ua.includes(e.a));if(fresh.length)cands=fresh;
+  if(comp!=null){const k=cands.filter(e=>isComp(e)===comp);if(k.length)cands=k}
+  const ld=cands.filter(e=>e.m!=='peso');if(c.p==='g'&&ld.length&&Math.random()<.8)cands=ld;
+  return cands.length?pick(cands):null;
+};
+const buildB=c=>{
+  const P=PLAN[c.t],full=!c.gr.length,gs=full?FULLB:c.gr,budget=(c.t-P.w-P.f-pelMin(c))*60;
+  const used=[],gof=[],per={},dead=new Set();let spent=0;
+  for(let it=0;it<30;it++){
+    const live=gs.filter(g=>!dead.has(g));if(!live.length)break;
+    let g;
+    if(full){const pass=Math.min(...live.map(x=>per[x]||0));g=live.find(x=>(per[x]||0)===pass&&(pass===0||BIG.has(x)))||live.find(x=>(per[x]||0)===pass)}
+    else{const r=x=>(per[x]||0)/(BIG.has(x)?1.5:1);g=live.reduce((a,x)=>r(x)<r(a)||(r(x)===r(a)&&(per[x]||0)<(per[a]||0))?x:a,live[0])}
+    const n=per[g]||0,want=g==='ca'?null:BIG.has(g)?(n<2?true:n===3?Math.random()<.5:false):(n===0?null:false);
+    const e=chooseB([g],c,used,want)||chooseB([g],c,used,null);
+    if(!e){dead.add(g);continue}
+    const cost=exSecB(e,c);
+    if(used.length>=2&&spent+cost>budget){dead.add(g);if(full)break;continue}
+    used.push(e.id);gof.push(g);per[g]=n+1;spent+=cost;
+  }
+  /* Orden: por grupo (cardio al final) y, dentro de cada grupo, primero los multiarticulares */
+  const ord=used.map((id,i)=>({id,g:gof[i],k:(gof[i]==='ca'?99:gs.indexOf(gof[i]))*10+(isComp(EX[id])?0:1)+i/100})).sort((a,b)=>a.k-b.k);
+  return{ids:ord.map(o=>o.id),gs:ord.map(o=>o.g)};
+};
+const stepsB=c=>{
+  const ids=state.ids,q=fast(),o=q?[{k:'prep',d:10,i:0,set:1,sets:setsOf(EX[ids[0]],c)}]:[];
+  ids.forEach((id,i)=>{
+    const e=EX[id],S=setsOf(e,c);
+    if(!q)o.push({k:'demo',d:15,i,set:1,sets:S});
+    for(let k=1;k<=S;k++){
+      o.push({k:'work',d:workB(e,c),i,set:k,sets:S});
+      const lastEx=i===ids.length-1;
+      if(k===S&&lastEx)break;
+      if(k<S)o.push({k:'rest',d:restB(e,c),i,set:k+1,sets:S});
+      else o.push({k:'rest',d:q?45:90,i:i+1,set:1,sets:setsOf(EX[ids[i+1]],c),big:'Cambio de ejercicio'});
+    }
+  });
+  return o;
+};
+const grTxt=gr=>'Solo '+gr.map(g=>GR[g].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1');
 const rest=(e,c)=>Math.max(15,e.d+LV[lvOf(c)].dr+(c.emb?TRI[c.tri||1].dr:0));
-const SPLIT={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4]};
+const SPLIT={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[5,4],10:[5,5]};
 const circs=(n=state.ids.length)=>{let a=0;return (SPLIT[n]||[n]).map(k=>{const g=[];for(let j=0;j<k;j++)g.push(a++);return g})};
 const LET='ABCD';
 const fast=()=>state.guia==='rapido';
@@ -1236,7 +1693,12 @@ const build=(pr=null)=>{
   const pg=pr&&PROGS.find(x=>x.id===pr.id);
   if(pg){c.pk=pg.emb?1:WK[wkPhase(pr.w,pg.w)].k;c.pn=`${pg.n} · semana ${pr.w+1}, día ${pr.d+1}`}
   const ord=pg?pg.ord:ORDER;
-  if(pg)c.gr=[];
+  if(pg){if(pg.st){c.st=pg.st;c.gr=pg.days[pr.d%pg.days.length];c.pn+=' · '+c.gr.map(g=>GR[g]).join(', ')}else{c.st='fun';c.gr=[]}}
+  if(c.st==='cul'){
+    const B=buildB(c);
+    state={...state,ids:B.ids,gs:B.gs,done:[],cfg:c};
+    render();save();return;
+  }
   if(c.gr&&c.gr.length){
     /* Solo los grupos elegidos, alternándolos: pecho, espalda, pecho, espalda… */
     for(let i=0;i<PLAN[c.t].n;i++){
@@ -1248,13 +1710,20 @@ const build=(pr=null)=>{
     if(!e)for(const k of Object.keys(CAT)){e=choose(k,c,used);if(e)break}
     if(e)used.push(e.id);
   }
-  state={...state,ids:used,done:[],cfg:c};
+  state={...state,ids:used,gs:[],done:[],cfg:c};
   if(c.emb&&state.mode==='tabata')state.mode='circ';
   render();save();
 };
 
 const swap=i=>{
   const c=state.cfg,cur=EX[state.ids[i]];
+  if(isB(c)){
+    const g=(state.gs&&state.gs[i])||cur.g[0];
+    const e=chooseB([g],c,state.ids,g==='ca'?null:isComp(cur))||chooseB([g],c,state.ids,null);
+    if(!e){note(i,'No hay más ejercicios de ese grupo con tu material');return}
+    state.ids[i]=e.id;state.done=state.done.filter(d=>d!==i);render();save();
+    const li=out.querySelectorAll('.ex')[i];li&&li.classList.add('flash');return;
+  }
   if(c.gr&&c.gr.length){
     const mine=cur.g.filter(g=>c.gr.includes(g));
     const e=chooseG(mine.length?mine:c.gr,c,state.ids)||chooseG(c.gr,c,state.ids);
@@ -1278,6 +1747,7 @@ const ZN={r:'rodilla',h:'hombro',l:'zona lumbar',m:'muñeca'};
 const render=()=>{
   const c=state.cfg;
   if(!c||!state.ids.length){out.innerHTML='<p class="empty">Elige tus opciones y pulsa «Crear mi entrenamiento».</p>';return}
+  if(isB(c))return renderB(c);
   const P=PLAN[c.t],R=rounds(state.ids,c),G=circs();
   const item=(i,g)=>{
     const id=state.ids[i],e=EX[id],vest=e.v&&c.mats.includes('ch');
@@ -1294,7 +1764,7 @@ const render=()=>{
   if(c.les&&!c.zones.length)alerts.push('<b>Lesiones:</b> indica la zona lesionada para adaptar los ejercicios.');
   out.innerHTML=`
     <div class="wk-head"><h2>Tu entrenamiento de ${c.t} minutos en ${PLACE[c.p]}</h2></div>
-    ${c.pn?`<p class="hint" style="margin:6px 0 0">Programa ${c.pn}</p>`:''}${c.gr&&c.gr.length&&!c.pn?`<p class="grsel">Solo ${c.gr.map(g=>GR[g].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}</p>`:''}
+    ${c.pn?`<p class="hint" style="margin:6px 0 0">Programa ${c.pn}</p>`:''}${c.gr&&c.gr.length&&!c.pn?`<p class="grsel">${grTxt(c.gr)}</p>`:''}
     <div class="stats">
       <div class="hot"><b>${G.length}×${R}</b><small>circuitos × rondas</small></div>
       <div><b>${state.ids.length}</b><small>ejercicios</small></div>
@@ -1335,6 +1805,55 @@ const render=()=>{
   live.forEach((a,svg)=>{if(!svg.isConnected)unmount(svg)});
 };
 
+const renderB=c=>{
+  const P=PLAN[c.t],ids=state.ids,tot=ids.reduce((s,id)=>s+setsOf(EX[id],c),0),T=totalSec(c);
+  const item=i=>{const e=EX[ids[i]];return `<li class="ex${state.done.includes(i)?' done':''}">
+      <button type="button" class="th" data-v="${i}" aria-label="Ver cómo se hace ${e.n}"><svg class="fig" data-i="${i}" aria-hidden="true"></svg><span class="num" data-c="" aria-hidden="true"></span></button>
+      <div><div class="name">${e.n}</div>
+        <div class="meta"><span>Series: <b>${setsOf(e,c)}</b></span><span>Repeticiones: <b>${repsB(e,c)}</b></span><span>Descanso: <b>${restB(e,c)} s</b></span><span class="tag">${GR[(state.gs||[])[i]]||GR[e.g[0]]}</span></div></div>
+      <div class="acts"><button type="button" class="sw" data-i="${i}">Cambiar</button><button type="button" class="ok" data-i="${i}" aria-label="Marcar ${e.n} como hecho" aria-pressed="${state.done.includes(i)}">✓</button></div>
+    </li>`};
+  const alerts=[];
+  if(c.emb)alerts.push(`<b>Embarazo · ${TRI[c.tri||1].n}:</b> pesos moderados, sin aguantar la respiración, sin ejercicios tumbada boca arriba o boca abajo y como mucho 3 series por ejercicio.`);
+  if(c.gr.length&&ids.length<c.gr.length+1)alerts.push(`<b>${c.gr.map(g=>GR[g]).join(' y ')}:</b> con tu lugar y material hay pocos ejercicios de ${c.gr.length>1?'estos grupos':'este grupo'}. Marca más material (barra, poleas, máquinas…) para tener más variedad.`);
+  if(c.zones.length)alerts.push(`<b>Lesión (${c.zones.map(z=>ZN[z]).join(', ')}):</b> hemos quitado los ejercicios que cargan esa zona. Trabaja sin dolor y detente si aparece.`);
+  if(c.les&&!c.zones.length)alerts.push('<b>Lesiones:</b> indica la zona lesionada para adaptar los ejercicios.');
+  out.innerHTML=`
+    <div class="wk-head"><h2>Culturismo · ${c.t} minutos en ${PLACE[c.p]}</h2></div>
+    ${c.pn?`<p class="hint" style="margin:6px 0 0">Programa ${c.pn}</p>`:''}${c.gr.length&&!c.pn?`<p class="grsel">${grTxt(c.gr)}</p>`:''}
+    <div class="stats">
+      <div class="hot"><b>${ids.length}</b><small>ejercicios</small></div>
+      <div><b>${tot}</b><small>series</small></div>
+      <div><b>${LV[lvOf(c)].n}</b><small>nivel</small></div>
+      <div><b>${state.done.length}/${ids.length}</b><small>completados</small></div>
+    </div>
+    ${alerts.map(a=>`<div class="alert">${a}</div>`).join('')}
+    <div class="plan" aria-label="Estructura de la sesión">
+      <div><span>Calentamiento</span><b>${P.w} min</b></div>
+      ${c.emb?`<div><span>Suelo pélvico y respiración</span><b>${pelMin(c)} min</b></div>`:''}
+      <div><span>Bloque de fuerza · ${ids.length} ejercicios, ${tot} series</span><b>${fmt(T)}</b></div>
+      <div><span>Vuelta a la calma</span><b>${P.f} min</b></div>
+      <div class="pt"><span>Duración total</span><b>${fmt(T+(P.w+P.f+pelMin(c))*60)}</b></div>
+    </div>
+    <h3>Calentamiento · ${P.w} min</h3>
+    <ul class="simple">${WARMB.map(w=>`<li>${w}</li>`).join('')}</ul>
+    ${c.emb?`<h3>Suelo pélvico y respiración · ${pelMin(c)} min</h3><ul class="simple">${PELV[c.tri||1].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+    <div class="mode">
+      <h3 style="margin-top:0">Cómo quieres entrenar</h3>
+      <div class="chips" id="guias"><label><input type="radio" name="gm" value="guiado"${state.guia!=='rapido'?' checked':''}><span>Guiado</span></label><label><input type="radio" name="gm" value="rapido"${state.guia==='rapido'?' checked':''}><span>Rápido</span></label></div>
+      <p class="hint" style="margin:10px 0 0">${fast()?'Sin explicaciones y con descansos más cortos entre series.':'Antes de cada ejercicio te explicamos la técnica con la animación y la voz, y descansas lo necesario entre series.'}</p>
+      <p class="hint" style="margin:8px 0 16px">Cada serie tiene un tiempo orientativo: cuando acabes tus repeticiones pulsa «Serie hecha» y empieza el descanso.</p>
+      <button type="button" class="go start" id="startPl">Empezar entrenamiento · ${fmt(T)}</button>
+    </div>
+    <div class="chead2"><h3>Tus ejercicios</h3><small>Series × repeticiones, con descanso entre series</small></div>
+    <ol>${ids.map((_,i)=>item(i)).join('')}</ol>
+    <h3>Vuelta a la calma · ${P.f} min</h3>
+    <ul class="simple">${COOL.map(w=>`<li>${w}</li>`).join('')}</ul>
+    <div class="row2"><button type="button" class="ghost" id="regen">Generar otro entrenamiento</button><button type="button" class="ghost" id="logIt"${state.logged?' disabled':''}>${state.logged?'Sesión guardada en tu progreso':'Marcar entrenamiento como hecho'}</button></div>`;
+  out.querySelectorAll('svg.fig').forEach(svg=>mount(svg,EX[ids[+svg.dataset.i]],false));
+  live.forEach((a,svg)=>{if(!svg.isConnected)unmount(svg)});
+};
+
 /* ---------- Modo entrenamiento por intervalos ---------- */
 const MODES=[{id:'circ',n:'Circuito'},{id:'hiit',n:'HIIT 40/20'},{id:'tabata',n:'Tabata 20/10'},{id:'custom',n:'Personalizado'}];
 const modeHint=c=>({circ:'Cada ejercicio con su tiempo de trabajo y su descanso propio. 60 s entre vueltas.',hiit:'40 s a tope y 20 s de descanso por ejercicio. 60 s entre vueltas.',tabata:'20 s a máxima intensidad y 10 s de descanso. 60 s entre vueltas.',custom:'Elige tú los segundos de trabajo y de descanso.'})[state.mode].replace('60 s entre vueltas',`${RR(c)} s entre rondas`)+(c.emb?' En embarazo no proponemos Tabata: mantén una intensidad moderada.':'');
@@ -1342,6 +1861,7 @@ const fmt=s=>{s=Math.max(0,Math.round(s));return `${Math.floor(s/60)}:${String(s
 const workOf=(e,c=state.cfg)=>{const m=reps(e,c).match(/^(\d+)\s*(s|min)/);return state.mode==='circ'?(m?(+m[1])*(m[2]==='min'?60:1):45):state.mode==='hiit'?40:state.mode==='tabata'?20:state.cw};
 const restOf=(e,c)=>state.mode==='circ'?(fast()?Math.max(10,Math.round(rest(e,c)/2/5)*5):rest(e,c)):state.mode==='hiit'?20:state.mode==='tabata'?10:state.cr;
 const steps=c=>{
+  if(isB(c))return stepsB(c);
   const R=rounds(state.ids,c),G=circs(),q=fast(),out=q?[{k:'prep',d:10,i:0,r:1,g:0}]:[];
   G.forEach((idx,g)=>{
     for(let r=1;r<=R;r++)idx.forEach((i,p)=>{
@@ -1368,21 +1888,23 @@ const enter=j=>{
   P.j=j;const s=P.S[j];if(!s)return finish();
   P.end=performance.now()+s.d*1000;P.left=s.d;P.lastSec=null;
   const e=EX[state.ids[s.i]],vest=e.v&&state.cfg.mats.includes('ch');
-  const c=state.cfg,G=circs(),gi=G[s.g||0]||G[0],rr=reps(e,c);
+  const c=state.cfg,G=circs(),gi=G[s.g||0]||G[0],bb=isB(c),rr=bb?repsB(e,c):reps(e,c);
   plEl.dataset.k=s.k==='demo'?'prep':s.k;
   $('plPhase').textContent=s.big||LBL[s.k];
-  $('plRound').textContent=`Circuito ${LET[s.g||0]} · ronda ${Math.min(s.r,P.R)} de ${P.R} · ejercicio ${gi.indexOf(s.i)+1} de ${gi.length}`;
+  $('plRound').textContent=bb?`Ejercicio ${s.i+1} de ${state.ids.length} · serie ${s.set} de ${s.sets}`:`Circuito ${LET[s.g||0]} · ronda ${Math.min(s.r,P.R)} de ${P.R} · ejercicio ${gi.indexOf(s.i)+1} de ${gi.length}`;
+  $('plNextB').textContent=bb&&s.k==='work'?'Serie hecha ›':'Saltar ›';
   $('plNext').textContent=s.k==='work'?'':s.k==='demo'?'Nuevo ejercicio':'Siguiente';
   $('plName').textContent=e.n+(vest?' con chaleco lastrado':'');
-  $('plReps').textContent=s.k==='work'?(state.mode==='circ'?`Objetivo: ${rr}`:`Haz todas las repeticiones que puedas con buena técnica`):fast()?rr:`${rr} · ${PAT[e.a].cue}`;
+  $('plReps').textContent=bb&&s.k==='work'?`Serie ${s.set} de ${s.sets}: ${rr}`:bb&&s.k==='rest'&&!s.big?`Siguiente: serie ${s.set} de ${s.sets} · ${rr}`:s.k==='work'?(state.mode==='circ'?`Objetivo: ${rr}`:`Haz todas las repeticiones que puedas con buena técnica`):fast()?rr:`${rr} · ${cueOf(e)}`;
   const nx=P.S.slice(j+1).find(x=>x.k==='work');
   $('plAfter').textContent=s.k==='work'&&nx?`Después: ${EX[state.ids[nx.i]].n}`:'';
   unmount($('plFig'));mount($('plFig'),e,vest,true);
   if(s.k==='work'){beep(880,.35,.35);buzz(300);say('¡Vamos!')}
-  else if(s.k==='demo')say(`${e.n}. ${PAT[e.a].cue}`);
+  else if(s.k==='demo')say(`${e.n}. ${cueOf(e)}`);
+  else if(s.k==='rest'&&bb&&!s.big)say(`Descansa. Después, serie ${s.set} de ${s.sets}`);
   else if(s.k==='rest')say(s.big?`${s.big}. Siguiente: ${e.n}`:s.d>=8?`Descanso. Siguiente: ${e.n}`:`Siguiente: ${e.n}`);
   else say(`Prepárate. Primer ejercicio: ${e.n}`);
-  if(s.k==='work'&&s.r===P.R)state.done=[...new Set([...state.done,s.i])];
+  if(s.k==='work'&&(bb?s.set===s.sets:s.r===P.R))state.done=[...new Set([...state.done,s.i])];
   draw();
 };
 const draw=()=>{
@@ -1423,7 +1945,7 @@ const jump=d=>{if(!P)return;let j=P.j+d;if(d<0&&P.S[P.j]&&(P.S[P.j].d-(P.end-per
 const finish=()=>{
   const mins=Math.round((Date.now()-P.started)/60000);
   $('plMain').hidden=true;$('plEnd').hidden=false;plEl.dataset.k='end';
-  $('plSum').textContent=`${circs().length} circuitos × ${P.R} rondas · ${state.ids.length} ejercicios · ${mins} min`;
+  $('plSum').textContent=isB()?`${state.ids.length} ejercicios · ${state.ids.reduce((a,id)=>a+setsOf(EX[id],state.cfg),0)} series · ${mins} min`:`${circs().length} circuitos × ${P.R} rondas · ${state.ids.length} ejercicios · ${mins} min`;
   logSession(Math.max(mins,1));
   beep(660,.2);setTimeout(()=>beep(880,.4),220);say('¡Entrenamiento completado! Buen trabajo.');
   state.done=state.ids.map((_,i)=>i);save();P.fin=true;$('plClose2').focus();
@@ -1457,8 +1979,8 @@ const openVid=i=>{
   const c=state.cfg,e=EX[state.ids[i]],vest=e.v&&c.mats.includes('ch');
   back=document.activeElement;
   $('vname').textContent=e.n+(vest?' con chaleco lastrado':'');
-  $('vmeta').textContent=`${reps(e,c)} · descanso ${restOf(e,c)} s`;
-  $('vcue').textContent=PAT[e.a].cue;
+  $('vmeta').textContent=isB(c)?`${setsOf(e,c)} series × ${repsB(e,c)} · descanso ${restB(e,c)} s`:`${reps(e,c)} · descanso ${restOf(e,c)} s`;
+  $('vcue').textContent=cueOf(e);
   dlg.hidden=false;cur=mount(big,e,vest,true);
   $('vplay').textContent=cur.play?'Pausa':'Reproducir';
   $('vclose').focus();
@@ -1482,8 +2004,10 @@ out.addEventListener('click',ev=>{
 
 /* Reglas de la interfaz: lugar ↔ material, “Nada” exclusivo, zonas de lesión */
 const sync=()=>{
-  const p=f.querySelector('[name=p]:checked').value,maq=$('m-maq');
-  maq.disabled=p!=='g';if(maq.disabled)maq.checked=false;
+  const p=f.querySelector('[name=p]:checked').value;
+  for(const id of ['m-maq','m-pol']){const m=$(id);m.disabled=p!=='g';if(m.disabled)m.checked=false}
+  const cul=$('st-cul').checked;
+  $('stHint').textContent=cul?'Series y repeticiones con pesos y descansos largos para ganar músculo, como en una rutina de culturismo.':'Circuitos con poco descanso para ponerte en forma y quemar calorías.';
   $('zones').hidden=!$('n-les').checked;
   $('tris').hidden=!$('n-emb').checked;
 };
@@ -1491,7 +2015,8 @@ f.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.id==='m-nada'&&t.checked)f.querySelectorAll('#mats input:not(#m-nada)').forEach(e=>e.checked=false);
   else if(t.closest('#mats')&&t.checked)$('m-nada').checked=false;
-  if(t.id==='pg'&&t.checked){$('m-maq').disabled=false;$('m-maq').checked=true;$('m-nada').checked=false}
+  if(t.id==='pg'&&t.checked){for(const id of ['m-maq','m-pol','m-bar','m-mc']){$(id).disabled=false;$(id).checked=true}$('m-nada').checked=false}
+  if(t.id==='st-cul'&&t.checked&&$('pg').checked)for(const id of ['m-maq','m-pol','m-bar']){$(id).disabled=false;$(id).checked=true}
   sync();
 });
 f.addEventListener('submit',ev=>{ev.preventDefault();build(null);irSesion()});
@@ -1512,8 +2037,10 @@ const apply=s=>{
   f.querySelectorAll('#mats input').forEach(e=>e.checked=c.mats.includes(e.value));
   set('n-emb',c.emb);set('n-les',c.les);set('lv'+(c.lv||2),true);set('tri'+(c.tri||1),true);
   f.querySelectorAll('#zones input').forEach(e=>e.checked=c.zones.includes(e.value));
-  const gr=c.gr||[];f.querySelectorAll('#grs input[name=gr]').forEach(e=>e.checked=gr.includes(e.value));$('grAll').checked=!gr.length;
-  state={ids:(s.ids||[]).filter(id=>EX[id]),done:s.done||[],cfg:c,mode:s.mode||'circ',cw:s.cw||40,cr:s.cr??20,guia:s.guia||'guiado',prog:s.prog||null,logged:!!s.logged};
+  c.gr=(c.gr||[]).flatMap(g=>g==='br'?['bi','tc']:g==='pi'?['cu','fe','gl']:[g]);c.st=c.st||'fun';
+  set('st-'+c.st,true);
+  const gr=c.gr;f.querySelectorAll('#grs input[name=gr]').forEach(e=>e.checked=gr.includes(e.value));$('grAll').checked=!gr.length;
+  state={ids:(s.ids||[]).filter(id=>EX[id]),gs:s.gs||[],done:s.done||[],cfg:c,mode:s.mode||'circ',cw:s.cw||40,cr:s.cr??20,guia:s.guia||'guiado',prog:s.prog||null,logged:!!s.logged};
   return true;
 };
 const start=d=>{
@@ -1526,6 +2053,9 @@ const start=d=>{
 
 /* ---------- Programas por objetivo, calendario y progreso ---------- */
 const PROGS=[
+ {id:'ppl',n:'Culturismo: empuje, tirón y pierna',d:'Rutina dividida para ganar músculo: pecho, hombro y tríceps; espalda y bíceps; pierna completa.',w:6,dpw:3,t:60,mode:'circ',st:'cul',days:[['pe','ho','tc'],['es','bi','tp'],['cu','fe','gl','ge']]},
+ {id:'torso',n:'Culturismo: torso y pierna',d:'Cuatro días alternando tren superior e inferior para ganar masa muscular.',w:6,dpw:4,t:60,mode:'circ',st:'cul',days:[['pe','es','ho','bi','tc'],['cu','fe','gl','ge','ab']]},
+ {id:'weider',n:'Culturismo: rutina Weider',d:'Un grupo muscular por día, cinco días a la semana, para quien ya tiene experiencia.',w:6,dpw:5,t:60,mode:'circ',st:'cul',days:[['pe','ab'],['es','an'],['cu','fe','gl','ge'],['ho','tp'],['bi','tc','ab']]},
  {id:'abs',n:'Abdomen y core',d:'Core fuerte, cintura estable y espalda protegida.',w:4,dpw:3,t:20,mode:'circ',ord:['co','pi','co','ca','co','tr','co','em']},
  {id:'glut',n:'Piernas y glúteos',d:'Fuerza de piernas y glúteos con un toque de core.',w:4,dpw:3,t:30,mode:'circ',ord:['pi','pi','co','pi','tr','pi','ca','pi']},
  {id:'hiit',n:'HIIT quema grasa',d:'Intervalos 40/20 para subir pulsaciones en poco tiempo.',w:4,dpw:3,t:20,mode:'hiit',ord:['ca','pi','em','ca','co','tr','ca','pi']},
