@@ -77,6 +77,16 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 .fig .wallL,.fig .rail{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:5;stroke-linecap:round}
 .fig .eq{fill:var(--hero)}.fig .eqs{fill:none;stroke:var(--hero);stroke-width:3.5}
 .fig .far{opacity:.55}
+#adm .seg button{padding:0 10px;flex:auto}
+.amk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid #24308f}
+.amk .aval{font-size:22px;font-weight:900;margin:2px 0}.amk .aval small{font-size:13px;font-weight:600;opacity:.8}
+.aact,.aed{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:end}
+.mini{border:1.5px solid #1f3bff;background:transparent;color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:36px}
+.mini.okb{background:#1f3bff;color:#fff}.mini.bad{border-color:#ff6b6b;color:#ffb4b4}
+.ast{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:4px}
+.ast.p{background:#24308f}.ast.ok2{background:#11803c;color:#fff}.ast.no{background:#8f2424;color:#fff}
+.aed label,.arol{display:grid;gap:4px;font-size:13px;font-weight:700}.aed input,.arol select{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid #1f3bff;background:#060c4a;color:#fff;min-width:110px}
+@media(max-width:620px){.amk{grid-template-columns:minmax(0,1fr)}.aact,.aed{justify-content:flex-start}}
 .fig .hub{fill:var(--bg,#060c4a)}.fig .barL{stroke:var(--hero);stroke-width:4;stroke-linecap:round}.fig path.strap{fill:none}
 .fig .strap,.fig .cable{stroke:var(--acc);stroke-width:3}
 .fig .cable{stroke-dasharray:5 4}
@@ -603,6 +613,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   document.addEventListener('DOMContentLoaded',function(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     yoP.then(function(r){
+      if(yo&&yo.admin){window.UFIT_ADM={yo:yo,req:req,refresh:function(){vig.forEach(function(f){f()})}};document.dispatchEvent(new Event('ufit-adm'))}
       if(!yo&&!ls.get(INV)){
         if(r==='red'){pintarInicio('red');return}
         // Sin sesión: comprobamos que el servidor responde antes de pedir la cuenta.
@@ -610,7 +621,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
       }
       var cab=document.getElementById('menuCuenta')||document.querySelector('header .in, header');
       if(cab){var bar=document.createElement('div');bar.className='ucab';
-        bar.innerHTML=yo?'<span>Hola, <b></b>'+(yo.juez?' · juez':'')+'</span><button type="button" data-a="salir">Salir</button>':'<span>Estás usando Ufit sin cuenta.</span><button type="button" class="ue" data-a="entrar">Entrar o crear cuenta</button>';
+        bar.innerHTML=yo?'<span>Hola, <b></b>'+(yo.admin?' · administrador':yo.juez?' · juez':'')+'</span><button type="button" data-a="salir">Salir</button>':'<span>Estás usando Ufit sin cuenta.</span><button type="button" class="ue" data-a="entrar">Entrar o crear cuenta</button>';
         if(yo)bar.querySelector('b').textContent=yo.nombre;cab.appendChild(bar);
         bar.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
           if(b.dataset.a==='entrar'){ls.del(INV);modo='entrar';pintarInicio()}
@@ -648,7 +659,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   </div>
 </header>
 
-<div id="menu" aria-hidden="true"><div class="velo" data-cerrar></div><nav class="caja" aria-label="Menú de Ufit"><div class="mcab"><b><span class="u">U</span>fit</b><button type="button" class="cerrar" data-cerrar aria-label="Cerrar el menú">✕</button></div><a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><h3>Entrenar</h3><a href="#entrena" data-k="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar hoy</a><a href="#sesion" data-k="sesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Mi sesión</a><a href="#programas" data-k="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas por objetivo</a><a href="#carreras" data-k="carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Preparar una carrera</a><h3>Competir</h3><a href="#compite" data-k="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><h3>Nutrición</h3><a href="#ndatos" data-k="ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mis datos</a><a href="#dieta" data-k="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Mi dieta</a><a href="#compra" data-k="compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Lista de la compra</a><a href="#supl" data-k="supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg>Suplementación</a><div id="menuCuenta"></div></nav></div>
+<div id="menu" aria-hidden="true"><div class="velo" data-cerrar></div><nav class="caja" aria-label="Menú de Ufit"><div class="mcab"><b><span class="u">U</span>fit</b><button type="button" class="cerrar" data-cerrar aria-label="Cerrar el menú">✕</button></div><a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><h3>Entrenar</h3><a href="#entrena" data-k="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar hoy</a><a href="#sesion" data-k="sesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Mi sesión</a><a href="#programas" data-k="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas por objetivo</a><a href="#carreras" data-k="carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Preparar una carrera</a><h3>Competir</h3><a href="#compite" data-k="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><h3>Nutrición</h3><a href="#ndatos" data-k="ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mis datos</a><a href="#dieta" data-k="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Mi dieta</a><a href="#compra" data-k="compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Lista de la compra</a><a href="#supl" data-k="supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg>Suplementación</a><a href="#admin" data-k="admin" id="mAdm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Administración</a><div id="menuCuenta"></div></nav></div>
 <nav id="barra" aria-label="Secciones principales"><a href="#inicio" data-g="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#entrena" data-g="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrena</a><a href="#compite" data-g="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><a href="#dieta" data-g="nutricion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Nutrición</a></nav>
 <main id="vh" class="band" hidden><div class="in"><h2>Hola, ¿qué hacemos hoy?</h2><p class="hint" style="margin:0">Elige a dónde ir. También tienes todo en el menú ☰.</p><div class="tiles"><a class="tile big" href="#entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><div><b style="display:block;font-size:19px">Empezar a entrenar</b><span>Tiempo, lugar y material: lo montamos por ti</span></div></a><a class="tile" href="#programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Programas</b><span>Planes de varias semanas</span></a><a class="tile" href="#carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>Preparar carrera</b><span>10k, maratón, Hyrox, triatlón</span></a><a class="tile" href="#compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><b>Compite</b><span>Retos con vídeo y clasificación</span></a><a class="tile" href="#dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg><b>Mi dieta</b><span>Menú según tus datos</span></a><a class="tile" href="#compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><b>Lista de la compra</b><span>Con tu presupuesto</span></a><a class="tile" href="#supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg><b>Suplementación</b><span>Según tu objetivo</span></a><a class="tile" href="#ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>Mis datos</b><span>Peso, alergias y salud</span></a></div></div></main>
 <main id="ve" class="band" style="padding-top:0">
@@ -766,6 +777,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   </div>
 </div>
 </main>
+<main id="va" class="band" style="padding-top:0" hidden><div class="in"><section class="panel" id="adm" aria-live="polite"></section></div></main>
 <main id="vn" class="band" style="padding-top:0" hidden>
 <div class="in grid">
   <form class="panel" id="nf" autocomplete="off">
@@ -2260,6 +2272,80 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('cv').hidden)closeCV()}
 $('cvJ').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b||!cvKey||!cdb)return;
   try{await cdb.doc('jueces/'+cvKey.uid+'__'+cvKey.r.id).set({ok:b.dataset.j==='1',ts:cvKey.m.ts,by:ME});closeCV()}catch(e){$('cvM').textContent='Solo los jueces (editores de la app) pueden validar.'}});
 
+/* ---------- Administración: validar, corregir y borrar marcas; gestionar usuarios ---------- */
+let ADM=null,AU=null,AV='pend',AE=null,AMSG='';
+const admRe=()=>{if(pant==='admin')renderAdm()};
+const admOn=()=>{ADM=window.UFIT_ADM||null;$('mAdm').hidden=!ADM;AU=null;admRe()};
+document.addEventListener('ufit-adm',admOn);
+const admU=()=>{AU='…';ADM.req('GET','/admin/usuarios').then(l=>{AU=l;l.forEach(u=>{if(!NAMES[u.id])NAMES[u.id]=u.nombre});admRe()},e=>{AU={err:e.red?'No hay conexión con el servidor.':e.message};admRe()})};
+const admNom=uid=>{const u=Array.isArray(AU)&&AU.find(x=>x.id===uid);return u?u.nombre:NAMES[uid]||'Participante'};
+const admMarcas=()=>{const L=[];ROWS.forEach((d,uid)=>Object.entries(d?.marcas||{}).forEach(([rid,m])=>{
+  const r=RETOS.find(x=>x.id===rid);if(!r||!m||typeof m.v!=='number')return;
+  const j=JUD.get(uid+'__'+rid);L.push({uid,r,m,st:j&&j.ts===m.ts?(j.ok?'ok':'rej'):'pend'})}));
+  return L.sort((a,b)=>(b.m.ts||0)-(a.m.ts||0))};
+const admFecha=t=>t?new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'';
+const renderAdm=()=>{
+  const box=$('adm');
+  if(!ADM){box.innerHTML='<h2>Administración</h2><p class="hint" style="margin:0">Esta pantalla es solo para administradores. Entra en Ufit con una cuenta de administrador.</p>';return}
+  if(AU===null)admU();
+  const M=admMarcas(),n={pend:0,ok:0,rej:0};M.forEach(x=>n[x.st]++);
+  const ST={pend:'<span class="ast p">Pendiente</span>',ok:'<span class="ast ok2">Validada</span>',rej:'<span class="ast no">Rechazada</span>'};
+  const marca=x=>{const key=x.uid+'__'+x.r.id,ed=AE===key;
+    return `<div class="amk" data-u="${esc(x.uid)}" data-r="${x.r.id}">
+      <div class="ainfo"><b>${esc(admNom(x.uid))}</b> · ${esc(x.r.n)}<div class="aval">${showV(x.r,x.m.v)}${x.m.aj?` <small>corregida (antes ${showV(x.r,x.m.aj.antes)})</small>`:''}</div><small>${admFecha(x.m.ts)}</small> ${ST[x.st]}</div>
+      ${ed?`<div class="aed"><label>Nuevo valor (${x.r.u==='t'?'min:seg':UNIT[x.r.u]})<input id="aNew" type="${x.r.u==='t'?'text':'number'}" inputmode="decimal" step="any" value="${x.r.u==='t'?fmtT(x.m.v):x.m.v}"></label><button type="button" class="mini okb" data-a="guardar">Guardar</button><button type="button" class="mini" data-a="cancelar">Cancelar</button></div>`
+      :`<div class="aact"><button type="button" class="mini" data-a="ver">Ver vídeo</button>${x.st!=='ok'?'<button type="button" class="mini okb" data-a="ok">Validar</button>':''}${x.st!=='rej'?'<button type="button" class="mini" data-a="rej">Rechazar</button>':''}<button type="button" class="mini" data-a="aj">Corregir</button><button type="button" class="mini bad" data-a="del">Borrar</button></div>`}
+    </div>`};
+  let cuerpo;
+  if(AV==='users'){
+    cuerpo=AU==='…'||AU===null?'<p class="hint">Cargando usuarios…</p>':AU.err?`<p class="hint">${esc(AU.err)}</p>`:
+      `<p class="hint" style="margin:0 0 6px">Los jueces pueden validar o rechazar marcas. Los administradores, además, corrigen marcas y gestionan usuarios.</p>`+AU.map(u=>`<div class="amk" data-uid="${esc(u.id)}">
+        <div class="ainfo"><b>${esc(u.nombre)}</b>${u.yo?' (tú)':''}<br><small>${esc(u.email)} · alta ${admFecha(u.creado*1000)}</small><br><small>${u.marcas} marca${u.marcas===1?'':'s'} · ${u.videos} vídeo${u.videos===1?'':'s'} (${String(u.mb).replace('.',',')} MB)</small></div>
+        <div class="aact"><label class="arol">Rol<select data-a="rol"${u.yo||u.fijo?' disabled':''}><option value=""${u.rol===''?' selected':''}>Usuario</option><option value="juez"${u.rol==='juez'?' selected':''}>Juez</option><option value="admin"${u.rol==='admin'?' selected':''}>Administrador</option></select></label>${u.yo||u.fijo?'':'<button type="button" class="mini bad" data-a="delu">Borrar usuario</button>'}</div>
+      </div>`).join('');
+  }else{
+    const L=AV==='pend'?M.filter(x=>x.st==='pend'):M;
+    cuerpo=!ready?'<p class="hint">Cargando las marcas…</p>':L.length?L.map(marca).join(''):`<p class="hint">${AV==='pend'?'No hay marcas pendientes. ¡Todo al día!':'Todavía no hay marcas.'}</p>`;
+  }
+  const foco=document.activeElement&&box.contains(document.activeElement)?document.activeElement.dataset.av:null;
+  box.innerHTML=`<h2>Administración</h2><p class="hint" style="margin:0 0 14px">Hola, ${esc(ADM.yo.nombre)}. Valida las marcas de Compite mirando el vídeo, corrígelas si hace falta y gestiona los usuarios.</p>
+    <div class="stats"><div class="hot"><b>${n.pend}</b><small>pendientes</small></div><div><b>${n.ok}</b><small>validadas</small></div><div><b>${n.rej}</b><small>rechazadas</small></div><div><b>${Array.isArray(AU)?AU.length:'–'}</b><small>usuarios</small></div></div>
+    <div class="seg" role="group" aria-label="Qué ver" style="margin-top:16px"><button type="button" data-av="pend" aria-pressed="${AV==='pend'}">Pendientes (${n.pend})</button><button type="button" data-av="todas" aria-pressed="${AV==='todas'}">Todas</button><button type="button" data-av="users" aria-pressed="${AV==='users'}">Usuarios</button></div>
+    <p id="aMsg" role="status" class="hint" style="margin:0 0 6px">${esc(AMSG)}</p>${cuerpo}`;
+  if(foco)box.querySelector(`[data-av="${foco}"]`)?.focus();
+  if(AE)$('aNew')?.focus();
+};
+const admAviso=t=>{AMSG=t;const p=$('aMsg');if(p)p.textContent=t};
+const admErr=e=>admAviso(e.red?'No hay conexión con el servidor. Inténtalo de nuevo.':e.message||'No se pudo hacer.');
+$('adm').addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b||!ADM)return;
+  if(b.dataset.av){AV=b.dataset.av;AE=null;AMSG='';if(AV==='users')admU();renderAdm();return}
+  const card=b.closest('.amk');if(!card)return;
+  const a=b.dataset.a,uid=card.dataset.u,rid=card.dataset.r,r=RETOS.find(x=>x.id===rid),m=uid&&ROWS.get(uid)?.marcas?.[rid];
+  try{
+    if(a==='ver'){selR=rid;openCV(uid);return}
+    if(a==='ok'||a==='rej'){await cdb.doc('jueces/'+uid+'__'+rid).set({ok:a==='ok',ts:m.ts,by:ME});admAviso(a==='ok'?'Marca validada.':'Marca rechazada.');return}
+    if(a==='aj'){AE=uid+'__'+rid;AMSG='';renderAdm();return}
+    if(a==='cancelar'){AE=null;renderAdm();return}
+    if(a==='guardar'){
+      const v=parseV(r,$('aNew').value);
+      if(!(v>0)||v>MAXV[r.u])return admAviso(r.u==='t'?'Escribe el tiempo como minutos:segundos, por ejemplo 3:45.':'Escribe un valor válido.');
+      await ADM.req('PUT','/admin/marcas/'+uid+'/'+rid,{v});AE=null;ADM.refresh();admAviso(`Marca corregida: ${showV(r,v)}.`);return}
+    if(a==='del'){if(!confirm(`¿Borrar la marca de ${admNom(uid)} en ${r.n}? Se borra también su vídeo. No se puede deshacer.`))return;
+      await ADM.req('DELETE','/admin/marcas/'+uid+'/'+rid);ADM.refresh();admAviso('Marca borrada.');return}
+    if(a==='delu'){const u=AU.find(x=>x.id===card.dataset.uid);
+      if(!confirm(`¿Borrar la cuenta de ${u.nombre} (${u.email})? Se borran sus marcas y sus vídeos. No se puede deshacer.`))return;
+      await ADM.req('DELETE','/admin/usuarios/'+u.id);ADM.refresh();admU();admAviso('Usuario borrado.');return}
+  }catch(e){admErr(e)}
+});
+$('adm').addEventListener('change',async ev=>{
+  const t=ev.target;if(t.dataset.a!=='rol'||!ADM)return;
+  const u=AU.find(x=>x.id===t.closest('.amk').dataset.uid);
+  try{await ADM.req('PUT','/admin/usuarios/'+u.id+'/rol',{rol:t.value});u.rol=t.value;admAviso(`${u.nombre} ahora es ${t.value==='admin'?'administrador':t.value==='juez'?'juez':'usuario'}. Lo verá la próxima vez que abra Ufit.`)}
+  catch(e){t.value=u.rol;admErr(e)}
+});
+if(window.UFIT_ADM)admOn();
+
 /* ---------- Nutrición: dieta, lista de la compra y suplementación ---------- */
 /* Valores por 100 g (aprox.). eur: €/kg orientativo. sl: b desayuno, m comida/cena, s tentempié */
 const FD=[
@@ -2486,8 +2572,8 @@ writeProf(NS.prof);
 
 /* Pantallas: cada sección en su pantalla, con menú ☰ y barra inferior */
 function irSesion(){if(location.hash==='#sesion')route();else location.hash='#sesion'}
-const TIT={inicio:'Inicio',entrena:'Entrenar hoy',sesion:'Mi sesión',programas:'Programas',carreras:'Preparar una carrera',compite:'Compite',reto:'Reto',ndatos:'Mis datos',dieta:'Mi dieta',compra:'Lista de la compra',supl:'Suplementación'};
-const GRUPO={inicio:'inicio',entrena:'entrena',sesion:'entrena',programas:'entrena',carreras:'entrena',compite:'compite',reto:'compite',ndatos:'nutricion',dieta:'nutricion',compra:'nutricion',supl:'nutricion'};
+const TIT={admin:'Administración',inicio:'Inicio',entrena:'Entrenar hoy',sesion:'Mi sesión',programas:'Programas',carreras:'Preparar una carrera',compite:'Compite',reto:'Reto',ndatos:'Mis datos',dieta:'Mi dieta',compra:'Lista de la compra',supl:'Suplementación'};
+const GRUPO={admin:'admin',inicio:'inicio',entrena:'entrena',sesion:'entrena',programas:'entrena',carreras:'entrena',compite:'compite',reto:'compite',ndatos:'nutricion',dieta:'nutricion',compra:'nutricion',supl:'nutricion'};
 const NSEC={dieta:'dieta',compra:'compra',supl:'supl'};
 let pant=null;
 const route=()=>{let h=location.hash.slice(1);
@@ -2501,6 +2587,7 @@ const route=()=>{let h=location.hash.slice(1);
   f.hidden=h!=='entrena';$('sesW').hidden=h!=='sesion';
   vc.hidden=GRUPO[h]!=='compite';
   $('vn').hidden=GRUPO[h]!=='nutricion';
+  $('va').hidden=h!=='admin';if(h==='admin')renderAdm();
   nf.hidden=h!=='ndatos';$('nOut').hidden=!NSEC[h];
   if(h==='programas'||h==='carreras'){const v=h==='carreras'?'race':'obj';if(PR.view!==v){PR.view=v;psave()}renderProgs()}
   if(NSEC[h]&&NS.sec!==NSEC[h]){NS.sec=NSEC[h];nsave()}
@@ -2526,8 +2613,8 @@ addEventListener('hashchange',route);route();
     [cdb,cu,cas]=await Promise.all([use('db'),use('user'),use('assets')]);
     if(!cdb){clearTimeout(to);return stat('Inicia sesión en Claude para ver y subir marcas.',1)}
     ME=cu?await cu.id():null;CAN=cu?!!(await cu.canEdit()):false;
-    cdb.collection('jueces').onSnapshot(s=>{JUD=new Map(s.docs.map(d=>[d.id,d.data()]));renderC()},()=>{});
-    cdb.collection('marcas').onSnapshot(s=>{clearTimeout(to);ready=true;ROWS=new Map(s.docs.map(d=>[d.id,d.data()]));
+    cdb.collection('jueces').onSnapshot(s=>{JUD=new Map(s.docs.map(d=>[d.id,d.data()]));renderC();admRe()},()=>{});
+    cdb.collection('marcas').onSnapshot(s=>{clearTimeout(to);ready=true;ROWS=new Map(s.docs.map(d=>[d.id,d.data()]));admRe();
       stat(`${ROWS.size} ${ROWS.size===1?'atleta compite':'atletas compiten'} · ${RETOS.length} retos abiertos${CAN?' · eres juez: abre un vídeo para validar o rechazar la marca':''}`);renderC()},
       ()=>{clearTimeout(to);stat('No tienes acceso a la clasificación.',1)});
   }catch(e){clearTimeout(to);stat('No se pudo conectar con la competición.',1)}
