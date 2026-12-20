@@ -421,6 +421,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
  .tile{padding:14px 12px;min-height:108px}.tile b{font-size:15.5px}
 }
 @media(max-width:340px){.tiles{gap:8px}.tile span{display:none}.tile{min-height:84px}.abar .logo{font-size:22px}.abar .ham{width:42px;height:42px}}
+.grsel{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:var(--accSoft,rgba(255,138,0,.16));color:#ffb347;font-weight:800;font-size:14px}
 /* Barra inferior */
 #barra{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);background:#0a1260;border-top:2px solid #1f3bff;padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 #barra a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:#a9b2e8;text-decoration:none;font-size:12.5px;font-weight:800;border-radius:14px;min-height:52px;box-sizing:border-box}
@@ -661,6 +662,14 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
         <label><input type="radio" name="t" id="t45" value="45"><span>45′</span></label>
         <label><input type="radio" name="t" id="t60" value="60"><span>60′</span></label>
       </div>
+    </fieldset>
+    <fieldset>
+      <legend>¿Qué quieres trabajar?</legend>
+      <div class="chips" id="grs">
+        <label><input type="checkbox" id="grAll" value="all" checked><span>Cuerpo completo</span></label>
+        <label><input type="checkbox" name="gr" value="pe"><span>Pecho</span></label><label><input type="checkbox" name="gr" value="es"><span>Espalda</span></label><label><input type="checkbox" name="gr" value="ho"><span>Hombros</span></label><label><input type="checkbox" name="gr" value="br"><span>Brazos</span></label><label><input type="checkbox" name="gr" value="pi"><span>Piernas</span></label><label><input type="checkbox" name="gr" value="gl"><span>Glúteos</span></label><label><input type="checkbox" name="gr" value="ab"><span>Abdomen</span></label><label><input type="checkbox" name="gr" value="ca"><span>Cardio</span></label>
+      </div>
+      <p class="hint" id="grHint" style="margin:10px 0 0">Elige uno o varios grupos y la sesión será solo de eso. Por ejemplo, pecho y espalda.</p>
     </fieldset>
     <fieldset>
       <legend>Tu nivel</legend>
@@ -949,6 +958,10 @@ const EX=[
 /* ---------- Animaciones: figura articulada que ejecuta cada ejercicio ---------- */
 const AN='squat lunge bridge wallsit stepup goblet:kbc sumo:kbc swing:kbc rdl:db2 bulgarian:db2 squatHang:db2 trxSquat trxLunge legpress legext legcurl abductor hipthrust pushup inclinepush benchdip pike dips ohp:db2 benchpress:db2 inclinepress:db2 ohp1:kb1 trxpress machinepress machineohp pullup invrow superman wallret trxrow facepull row1:db1 row1:kb1 pulldown cablerow plank sideplank birddog deadbug breath legraise trxtuck trxrollout twist:kbc farmer:kb2 farmer:db2 pallof jacks burpee climber skip march box sprint elliptical rower thruster:db2 clean:kb1'.split(' ');
 EX.forEach((e,i)=>{const[a,h]=AN[i].split(':');e.a=a;e.h=h||''});
+/* Grupos musculares que trabaja cada ejercicio (mismo orden que EX) */
+const GR={pe:'Pecho',es:'Espalda',ho:'Hombros',br:'Brazos',pi:'Piernas',gl:'Glúteos',ab:'Abdomen',ca:'Cardio'};
+const EXG=['pi gl','pi gl','gl','pi','pi gl','pi gl','pi gl','gl','gl pi','pi gl','pi gl','pi','pi gl','pi gl','pi','pi','gl','gl','pe br','pe','br','ho','pe br','ho','pe','pe ho','ho','pe','pe','ho','es br','es br','es','es ho','es br','ho es','es br','es','es br','es','ab','ab','ab','ab','ab','ab','ab','ab','ab','ab br','ab br','ab','ca','ca','ca','ca','ca','ca','ca','ca','ca','ca pi ho','ca gl'];
+EX.forEach((e,i)=>{e.g=EXG[i].split(' ')});
 
 const PAT={
  squat:{k:[{},{T:40,th:85,sh:-20,ua:85,fa:85}],cue:'Pies a la anchura de los hombros. Lleva la cadera atrás y abajo con la espalda recta y el pecho alto, y sube empujando el suelo.'},
@@ -1169,7 +1182,8 @@ const cfg=()=>{
     lv:+f.querySelector('[name=lv]:checked').value,
     tri:+f.querySelector('[name=tri]:checked').value,
     les,
-    zones:les?q('#zones input:checked'):[]
+    zones:les?q('#zones input:checked'):[],
+    gr:q('#grs input[name=gr]:checked')
   };
 };
 
@@ -1191,6 +1205,14 @@ const choose=(cat,c,used)=>{
   return cands.length?pick(cands):null;
 };
 
+const chooseG=(gs,c,used)=>{
+  let cands=EX.filter(e=>e.g.some(g=>gs.includes(g))&&fits(e,c)&&!used.includes(e.id));
+  /* primero los que trabajan el grupo como principal */
+  const main=cands.filter(e=>gs.includes(e.g[0]));if(main.length)cands=main;
+  const eq=cands.filter(e=>e.m!=='peso');
+  if(eq.length&&Math.random()<.7)cands=eq;
+  return cands.length?pick(cands):null;
+};
 const rest=(e,c)=>Math.max(15,e.d+LV[lvOf(c)].dr+(c.emb?TRI[c.tri||1].dr:0));
 const SPLIT={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4]};
 const circs=(n=state.ids.length)=>{let a=0;return (SPLIT[n]||[n]).map(k=>{const g=[];for(let j=0;j<k;j++)g.push(a++);return g})};
@@ -1214,7 +1236,14 @@ const build=(pr=null)=>{
   const pg=pr&&PROGS.find(x=>x.id===pr.id);
   if(pg){c.pk=pg.emb?1:WK[wkPhase(pr.w,pg.w)].k;c.pn=`${pg.n} · semana ${pr.w+1}, día ${pr.d+1}`}
   const ord=pg?pg.ord:ORDER;
-  for(let i=0;i<PLAN[c.t].n;i++){
+  if(pg)c.gr=[];
+  if(c.gr&&c.gr.length){
+    /* Solo los grupos elegidos, alternándolos: pecho, espalda, pecho, espalda… */
+    for(let i=0;i<PLAN[c.t].n;i++){
+      let e=chooseG([c.gr[i%c.gr.length]],c,used)||chooseG(c.gr,c,used);
+      if(e)used.push(e.id);
+    }
+  }else for(let i=0;i<PLAN[c.t].n;i++){
     let e=choose(ord[i%ord.length],c,used);
     if(!e)for(const k of Object.keys(CAT)){e=choose(k,c,used);if(e)break}
     if(e)used.push(e.id);
@@ -1226,6 +1255,13 @@ const build=(pr=null)=>{
 
 const swap=i=>{
   const c=state.cfg,cur=EX[state.ids[i]];
+  if(c.gr&&c.gr.length){
+    const mine=cur.g.filter(g=>c.gr.includes(g));
+    const e=chooseG(mine.length?mine:c.gr,c,state.ids)||chooseG(c.gr,c,state.ids);
+    if(!e){note(i,'No hay más ejercicios de ese grupo con tu material');return}
+    state.ids[i]=e.id;state.done=state.done.filter(d=>d!==i);render();save();
+    const li=out.querySelectorAll('.ex')[i];li&&li.classList.add('flash');return;
+  }
   let e=choose(cur.c,c,state.ids);
   if(!e)for(const k of Object.keys(CAT)){e=choose(k,c,state.ids);if(e)break}
   if(!e){note(i,'No hay más alternativas con tu material y lugar');return}
@@ -1253,11 +1289,12 @@ const render=()=>{
     </li>`};
   const alerts=[];
   if(c.emb)alerts.push(`<b>Embarazo · ${TRI[c.tri||1].n}:</b> intensidad moderada (deberías poder hablar mientras entrenas), sin impactos ni ejercicios tumbada boca arriba o boca abajo. ${c.tri===3?'Último trimestre: sesión corta y suave, máximo 2 rondas.':c.tri===2?'Segundo trimestre: menos repeticiones y descansos más largos que en el primero.':'Primer trimestre: descansos más largos de lo normal.'} Para si notas mareo, dolor o pérdidas.`);
+  if(c.gr&&c.gr.length&&state.ids.length<PLAN[c.t].n)alerts.push(`<b>${c.gr.map(g=>GR[g]).join(' y ')}:</b> con tu lugar y material solo hay ${state.ids.length} ejercicio${state.ids.length===1?'':'s'} de ${c.gr.length>1?'estos grupos':'este grupo'}, así que hacemos más vueltas. Marca más material o añade otro grupo para tener más variedad.`);
   if(c.zones.length)alerts.push(`<b>Lesión (${c.zones.map(z=>ZN[z]).join(', ')}):</b> hemos quitado los ejercicios que cargan esa zona. Trabaja sin dolor y detente si aparece.`);
   if(c.les&&!c.zones.length)alerts.push('<b>Lesiones:</b> indica la zona lesionada para adaptar los ejercicios.');
   out.innerHTML=`
     <div class="wk-head"><h2>Tu entrenamiento de ${c.t} minutos en ${PLACE[c.p]}</h2></div>
-    ${c.pn?`<p class="hint" style="margin:6px 0 0">Programa ${c.pn}</p>`:''}
+    ${c.pn?`<p class="hint" style="margin:6px 0 0">Programa ${c.pn}</p>`:''}${c.gr&&c.gr.length&&!c.pn?`<p class="grsel">Solo ${c.gr.map(g=>GR[g].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1')}</p>`:''}
     <div class="stats">
       <div class="hot"><b>${G.length}×${R}</b><small>circuitos × rondas</small></div>
       <div><b>${state.ids.length}</b><small>ejercicios</small></div>
@@ -1458,6 +1495,11 @@ f.addEventListener('change',ev=>{
   sync();
 });
 f.addEventListener('submit',ev=>{ev.preventDefault();build(null);irSesion()});
+/* «Cuerpo completo» y los grupos se excluyen: marcar un grupo quita «Cuerpo completo» y al revés */
+$('grs').addEventListener('change',ev=>{const t=ev.target;
+  if(t.id==='grAll'){if(t.checked)f.querySelectorAll('#grs input[name=gr]').forEach(e=>e.checked=false);else t.checked=true}
+  else $('grAll').checked=!f.querySelector('#grs input[name=gr]:checked');
+});
 
 /* Guardar ajustes y rutina en este navegador */
 const KEY='ufitness-v1';
@@ -1470,6 +1512,7 @@ const apply=s=>{
   f.querySelectorAll('#mats input').forEach(e=>e.checked=c.mats.includes(e.value));
   set('n-emb',c.emb);set('n-les',c.les);set('lv'+(c.lv||2),true);set('tri'+(c.tri||1),true);
   f.querySelectorAll('#zones input').forEach(e=>e.checked=c.zones.includes(e.value));
+  const gr=c.gr||[];f.querySelectorAll('#grs input[name=gr]').forEach(e=>e.checked=gr.includes(e.value));$('grAll').checked=!gr.length;
   state={ids:(s.ids||[]).filter(id=>EX[id]),done:s.done||[],cfg:c,mode:s.mode||'circ',cw:s.cw||40,cr:s.cr??20,guia:s.guia||'guiado',prog:s.prog||null,logged:!!s.logged};
   return true;
 };
