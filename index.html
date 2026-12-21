@@ -1734,6 +1734,8 @@ const CAT={pi:'Piernas',em:'Empuje',tr:'Tracción',co:'Core',ca:'Cardio'};
 const ORDER=['pi','em','tr','co','ca','pi','em','tr'];
 const PLAN={20:{n:4,w:3,f:2},30:{n:5,w:4,f:3},45:{n:6,w:5,f:4},60:{n:8,w:7,f:5},90:{n:10,w:8,f:6}};
 const WARM=['Movilidad de tobillos, caderas y hombros','Marcha con elevación de rodillas','Rotaciones de tronco','Sentadillas lentas sin peso'];
+const WUP=['Círculos de brazos y movilidad de hombros','Gato-vaca y rotaciones de tronco','Apertura de brazos y retracción de escápulas','Flexiones suaves en la pared'],WLO=['Marcha con elevación de rodillas','Movilidad de tobillos y caderas','Puentes de glúteo lentos','Sentadillas lentas sin peso'];
+const warmOf=c=>{const g=c.gr||[],lo=['cu','fe','gl','ge'],l=g.filter(x=>lo.includes(x)).length;return !g.length||g.some(x=>x==='ca'||x==='ab')||(l&&l<g.length)?WARM:l?WLO:WUP};
 const COOL=['Estiramiento de cuádriceps e isquios','Estiramiento de pecho y hombros','Postura del niño y respiración profunda'];
 
 const $=i=>document.getElementById(i);
@@ -1767,7 +1769,11 @@ const cfg=()=>{
   };
 };
 
+/* Casi iguales a otro ejercicio: siguen en la lista para que las sesiones guardadas no cambien, pero ya no se proponen */
+const DUP=new Set([302,303,307,308,311,312,313,322,325,326,327,328,329,330,331,332,345,346,349,351,355,356,359,362,363,384,385,390,391,397,399,413,415,417,419,425,432,437]);
 const fits=(e,c)=>{
+  if(DUP.has(e.id))return false;
+  if(e.a==='breath'&&!c.emb)return false;
   if(!e.p.includes(c.p))return false;
   if(e.m!=='peso'&&!c.mats.includes(e.m))return false;
   if(c.emb&&e.x.includes('e'))return false;
@@ -1778,43 +1784,81 @@ const fits=(e,c)=>{
   return true;
 };
 const pick=(list)=>list[Math.floor(Math.random()*list.length)];
-const choose=(cat,c,used)=>{
-  let cands=EX.filter(e=>e.c===cat&&fits(e,c)&&!used.includes(e.id));
-  /* en circuitos, sobre todo ejercicios multiarticulares */
-  const cp=cands.filter(e=>COMP.has(e.a)||e.c==='co'||e.c==='ca');if(cp.length&&Math.random()<.8)cands=cp;
-  /* da preferencia al material elegido frente al peso corporal */
-  const eq=cands.filter(e=>e.m!=='peso');
-  if(eq.length&&Math.random()<.7)cands=eq;
-  return cands.length?pick(cands):null;
+/* ---------- Circuitos por patrones de movimiento ----------
+   Cada hueco de la sesión tiene un papel: rodilla (sq), cadera (hi), empuje horizontal (ph) y vertical (pv), tirón (pl),
+   una pierna (un), detalle (ac), core (co) o cardio (ca). Así cada bloque reparte el trabajo y no carga lo mismo dos veces seguidas. */
+const inS=t=>{const z=new Set(t.split(' '));return e=>z.has(e.a)};
+const RSQ=inS('squat squatHang goblet sumo trxSquat lunge bulgarian trxLunge stepup legpress bbsquat frontsquat smithsq hack lungeBar sidelunge pistol'),
+ RHI=inS('hipthrust rdl rdl1 swing deadlift rackpull goodmorning pullthru bridge trxHam nordic hyper'),
+ RUN=inS('lunge bulgarian trxLunge stepup lungeBar sidelunge pistol rdl1'),
+ RPH=inS('pushup inclinepush kneepush declinepush benchpress inclinepress declinepress floorpress trxpress machinepress standpress wallpush'),
+ RPV=inS('pike ohp ohp1 ohpSeat pushpress machineohp handstand'),
+ RPL=inS('pullup invrow trxrow row1 pulldown cablerow bbrow bandrow renegade');
+const ROLE={
+ sq:e=>e.c==='pi'&&RSQ(e),hi:e=>e.c==='pi'&&RHI(e),un:e=>e.c==='pi'&&RUN(e),
+ ph:e=>e.c==='em'&&RPH(e),pv:e=>e.c==='em'&&RPV(e),pl:e=>e.c==='tr'&&RPL(e),
+ ac:e=>['pi','em','tr'].includes(e.c)&&!COMP.has(e.a)&&e.a!=='wallsit',
+ co:e=>e.c==='co'&&e.a!=='breath',ca:e=>e.c==='ca',
+ pi:e=>e.c==='pi',em:e=>e.c==='em',tr:e=>e.c==='tr',cb:e=>e.c==='co'};
+const RFB={sq:['pi'],hi:['pi'],un:['sq','pi'],ph:['em'],pv:['ph','em'],pl:['tr'],ac:['em','tr','pi'],co:['cb'],ca:['co','cb']};
+const roleOf=e=>['sq','hi','ph','pv','pl','co','ca','ac'].find(r=>ROLE[r](e))||e.c;
+/* Cardio de varios minutos (bici, cinta, carrera) no cabe entre ejercicios de un circuito */
+const LARGO=e=>/min|200 m/.test(e.r);
+/* Aplica preferencias en orden: cada una solo si deja alguna opción */
+const pref=(l,...t)=>{for(const f of t){const k=l.filter(f);if(k.length)l=k}return l};
+/* Como mucho dos materiales distintos por bloque, para no ir de una punta a otra del gimnasio */
+const okMat=ms=>e=>e.m==='peso'||ms.includes(e.m)||new Set(ms).size<2;
+const matsDe=(ids,skip)=>[...new Set(ids.filter(id=>id!==skip).map(id=>EX[id].m).filter(m=>m!=='peso'))];
+const chooseR=(role,c,used,ms=[])=>{
+  const ua=new Set(used.map(id=>EX[id].a));
+  let l=EX.filter(e=>ROLE[role](e)&&fits(e,c)&&!used.includes(e.id)&&!LARGO(e));
+  l=pref(l,e=>!ua.has(e.a),okMat(ms));
+  if(Math.random()<.75)l=pref(l,e=>e.m!=='peso');
+  return l.length?pick(l):null;
 };
-
-const chooseG=(gs,c,used)=>{
-  let cands=EX.filter(e=>e.g.some(g=>gs.includes(g))&&fits(e,c)&&!used.includes(e.id));
+const chain=(role,f)=>{for(const r of [role,...(RFB[role]||[])]){const e=f(r);if(e)return e}return null};
+const TPL={4:['sq','ph','pl','co'],5:['sq','ph','pl','hi','co'],6:['sq','ph','pl','hi','pv','co'],8:['sq','ph','pl','hi','pv','pl','ca','co'],10:['sq','ph','pl','hi','pv','pl','un','ac','ca','co']};
+const TIT_B={1:['Cuerpo completo'],2:['Fuerza principal','Fuerza y core'],3:['Fuerza principal','Fuerza complementaria','Remate final'],4:['Fuerza principal','Fuerza complementaria','Detalle y equilibrio','Remate final']};
+/* La mitad de los días se empieza por la cadera y el empuje vertical, para que no salga siempre la misma sesión */
+const INV={sq:'hi',hi:'sq',ph:'pv',pv:'ph'};
+const rolesDe=(n,ord)=>{
+  if(!ord||ord===ORDER){const t=TPL[n];return Math.random()<.5?t.map(r=>INV[r]||r):t}
+  const k={pi:0,em:0},alt={pi:['sq','hi'],em:['ph','pv']};
+  return Array.from({length:n},(_,i)=>ord[i%ord.length]).map(x=>x==='tr'?'pl':alt[x]?alt[x][k[x]++%2]:x);
+};
+const chooseG=(gs,c,used,comp,ms=[])=>{
+  const ua=new Set(used.map(id=>EX[id].a)),solo=c.gr.length===1&&c.gr[0]==='ca';
+  let l=EX.filter(e=>e.g.some(g=>gs.includes(g))&&fits(e,c)&&!used.includes(e.id)&&(solo||!LARGO(e)));
   /* primero los que trabajan el grupo como principal */
-  const main=cands.filter(e=>gs.includes(e.g[0]));if(main.length)cands=main;
-  const eq=cands.filter(e=>e.m!=='peso');
-  if(eq.length&&Math.random()<.7)cands=eq;
-  return cands.length?pick(cands):null;
+  l=pref(l,e=>gs.includes(e.g[0]),e=>!ua.has(e.a));
+  if(!gs.includes('ca'))l=pref(l,e=>e.c!=='ca');
+  if(comp!=null)l=pref(l,e=>(isComp(e)||e.c==='co'||e.c==='ca')===comp);
+  l=pref(l,okMat(ms));
+  if(Math.random()<.75)l=pref(l,e=>e.m!=='peso');
+  return l.length?pick(l):null;
 };
 /* ---------- Culturismo: ejercicios por grupo, series, repeticiones y descansos ---------- */
 const COMP=new Set('squat squatHang goblet sumo trxSquat lunge bulgarian trxLunge stepup legpress hipthrust rdl swing pushup inclinepush benchdip pike dips ohp ohp1 benchpress inclinepress trxpress machinepress machineohp pullup invrow trxrow row1 pulldown cablerow thruster clean bbsquat frontsquat smithsq hack lungeBar sidelunge pistol deadlift rackpull rdl1 goodmorning pullthru nordic declinepress floorpress declinepush kneepush wallpush sphinx handstand ohpSeat pushpress bbrow bandrow renegade hyper uprow'.split(' '));
 const isComp=e=>COMP.has(e.a);
 const isB=(c=state.cfg)=>!!c&&c.st==='cul';
 const BIG=new Set(['pe','es','cu','fe','gl','ho']);
-const FULLB=['cu','pe','es','ho','fe','bi','tc','ab'];
+const FULLB=['cu','pe','es','fe','ho','ab','bi','tc'];
+/* Cuerpo completo por series: menos series por ejercicio para que entren todos los movimientos grandes */
+const fullB=c=>!(c.gr&&c.gr.length);
+const chgB=c=>fast()?45:fullB(c)||c.t<=30?60:90;
 const BB={1:{sc:3,si:3,rc:'10–12',ri:'12–15'},2:{sc:4,si:3,rc:'8–10',ri:'10–12'},3:{sc:4,si:4,rc:'6–8',ri:'10–12'}};
 const WARMB=['5 minutos de cardio suave (bici, elíptica o cinta)','Movilidad de las articulaciones que vas a entrenar','2 series de aproximación ligeras del primer ejercicio (15 y 8 repeticiones)'];
 const timed=e=>/^\d+\s*(s|min|m)\b/.test(e.r);
-const setsOf=(e,c)=>{let n=isComp(e)?BB[lvOf(c)].sc:BB[lvOf(c)].si;if(c.emb)n=Math.min(n,3);if(c.pk&&c.pk<.85)n--;return Math.max(2,n)};
+const setsOf=(e,c)=>{let n=isComp(e)?BB[lvOf(c)].sc:BB[lvOf(c)].si;if(fullB(c))n=c.t<=30?2:c.t<90?3:n;else if(c.t<=45)n=3;if(c.emb)n=Math.min(n,3);if(c.pk&&c.pk<.85)n--;return Math.max(2,n)};
 const repsB=(e,c)=>{
   if(timed(e))return scaleR(e.r,kOf(c));
   if(/^21 /.test(e.r))return e.r;
   const L=BB[lvOf(c)],m=e.r.match(/por (brazo|pierna|lado)/);
   return (isComp(e)?L.rc:L.ri)+(m?' '+m[0]:' reps');
 };
-const restB=(e,c)=>{let r=isComp(e)?(lvOf(c)===1?90:100):60;if(e.c==='ca')r=60;if(fast())r=Math.round(r*.6/5)*5;return r+(c.emb?15:0)};
+const restB=(e,c)=>{let r=isComp(e)?(fullB(c)||c.t<=30?75:lvOf(c)===1?90:100):60;if(e.c==='ca')r=60;if(fast())r=Math.round(r*.6/5)*5;return r+(c.emb?15:0)};
 const workB=(e,c)=>{if(timed(e)){const m=repsB(e,c).match(/^(\d+)\s*(s|min|m)/);const v=m[2]==='min'?+m[1]*60:m[2]==='m'?60:+m[1];return Math.min(v,300)}return isComp(e)?45:40};
-const exSecB=(e,c)=>{const n=setsOf(e,c);return n*workB(e,c)+(n-1)*restB(e,c)+(fast()?45:90)+(fast()?0:15)};
+const exSecB=(e,c)=>{const n=setsOf(e,c);return n*workB(e,c)+(n-1)*restB(e,c)+chgB(c)+(fast()?0:15)};
 const chooseB=(gs,c,used,comp)=>{
   let cands=EX.filter(e=>!used.includes(e.id)&&fits(e,c)&&e.g.some(g=>gs.includes(g)));
   if(!gs.includes('ca'))cands=cands.filter(e=>e.c!=='ca');
@@ -1837,7 +1881,7 @@ const buildB=c=>{
     const e=chooseB([g],c,used,want)||chooseB([g],c,used,null);
     if(!e){dead.add(g);continue}
     const cost=exSecB(e,c);
-    if(used.length>=2&&spent+cost>budget){dead.add(g);if(full)break;continue}
+    if(used.length>=2&&spent+cost>budget){dead.add(g);continue}
     used.push(e.id);gof.push(g);per[g]=n+1;spent+=cost;
   }
   /* Orden: por grupo (cardio al final) y, dentro de cada grupo, primero los multiarticulares */
@@ -1854,14 +1898,14 @@ const stepsB=c=>{
       const lastEx=i===ids.length-1;
       if(k===S&&lastEx)break;
       if(k<S)o.push({k:'rest',d:restB(e,c),i,set:k+1,sets:S});
-      else o.push({k:'rest',d:q?45:90,i:i+1,set:1,sets:setsOf(EX[ids[i+1]],c),big:'Cambio de ejercicio'});
+      else o.push({k:'rest',d:chgB(c),i:i+1,set:1,sets:setsOf(EX[ids[i+1]],c),big:'Cambio de ejercicio'});
     }
   });
   return o;
 };
 const grTxt=gr=>'Solo '+gr.map(g=>GR[g].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' y $1');
-const rest=(e,c)=>Math.max(15,e.d+LV[lvOf(c)].dr+(c.emb?TRI[c.tri||1].dr:0));
-const SPLIT={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[5,4],10:[5,5]};
+const rest=(e,c)=>Math.max(15,Math.min(e.d,60)+LV[lvOf(c)].dr+(c.emb?TRI[c.tri||1].dr:0));
+const SPLIT={1:[1],2:[2],3:[3],4:[4],5:[3,2],6:[3,3],7:[4,3],8:[3,3,2],9:[3,3,3],10:[3,3,2,2]};
 const circs=(n=state.ids.length)=>{let a=0;return (SPLIT[n]||[n]).map(k=>{const g=[];for(let j=0;j<k;j++)g.push(a++);return g})};
 const LET='ABCD';
 const fast=()=>state.guia==='rapido';
@@ -1886,21 +1930,24 @@ const build=(pr=null)=>{
   if(pg){if(pg.st){c.st=pg.st;c.gr=pg.days[pr.d%pg.days.length];c.pn+=' · '+c.gr.map(g=>GR[g]).join(', ')}else{c.st='fun';c.gr=[]}}
   if(c.st==='cul'){
     const B=buildB(c);
-    state={...state,ids:B.ids,gs:B.gs,done:[],cfg:c};
+    state={...state,ids:B.ids,gs:B.gs,ro:[],tt:false,seen:{},done:[],cfg:c};
     render();save();return;
   }
+  const N=PLAN[c.t].n,B=circs(N),bl=[],ro=[];B.forEach((g,k)=>g.forEach(i=>bl[i]=k));
+  const ms=i=>matsDe(used.filter((_,j)=>bl[j]===bl[i]));
   if(c.gr&&c.gr.length){
-    /* Solo los grupos elegidos, alternándolos: pecho, espalda, pecho, espalda… */
-    for(let i=0;i<PLAN[c.t].n;i++){
-      let e=chooseG([c.gr[i%c.gr.length]],c,used)||chooseG(c.gr,c,used);
+    /* Solo los grupos elegidos, alternándolos; primero los ejercicios grandes y después los de detalle */
+    for(let i=0;i<N;i++){
+      const comp=i<Math.ceil(N/2),e=chooseG([c.gr[i%c.gr.length]],c,used,comp,ms(used.length))||chooseG(c.gr,c,used,comp,ms(used.length));
       if(e)used.push(e.id);
     }
-  }else for(let i=0;i<PLAN[c.t].n;i++){
-    let e=choose(ord[i%ord.length],c,used);
-    if(!e)for(const k of Object.keys(CAT)){e=choose(k,c,used);if(e)break}
-    if(e)used.push(e.id);
-  }
-  state={...state,ids:used,gs:[],done:[],cfg:c};
+  }else rolesDe(N,ord).forEach(r=>{
+    let e=chain(r,x=>chooseR(x,c,used,ms(used.length)));
+    if(!e)for(const k of Object.keys(CAT)){e=chooseR(k,c,used);if(e)break}
+    if(e){used.push(e.id);ro.push(r)}
+  });
+  const tt=!(c.gr&&c.gr.length)&&(!pg||pg.ord===ORDER)&&used.length===N;
+  state={...state,ids:used,gs:[],ro,tt,seen:{},done:[],cfg:c};
   if(c.emb&&state.mode==='tabata')state.mode='circ';
   render();save();
 };
@@ -1910,6 +1957,7 @@ const swap=i=>{
   state.seen=state.seen||{};const vis=state.seen[i]=state.seen[i]||[];if(!vis.includes(cur.id))vis.push(cur.id);
   const pat=new Set(state.ids.map(id=>EX[id].a));
   const usedAll=[...state.ids,...vis],usedFresh=[...usedAll,...EX.filter(e=>pat.has(e.a)).map(e=>e.id)];
+  const ms=matsDe((circs().find(g=>g.includes(i))||[]).map(j=>state.ids[j]),cur.id);
   const tryU=f=>f(usedFresh)||f(usedAll)||(state.seen[i]=[cur.id],f(state.ids));
   if(isB(c)){
     const g=(state.gs&&state.gs[i])||cur.g[0];
@@ -1920,13 +1968,16 @@ const swap=i=>{
   }
   if(c.gr&&c.gr.length){
     const mine=cur.g.filter(g=>c.gr.includes(g));
-    const e=tryU(u=>chooseG(mine.length?mine:c.gr,c,u)||chooseG(c.gr,c,u));
+    const e=tryU(u=>chooseG(mine.length?mine:c.gr,c,u,isComp(cur),ms)||chooseG(c.gr,c,u,null,ms));
     if(!e){note(i,'No hay más ejercicios de ese grupo con tu material');return}
     state.ids[i]=e.id;state.done=state.done.filter(d=>d!==i);render();save();
     const li=out.querySelectorAll('.ex')[i];li&&li.classList.add('flash');return;
   }
-  let e=tryU(u=>choose(cur.c,c,u)||chooseG(cur.g,c,u));
-  if(!e)for(const k of Object.keys(CAT)){e=choose(k,c,state.ids);if(e)break}
+  /* Otro ejercicio con el mismo papel (un tirón por otro tirón) y, si se acaban, uno parecido */
+  const role=(state.ro&&state.ro[i])||roleOf(cur);
+  const go=(fr,al)=>chain(role,r=>chooseR(r,c,fr,ms)||chooseR(r,c,al,ms));
+  let e=go(usedFresh,usedAll);
+  if(!e){state.seen[i]=[cur.id];e=go(state.ids,state.ids)}
   if(!e){note(i,'No hay más alternativas con tu material y lugar');return}
   state.ids[i]=e.id;
   state.done=state.done.filter(d=>d!==i);
@@ -1976,7 +2027,7 @@ const render=()=>{
       <div class="pt"><span>Duración total</span><b>${fmt(totalSec(c)+(P.w+P.f+pelMin(c))*60)}</b></div>
     </div>
     <h3>Calentamiento · ${P.w} min</h3>
-    <ul class="simple">${WARM.slice(0,c.t<30?3:4).map(w=>`<li>${w}</li>`).join('')}</ul>
+    <ul class="simple">${warmOf(c).slice(0,c.t<30?3:4).map(w=>`<li>${w}</li>`).join('')}</ul>
     ${c.emb?`<h3>Suelo pélvico y respiración · ${pelMin(c)} min</h3><ul class="simple">${PELV[c.tri||1].map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
     <div class="mode">
       <h3 style="margin-top:0">Cómo quieres entrenar</h3>
@@ -1991,7 +2042,7 @@ const render=()=>{
       </div>
       <button type="button" class="go start" id="startPl">Empezar entrenamiento · ${fmt(totalSec(c))}</button>
     </div>
-    ${G.map((g,k)=>`<div class="chead2"><h3>Circuito ${LET[k]} · ${R} rondas</h3><small>${fmt(RR(c))} de descanso entre rondas</small></div><ol>${g.map(i=>item(i,k)).join('')}</ol>`).join('')}
+    ${G.map((g,k)=>`<div class="chead2"><h3>Circuito ${LET[k]}${state.tt&&TIT_B[G.length]?' · '+TIT_B[G.length][k]:''} · ${R} rondas</h3><small>${fmt(RR(c))} de descanso entre rondas</small></div><ol>${g.map(i=>item(i,k)).join('')}</ol>`).join('')}
     <h3>Vuelta a la calma · ${P.f} min</h3>
     <ul class="simple">${COOL.map(w=>`<li>${w}</li>`).join('')}</ul>
     <div class="row2"><button type="button" class="ghost" id="regen">Generar otro entrenamiento</button><button type="button" class="ghost" id="logIt"${state.logged?' disabled':''}>${state.logged?'Sesión guardada en tu progreso':'Marcar entrenamiento como hecho'}</button></div>`;
@@ -2234,7 +2285,7 @@ const apply=s=>{
   c.gr=(c.gr||[]).flatMap(g=>g==='br'?['bi','tc']:g==='pi'?['cu','fe','gl']:[g]);c.st=c.st||'fun';
   set('st-'+c.st,true);
   const gr=c.gr;f.querySelectorAll('#grs input[name=gr]').forEach(e=>e.checked=gr.includes(e.value));$('grAll').checked=!gr.length;
-  state={ids:(s.ids||[]).filter(id=>EX[id]),gs:s.gs||[],done:s.done||[],cfg:c,mode:s.mode||'circ',cw:s.cw||40,cr:s.cr??20,guia:s.guia||'guiado',prog:s.prog||null,logged:!!s.logged};
+  state={ids:(s.ids||[]).filter(id=>EX[id]),gs:s.gs||[],ro:s.ro||[],tt:!!s.tt,seen:s.seen||{},done:s.done||[],cfg:c,mode:s.mode||'circ',cw:s.cw||40,cr:s.cr??20,guia:s.guia||'guiado',prog:s.prog||null,logged:!!s.logged};
   return true;
 };
 const start=d=>{
