@@ -1607,7 +1607,22 @@ const ease=t=>t*t*(3-2*t);
 const HOLD=.14;
 const poseAt=(C,t)=>{
   const n=C.K.length,x=(t%1)*n,i=Math.floor(x),a=C.K[i],b=C.K[(i+1)%n],e=ease(Math.min(1,Math.max(0,(x-i-HOLD)/(1-2*HOLD)))),o={};
-  for(const k in a)o[k]=a[k]+(b[k]-a[k])*e;return o;
+  for(const k in a)o[k]=a[k]+(b[k]-a[k])*e;
+  /* Press, remos y dominadas: la mano va en línea recta (no en arco) y el codo se ajusta solo */
+  if(!ARC.has(C.pt))for(const[u,f]of[['ua','fa'],['ua2','fa2']])if(a[u]!=null&&Math.abs(b[u]-a[u])>10&&Math.abs((b[f]-b[u])-(a[f]-a[u]))>20)armIK(o,u,f,a,b,e);
+  return o;
+};
+const UA=28,FA=26,DEG=180/Math.PI;
+/* Movimientos que sí son en arco: aperturas, curl, balanceo de brazos al correr o saltar */
+const ARC=new Set('fly cross crossLow pecdeck skip sprint trxcurl box nordic'.split(' ').map(k=>PAT[k]).filter(Boolean));
+const armIK=(o,u,f,a,b,e)=>{
+  const w=k=>{const p=dv(k[u]),q=dv(k[f]);return[p[0]*UA+q[0]*FA,p[1]*UA+q[1]*FA]},wa=w(a),wb=w(b);
+  const x=wa[0]+(wb[0]-wa[0])*e,y=wa[1]+(wb[1]-wa[1])*e,d=Math.min(UA+FA-.1,Math.max(Math.abs(UA-FA)+.1,Math.hypot(x,y)));
+  const phi=Math.atan2(x,y)*DEG,al=Math.acos((UA*UA+d*d-FA*FA)/(2*UA*d))*DEG,ref=o[u];
+  const near=v=>v+360*Math.round((ref-v)/360);
+  const c1=near(phi+al),c2=near(phi-al),ua=Math.abs(c1-ref)<=Math.abs(c2-ref)?c1:c2;
+  const E=dv(ua),fx=x-E[0]*UA,fy=y-E[1]*UA;let fa=Math.atan2(fx,fy)*DEG;fa+=360*Math.round((o[f]-fa)/360);
+  o[u]=ua;o[f]=fa;
 };
 /* Escenario: bancos, barras, máquinas, TRX */
 const f1=n=>n.toFixed(1);
@@ -1704,13 +1719,19 @@ const equip=(h,p,far)=>{
 };
 const pl=(...p)=>p.map(q=>f1(q[0])+','+f1(q[1])).join(' ');
 const MUS=new WeakMap();
-const musOf=ex=>{let m=MUS.get(ex);if(m)return m;m=new Set();
-  for(const x of ex.g||[]){if(x==='cu'||x==='fe')m.add('th');if(x==='gl'){m.add('gl');m.add('th')}if(x==='ge')m.add('sh');if(x==='pe'||x==='es')m.add('ch');if(x==='tp')m.add('tp');if(x==='ho')m.add('sd');if(x==='bi'||x==='tc')m.add('ua');if(x==='an')m.add('fa');if(x==='ab')m.add('ab')}
-  MUS.set(ex,m);return m};
+const musOf=ex=>{let m=MUS.get(ex);if(!m){m=new Set(ex.g||[]);MUS.set(ex,m)}return m};
 const sg=(a,b,w,c)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke-width="${w}" class="${c}"/>`;
-/* Brazo y pierna con grosor real; el músculo que trabaja va en color */
-const arm=(S,E,W,m,far)=>{const c=far?'sf':'s',k=far?'smf':'sm';return sg(S,E,9.5,m.has('ua')?k:c)+sg(E,W,7.5,m.has('fa')?k:c)+ci(W,4.6,far?'hdf':'hd')};
-const leg=(H,K,A,F,m,far)=>{const c=far?'sf':'s',k=far?'smf':'sm';return sg(H,K,13,m.has('th')?k:c)+sg(K,A,10,m.has('sh')?k:c)+sg(A,F,7,c)};
+/* Media franja de un segmento: side 1 = cara delantera del cuerpo, -1 = cara trasera (segmentos siempre de arriba/proximal a abajo/distal) */
+const hs=(a,b,w,side,c,t0=0,t1=1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=[(b[1]-a[1])/L,-(b[0]-a[0])/L],o=side*w*.25,p=mid(a,b,t0),q=mid(a,b,t1);return sg([p[0]+n[0]*o,p[1]+n[1]*o],[q[0]+n[0]*o,q[1]+n[1]*o],w*.5,c)};
+/* Brazo y pierna con grosor real; el músculo que trabaja va en color, en su cara (delante o detrás) */
+const arm=(S,E,W,m,far,fv)=>{const c=far?'sf':'s',k=far?'smf':'sm';let o=sg(S,E,9.5,c)+sg(E,W,7.5,m.has('an')?k:c);
+  if(fv){if(m.has('bi')||m.has('tc'))o+=sg(mid(S,E,.12),mid(S,E,.95),9.5,k)}
+  else{if(m.has('bi'))o+=hs(S,E,9.5,1,k,.15,.95);if(m.has('tc'))o+=hs(S,E,9.5,-1,k,.15,.95)}
+  return o+ci(W,4.6,far?'hdf':'hd')};
+const leg=(H,K,A,F,m,far,fv)=>{const c=far?'sf':'s',k=far?'smf':'sm';let o=sg(H,K,13,c)+sg(K,A,10,c)+sg(A,F,7,c);
+  if(fv){if(m.has('cu')||m.has('fe'))o+=sg(mid(H,K,.15),mid(H,K,.92),13,k);if(m.has('ge'))o+=sg(mid(K,A,.12),mid(K,A,.7),10,k)}
+  else{if(m.has('cu'))o+=hs(H,K,13,1,k,.12,.92);if(m.has('fe'))o+=hs(H,K,13,-1,k,.12,.92);if(m.has('ge'))o+=hs(K,A,10,-1,k,.1,.68)}
+  return o};
 const trail=(C,t)=>{
   if(!C.tp)return'';const P=C.tp,N=P.length;
   let s=`<polyline points="${pl(...P,P[0])}" class="trl"/>`;
@@ -1727,17 +1748,28 @@ const drawFig=(ex,t,vest)=>{
   if(pt.env)s+=ENV[pt.env](F,C.F0,G,pt,q).s;
   s+=trail(C,t);
   const two=h==='db2'||h==='kb2';
+  /* Tronco: se dibuja de hombros (S) a cadera (H). Pecho y abdomen delante; espalda, trapecio y glúteo detrás */
   const torso=(H,S,w)=>{let o=sg(H,S,w,'s');
-    if(m.has('ab'))o+=sg(mid(H,S,.08),mid(H,S,.5),w,'sm');
-    if(m.has('ch'))o+=sg(mid(H,S,.5),mid(H,S,.9),w,'sm');
-    if(m.has('tp'))o+=sg(mid(H,S,.82),S,w,'sm');
+    if(!fr){
+      if(m.has('pe'))o+=hs(S,H,w,1,'sm',.08,.45);
+      if(m.has('ab'))o+=hs(S,H,w,1,'sm',.5,.92);
+      if(m.has('es'))o+=hs(S,H,w,-1,'sm',.12,.7);
+      if(m.has('tp'))o+=hs(S,H,w,-1,'sm',-.12,.18);
+      if(m.has('gl')){const L=Math.hypot(S[0]-H[0],S[1]-H[1])||1,n=[(H[1]-S[1])/L,-(H[0]-S[0])/L];o+=ci([H[0]-n[0]*6,H[1]-n[1]*6],8,'smc')}
+    }else{
+      if(m.has('pe'))o+=sg(mid(S,H,.1),mid(S,H,.42),w,'sm');
+      if(m.has('ab'))o+=sg(mid(S,H,.5),mid(S,H,.92),w*.62,'sm');
+      if(m.has('gl'))o+=ci(mid(F.Hl,F.Hr),8,'smc');
+    }
     o+=sg(S,mid(S,F.Hd,.6),7,'s')+`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="11" class="hd"/>`;
-    if(m.has('gl'))o+=ci(H,8,'smc');return o};
+    return o};
   if(fr){
-    s+=leg(F.Hl,F.K2,F.A2,F.F2,m)+leg(F.Hr,F.K,F.A,F.F,m);
+    s+=leg(F.Hl,F.K2,F.A2,F.F2,m,0,1)+leg(F.Hr,F.K,F.A,F.F,m,0,1);
     s+=sg(F.Hl,F.Hr,13,'s')+torso(F.H,F.S,19)+sg(F.Sl,F.Sr,11,'s');
-    s+=arm(F.Sl,F.E2,F.W2,m)+arm(F.Sr,F.E,F.W,m);
-    if(m.has('sd'))s+=ci(F.Sl,6.5,'smc')+ci(F.Sr,6.5,'smc');
+    if(m.has('es'))s+=sg(mid(F.Sl,F.Hl,.15),mid(F.Sl,F.Hl,.62),7,'sm')+sg(mid(F.Sr,F.Hr,.15),mid(F.Sr,F.Hr,.62),7,'sm');
+    if(m.has('tp'))s+=sg(mid(F.S,F.Sl,.2),mid(F.S,F.Sl,.85),8,'sm')+sg(mid(F.S,F.Sr,.2),mid(F.S,F.Sr,.85),8,'sm');
+    s+=arm(F.Sl,F.E2,F.W2,m,0,1)+arm(F.Sr,F.E,F.W,m,0,1);
+    if(m.has('ho'))s+=ci(F.Sl,6.5,'smc')+ci(F.Sr,6.5,'smc');
     if(h==='kbc'||h==='dbc')s+=equip(h,mid(F.W,F.W2));
     else if(h==='bb'){const a=ad(F.W2,[-1,0],16),b=ad(F.W,[1,0],16);s+=ln(a,b,'barL')+bx(a[0]-3,a[1]-15,7,30,'eq')+bx(b[0]-4,b[1]-15,7,30,'eq')}
     else if(h){s+=equip(h,F.W);if(two)s+=equip(h,F.W2)}
@@ -1748,7 +1780,7 @@ const drawFig=(ex,t,vest)=>{
     if(vest)s+=ln(mid(F.H,F.S,.2),mid(F.H,F.S,.9),'vest');
     const hp=pt.wr?ad(F.W,dv(q.fa+q.wr),8):F.W;
     s+=leg(F.H,F.K,F.A,F.F,m)+arm(F.S,F.E,hp,m);
-    if(m.has('sd'))s+=ci(F.S,6.5,'smc');
+    if(m.has('ho'))s+=ci(F.S,6.5,'smc');
     if(h)s+=equip(h,hp);
   }
   return s;
