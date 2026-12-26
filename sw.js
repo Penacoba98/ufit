@@ -1,6 +1,6 @@
-// Service worker de Ufit (generado). Versión fa4c790e6c
-const CACHE='ufit-fa4c790e6c';
-const BASE=['./','index.html','manifest.webmanifest','iconos/icono-192.png?v=2','iconos/icono-512.png?v=2','iconos/maskable-512.png?v=2','iconos/apple-touch-icon.png?v=2'];
+// Service worker de Ufit (generado). Versión c79392817f
+const CACHE='ufit-c79392817f';
+const BASE=['./','index.html','manifest.webmanifest','iconos/icono-192.png?v=3','iconos/icono-512.png?v=3','iconos/maskable-512.png?v=3','iconos/apple-touch-icon.png?v=3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
