@@ -76,7 +76,7 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 .fig .rest,.fig .plate{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:7;stroke-linecap:round}
 .fig .wallL,.fig .rail{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:5;stroke-linecap:round}
 .fig .eq{fill:var(--hero)}.fig .eqs{fill:none;stroke:var(--hero);stroke-width:3.5}
-.fig .far{opacity:.55}
+.fig .far{opacity:.55}.vley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13.5px;color:var(--muted)}.vley span{display:inline-flex;align-items:center;gap:6px}.vley b{color:var(--ink)}.vley .lm{width:18px;height:8px;border-radius:4px;background:light-dark(#C8553D,#FF7F61)}.vley .la{width:18px;height:0;border-top:2.6px dotted var(--hero)}#vslow[aria-pressed=true]{background:var(--hero);color:#fff;border-color:var(--hero)}.fig .s,.fig .sf,.fig .sm,.fig .smf{fill:none;stroke-linecap:round}.fig .s{stroke:var(--ink)}.fig .sf{stroke:light-dark(#a3a6bd,#5d6190)}.fig .sm{stroke:light-dark(#C8553D,#FF7F61)}.fig .smf{stroke:light-dark(#E3A08F,#9C4A3B)}.fig .smc{fill:light-dark(#C8553D,#FF7F61)}.fig .hdf{fill:light-dark(#a3a6bd,#5d6190)}.fig .trl{fill:none;stroke:var(--hero);stroke-width:2.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75}.fig .arw{fill:var(--hero)}
 #adm .seg button{padding:0 10px;flex:auto}
 .amk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid #28326F}
 .amk .aval{font-size:22px;font-weight:900;margin:2px 0}.amk .aval small{font-size:13px;font-weight:600;opacity:.8}
@@ -149,7 +149,7 @@ footer.band{color:var(--muted);font-size:13px}
 .pinfo h2{font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:4px 0 8px}
 .pinfo p{margin:0;font-size:17px;opacity:.95;max-width:60ch}
 .pfig{margin-top:14px;background:rgba(255,255,255,.94);border-radius:18px;width:min(100%,380px);aspect-ratio:4/3}
-.pfig .fig .b,.pfig .fig .hd{stroke:#14151f}.pfig .fig .hd{fill:#14151f}
+.pfig .fig .b,.pfig .fig .hd,.pfig .fig .s{stroke:#14151f}.pfig .fig .sm{stroke:#C8553D}.pfig .fig .smc{fill:#C8553D}.pfig .fig .trl{stroke:#0F7F76}.pfig .fig .arw{fill:#0F7F76}.pfig .fig .hd{fill:#14151f}
 .pafter{margin-top:10px!important;font-weight:600}
 .pctl{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 0;flex-wrap:wrap}
 .pc{background:rgba(255,255,255,.16);color:#fff;font-weight:700;padding:0 20px;font-size:17px}
@@ -306,7 +306,7 @@ h1 .d{color:var(--ink);font-weight:700}
 .tot{border-top-color:var(--accTx)}
 .excl button{background:var(--card2);border:1px solid var(--line)}
 select,input[type=number],input[type=text],.cust input,#nf input[type=number],#nf select,#nBody input[type=number],.cform input[type=text],.cform input[type=number]{background:var(--bg);border-color:var(--line);color:var(--ink)}
-.fig .bf{stroke:var(--fig)}
+.fig .bf,.fig .sf{stroke:var(--fig)}.fig .hdf{fill:var(--fig)}
 .fig .gr{stroke:var(--line)}
 .fig .env{fill:var(--line)}
 .fig .rest,.fig .plate,.fig .wallL,.fig .rail{stroke:var(--line3)}
@@ -321,7 +321,7 @@ select,input[type=number],input[type=text],.cust input,#nf input[type=number],#n
 #pl[data-k=end]{background:#070C28}
 .pc.big{background:#fff;color:#0B1238}
 .pfig{background:#ffffff}
-.pfig .fig .bf{stroke:#9aa2d6}.pfig .fig .gr{stroke:#d5d9f2}.pfig .fig .env{fill:#d5d9f2}.pfig .fig .eq{fill:#FFA62B}
+.pfig .fig .bf,.pfig .fig .sf{stroke:#9aa2d6}.pfig .fig .hdf{fill:#9aa2d6}.pfig .fig .smf{stroke:#E3A08F}.pfig .fig .gr{stroke:#d5d9f2}.pfig .fig .env{fill:#d5d9f2}.pfig .fig .eq{fill:#FFA62B}
 .crown{background:var(--grad)}
 .p1{background:var(--grad)}
 footer.band{color:var(--muted)}
@@ -899,10 +899,11 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 <div id="vid" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="vname">
   <div class="vbox">
     <svg id="vbig" class="fig" aria-hidden="true"></svg>
+    <p id="vley" class="vley"></p>
     <h2 id="vname"></h2>
     <p id="vmeta" class="vmeta"></p>
     <p id="vcue"></p>
-    <div class="row2"><button type="button" class="go" id="vplay" style="width:auto">Pausa</button><button type="button" class="ghost" id="vclose">Cerrar</button></div>
+    <div class="row2"><button type="button" class="go" id="vplay" style="width:auto">Pausa</button><button type="button" class="ghost" id="vslow" aria-pressed="false">Cámara lenta</button><button type="button" class="ghost" id="vclose">Cerrar</button></div>
   </div>
 </div>
 <div id="pl" hidden role="dialog" aria-modal="true" aria-label="Entrenamiento en curso">
@@ -1603,8 +1604,9 @@ const place=(q,pt,C)=>{
   return shift(P,dx,dy);
 };
 const ease=t=>t*t*(3-2*t);
+const HOLD=.14;
 const poseAt=(C,t)=>{
-  const n=C.K.length,x=(t%1)*n,i=Math.floor(x),a=C.K[i],b=C.K[(i+1)%n],e=ease(x-i),o={};
+  const n=C.K.length,x=(t%1)*n,i=Math.floor(x),a=C.K[i],b=C.K[(i+1)%n],e=ease(Math.min(1,Math.max(0,(x-i-HOLD)/(1-2*HOLD)))),o={};
   for(const k in a)o[k]=a[k]+(b[k]-a[k])*e;return o;
 };
 /* Escenario: bancos, barras, máquinas, TRX */
@@ -1688,6 +1690,10 @@ const prep=key=>{
   let w=x1-x0,h=y1-y0;
   if(w/h<1.33){const nw=h*1.33;x0-=(nw-w)/2;w=nw}else{const nh=w/1.33;y0-=nh-h;h=nh}
   C.vb=`${f1(x0)} ${f1(y0)} ${f1(w)} ${f1(h)}`;C.x0=x0;C.w=w;
+  const N=48,smp=[];for(let i=0;i<N;i++)smp.push(place(poseAt(C,i/N),pt,C));
+  let best=null,bl=0;
+  for(const[j,wt]of[['W',1],['A',1],['H',1.15],['Hd',.8]]){let L=0;for(let i=1;i<N;i++)L+=Math.hypot(smp[i][j][0]-smp[i-1][j][0],smp[i][j][1]-smp[i-1][j][1]);if(L*wt>bl){bl=L*wt;best=j}}
+  if(bl>30&&!pt.noTrail){C.tj=best;C.tp=smp.map(P=>P[best])}
   return CACHE[key]=C;
 };
 const equip=(h,p,far)=>{
@@ -1697,27 +1703,52 @@ const equip=(h,p,far)=>{
   return`<path d="M${f1(p[0]-5)} ${f1(p[1]+3)}Q${f1(p[0])} ${f1(p[1]-7)} ${f1(p[0]+5)} ${f1(p[1]+3)}" class="eqs${c}"/><circle cx="${f1(p[0])}" cy="${f1(p[1]+10)}" r="8" class="eq${c}"/>`;
 };
 const pl=(...p)=>p.map(q=>f1(q[0])+','+f1(q[1])).join(' ');
+const MUS=new WeakMap();
+const musOf=ex=>{let m=MUS.get(ex);if(m)return m;m=new Set();
+  for(const x of ex.g||[]){if(x==='cu'||x==='fe')m.add('th');if(x==='gl'){m.add('gl');m.add('th')}if(x==='ge')m.add('sh');if(x==='pe'||x==='es')m.add('ch');if(x==='tp')m.add('tp');if(x==='ho')m.add('sd');if(x==='bi'||x==='tc')m.add('ua');if(x==='an')m.add('fa');if(x==='ab')m.add('ab')}
+  MUS.set(ex,m);return m};
+const sg=(a,b,w,c)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke-width="${w}" class="${c}"/>`;
+/* Brazo y pierna con grosor real; el músculo que trabaja va en color */
+const arm=(S,E,W,m,far)=>{const c=far?'sf':'s',k=far?'smf':'sm';return sg(S,E,9.5,m.has('ua')?k:c)+sg(E,W,7.5,m.has('fa')?k:c)+ci(W,4.6,far?'hdf':'hd')};
+const leg=(H,K,A,F,m,far)=>{const c=far?'sf':'s',k=far?'smf':'sm';return sg(H,K,13,m.has('th')?k:c)+sg(K,A,10,m.has('sh')?k:c)+sg(A,F,7,c)};
+const trail=(C,t)=>{
+  if(!C.tp)return'';const P=C.tp,N=P.length;
+  let s=`<polyline points="${pl(...P,P[0])}" class="trl"/>`;
+  const at=u=>{const x=((u%1)+1)%1*N,i=Math.floor(x),a=P[i],b=P[(i+1)%N];return mid(a,b,x-i)};
+  const p0=at(t);let p1=null;
+  for(let d=.02;d<.5;d+=.02){const q=at(t+d);if(Math.hypot(q[0]-p0[0],q[1]-p0[1])>9){p1=q;break}}
+  if(!p1)return s;
+  const L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),u=[(p1[0]-p0[0])/L,(p1[1]-p0[1])/L],n=[-u[1],u[0]],tip=ad(p1,u,6),b=ad(p1,u,-6);
+  return s+`<path d="M${f1(tip[0])} ${f1(tip[1])}L${f1(b[0]+n[0]*6)} ${f1(b[1]+n[1]*6)}L${f1(b[0]-n[0]*6)} ${f1(b[1]-n[1]*6)}Z" class="arw"/>`;
+};
 const drawFig=(ex,t,vest)=>{
-  const C=prep(ex.a),pt=C.pt,q=poseAt(C,t),F=place(q,pt,C),G=C.G,h=ex.h,fr=pt.v==='f';
+  const C=prep(ex.a),pt=C.pt,q=poseAt(C,t),F=place(q,pt,C),G=C.G,h=ex.h,fr=pt.v==='f',m=musOf(ex);
   let s=ln([C.x0,G],[C.x0+C.w,G],'gr');
   if(pt.env)s+=ENV[pt.env](F,C.F0,G,pt,q).s;
+  s+=trail(C,t);
   const two=h==='db2'||h==='kb2';
+  const torso=(H,S,w)=>{let o=sg(H,S,w,'s');
+    if(m.has('ab'))o+=sg(mid(H,S,.08),mid(H,S,.5),w,'sm');
+    if(m.has('ch'))o+=sg(mid(H,S,.5),mid(H,S,.9),w,'sm');
+    if(m.has('tp'))o+=sg(mid(H,S,.82),S,w,'sm');
+    o+=sg(S,mid(S,F.Hd,.6),7,'s')+`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="11" class="hd"/>`;
+    if(m.has('gl'))o+=ci(H,8,'smc');return o};
   if(fr){
-    s+=`<polyline points="${pl(F.Hl,F.K2,F.A2,F.F2)}" class="b"/><polyline points="${pl(F.Hr,F.K,F.A,F.F)}" class="b"/>`;
-    s+=`<polyline points="${pl(F.Hl,F.Hr)}" class="b"/>${ln(F.H,F.S,'b t')}<polyline points="${pl(F.Sl,F.Sr)}" class="b"/>`;
-    s+=`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="10" class="hd"/>`;
-    s+=`<polyline points="${pl(F.Sl,F.E2,F.W2)}" class="b"/><polyline points="${pl(F.Sr,F.E,F.W)}" class="b"/>`;
+    s+=leg(F.Hl,F.K2,F.A2,F.F2,m)+leg(F.Hr,F.K,F.A,F.F,m);
+    s+=sg(F.Hl,F.Hr,13,'s')+torso(F.H,F.S,19)+sg(F.Sl,F.Sr,11,'s');
+    s+=arm(F.Sl,F.E2,F.W2,m)+arm(F.Sr,F.E,F.W,m);
+    if(m.has('sd'))s+=ci(F.Sl,6.5,'smc')+ci(F.Sr,6.5,'smc');
     if(h==='kbc'||h==='dbc')s+=equip(h,mid(F.W,F.W2));
     else if(h==='bb'){const a=ad(F.W2,[-1,0],16),b=ad(F.W,[1,0],16);s+=ln(a,b,'barL')+bx(a[0]-3,a[1]-15,7,30,'eq')+bx(b[0]-4,b[1]-15,7,30,'eq')}
     else if(h){s+=equip(h,F.W);if(two)s+=equip(h,F.W2)}
   }else{
     if(two)s+=equip(h,F.W2,1);
-    s+=`<polyline points="${pl(F.S,F.E2,F.W2)}" class="bf"/><polyline points="${pl(F.H,F.K2,F.A2,F.F2)}" class="bf"/>`;
-    s+=ln(F.H,F.S,'b t');
+    s+=arm(F.S,F.E2,F.W2,m,1)+leg(F.H,F.K2,F.A2,F.F2,m,1);
+    s+=torso(F.H,F.S,18);
     if(vest)s+=ln(mid(F.H,F.S,.2),mid(F.H,F.S,.9),'vest');
-    s+=`<circle cx="${f1(F.Hd[0])}" cy="${f1(F.Hd[1])}" r="10" class="hd"/>`;
     const hp=pt.wr?ad(F.W,dv(q.fa+q.wr),8):F.W;
-    s+=`<polyline points="${pl(F.H,F.K,F.A,F.F)}" class="b"/><polyline points="${pl(F.S,F.E,F.W,hp)}" class="b"/>`;
+    s+=leg(F.H,F.K,F.A,F.F,m)+arm(F.S,F.E,hp,m);
+    if(m.has('sd'))s+=ci(F.S,6.5,'smc');
     if(h)s+=equip(h,hp);
   }
   return s;
@@ -2236,7 +2267,9 @@ const openVid=i=>{
   $('vname').textContent=e.n+(vest?' con chaleco lastrado':'');
   $('vmeta').textContent=isB(c)?`${setsOf(e,c)} series × ${repsB(e,c)} · descanso ${restB(e,c)} s`:`${reps(e,c)} · descanso ${restOf(e,c)} s`;
   $('vcue').textContent=cueOf(e);
-  dlg.hidden=false;cur=mount(big,e,vest,true);
+  const gs=(e.g||[]).filter(g=>g!=='ca').map(g=>GR[g]);
+  $('vley').innerHTML=(gs.length?`<span><i class="lm"></i>Trabaja: <b>${gs.join(', ')}</b></span>`:'')+(prep(e.a).tp?'<span><i class="la"></i>Hacia dónde te mueves</span>':'');
+  dlg.hidden=false;cur=mount(big,e,vest,true);$('vslow').setAttribute('aria-pressed','false');
   $('vplay').textContent=cur.play?'Pausa':'Reproducir';
   $('vclose').focus();
 };
@@ -2244,6 +2277,7 @@ const closeVid=()=>{dlg.hidden=true;unmount(big);cur=null;back&&back.focus()};
 $('vclose').onclick=closeVid;
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)closeVid()});
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!dlg.hidden)closeVid()});
+$('vslow').onclick=()=>{if(!cur)return;const on=$('vslow').getAttribute('aria-pressed')!=='true';cur.per*=on?2:.5;$('vslow').setAttribute('aria-pressed',String(on))};
 $('vplay').onclick=()=>{if(!cur)return;cur.play=!cur.play;$('vplay').textContent=cur.play?'Pausa':'Reproducir'};
 
 out.addEventListener('click',ev=>{
