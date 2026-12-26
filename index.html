@@ -76,7 +76,7 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 .fig .rest,.fig .plate{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:7;stroke-linecap:round}
 .fig .wallL,.fig .rail{stroke:light-dark(#b7bbd0,#454a7a);stroke-width:5;stroke-linecap:round}
 .fig .eq{fill:var(--hero)}.fig .eqs{fill:none;stroke:var(--hero);stroke-width:3.5}
-.fig .far{opacity:.55}.vley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13.5px;color:var(--muted)}.vley span{display:inline-flex;align-items:center;gap:6px}.vley b{color:var(--ink)}.vley .lm{width:18px;height:8px;border-radius:4px;background:light-dark(#C8553D,#FF7F61)}.vley .la{width:18px;height:0;border-top:2.6px dotted var(--hero)}#vslow[aria-pressed=true]{background:var(--hero);color:#fff;border-color:var(--hero)}.fig .s,.fig .sf,.fig .sm,.fig .smf{fill:none;stroke-linecap:round}.fig .s{stroke:var(--ink)}.fig .sf{stroke:light-dark(#a3a6bd,#5d6190)}.fig .sm{stroke:light-dark(#C8553D,#FF7F61)}.fig .smf{stroke:light-dark(#E3A08F,#9C4A3B)}.fig .smc{fill:light-dark(#C8553D,#FF7F61)}.fig .hdf{fill:light-dark(#a3a6bd,#5d6190)}.fig .trl{fill:none;stroke:var(--hero);stroke-width:2.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75}.fig .arw{fill:var(--hero)}
+.fig .far{opacity:.55}.nfcab{display:flex;align-items:center;justify-content:space-between;gap:10px}.nfcab .ghost{width:auto;padding:8px 14px}.nvac{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 10px 18px}.nvac b{font-size:19px;color:var(--ink)}.nvac p{margin:0;color:var(--muted);max-width:34ch;line-height:1.5}.nadd{width:76px;height:76px;border-radius:50%;border:0;background:var(--grad);color:var(--onacc);font:700 44px/1 system-ui,sans-serif;box-shadow:0 10px 22px -10px rgba(200,100,20,.7);cursor:pointer;display:grid;place-items:center;padding:0 0 4px}.nadd:active{transform:scale(.95)}.nedit{margin-top:14px;width:100%}.vley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13.5px;color:var(--muted)}.vley span{display:inline-flex;align-items:center;gap:6px}.vley b{color:var(--ink)}.vley .lm{width:18px;height:8px;border-radius:4px;background:light-dark(#C8553D,#FF7F61)}.vley .la{width:18px;height:0;border-top:2.6px dotted var(--hero)}#vslow[aria-pressed=true]{background:var(--hero);color:#fff;border-color:var(--hero)}.fig .s,.fig .sf,.fig .sm,.fig .smf{fill:none;stroke-linecap:round}.fig .s{stroke:var(--ink)}.fig .sf{stroke:light-dark(#a3a6bd,#5d6190)}.fig .sm{stroke:light-dark(#C8553D,#FF7F61)}.fig .smf{stroke:light-dark(#E3A08F,#9C4A3B)}.fig .smc{fill:light-dark(#C8553D,#FF7F61)}.fig .hdf{fill:light-dark(#a3a6bd,#5d6190)}.fig .trl{fill:none;stroke:var(--hero);stroke-width:2.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75}.fig .arw{fill:var(--hero)}
 #adm .seg button{padding:0 10px;flex:auto}
 .amk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid #28326F}
 .amk .aval{font-size:22px;font-weight:900;margin:2px 0}.amk .aval small{font-size:13px;font-weight:600;opacity:.8}
@@ -822,7 +822,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 <main id="vn" class="band" style="padding-top:0" hidden>
 <div class="in grid">
   <form class="panel" id="nf" autocomplete="off">
-    <h2 class="nh">Tus datos</h2>
+    <div class="nfcab"><h2 class="nh">Tus datos</h2><button type="button" class="ghost" id="nCan" hidden>Cancelar</button></div>
     <p class="hint">Se guardan solo en este dispositivo.</p>
     <div class="nrow">
       <label>Sexo<select id="nSex"><option value="M">Hombre</option><option value="F">Mujer</option></select></label>
@@ -883,6 +883,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
       <button type="button" data-s="supl" aria-pressed="false">Suplementación</button>
     </nav>
     <div id="nBody"></div>
+    <button type="button" class="ghost nedit" id="nEdit" hidden>✎ Cambiar mis datos</button>
   </section>
 </div>
 </main>
@@ -1207,7 +1208,7 @@ Remo en máquina|tr|maq|||12 reps|60|cablerow|es bi
 Remo sentado en polea agarre abierto|tr|pol|||12 reps|60|cablerow|es ho tp
 Remo en polea a una mano|tr|pol|||12 por brazo|45|cablerow|es
 Remo sentado con banda|tr|ban|||15 reps|30|bandrow|es bi
-Remo con pecho apoyado en banco inclinado|tr|mc|g||10 reps|60|bbrow:db2|es ho|Pecho apoyado en el banco inclinado. Tira de las mancuernas llevando los codos atrás sin despegar el pecho.
+Remo con pecho apoyado en banco inclinado|tr|mc|g||10 reps|60|inclRow:db2|es ho|Pecho apoyado en el banco inclinado. Tira de las mancuernas llevando los codos atrás sin despegar el pecho.
 Remo renegado con mancuernas|tr|mc||mlD|8 por brazo|60|renegade:db2|es ab
 Remo a una mano con TRX|tr|trx|||8 por brazo|45|trxrow|es bi
 Remo invertido con agarre supino|tr|peso|gp||10 reps|60|invrow|es bi
@@ -1265,11 +1266,11 @@ Remo con mochila cargada|tr|peso|c||12 por lado|45|row1:db1|es bi|Llena una moch
 Remo inclinado con mochila a dos manos|tr|peso|c|l|12 reps|45|bbrow|es bi tp|Inclina el tronco con la espalda recta y tira de la mochila hacia el ombligo llevando los codos atrás.
 Curl de bíceps con mochila|tr|peso|c||12 reps|40|curl:db1|bi an|Agarra la mochila por las asas con los codos pegados al cuerpo. Sube sin balancearte y baja despacio.
 Ángeles inversos en el suelo|tr|peso|cgp||12 reps|40|superman|es tp ho|Boca abajo, despega los brazos del suelo y dibuja un arco desde la cadera hasta por encima de la cabeza sin apoyarlos.
-Elevaciones Y-T-W boca abajo|tr|peso|cgp||8 por letra|40|trxY|tp ho es|Boca abajo, sube los brazos formando una Y, luego una T y después una W, apretando las escápulas en cada posición.
+Elevaciones Y-T-W boca abajo|tr|peso|cgp||8 por letra|40|proneY|tp ho es|Boca abajo, sube los brazos formando una Y, luego una T y después una W, apretando las escápulas en cada posición.
 Superman con tirón de dorsal|tr|peso|cgp|e|12 reps|40|superman|es ab|En posición de superman, lleva los codos hacia las costillas como en una dominada y vuelve a estirar los brazos.
-Pájaro boca abajo en el suelo|tr|peso|cgp||15 reps|30|revfly|tp ho|Boca abajo con los brazos en cruz, sube las manos apretando las escápulas y baja despacio.
-Remo isométrico con toalla|tr|peso|cgp||20 s|40|wallret|es bi|Pisa el centro de una toalla, agárrala por los extremos y tira hacia ti con fuerza durante todo el tiempo, sin moverte.
-Plancha invertida|tr|peso|cgp|m|30 s|40|bridge|tp es gl|Sentado con las manos detrás, sube la cadera hasta que el cuerpo quede recto mirando al techo. Aprieta glúteos y escápulas.
+Pájaro boca abajo en el suelo|tr|peso|cgp||15 reps|30|proneY|tp ho|Boca abajo con los brazos en cruz, sube las manos apretando las escápulas y baja despacio.
+Remo isométrico con toalla|tr|peso|cgp||20 s|40|towelrow|es bi|Pisa el centro de una toalla, agárrala por los extremos y tira hacia ti con fuerza durante todo el tiempo, sin moverte.
+Plancha invertida|tr|peso|cgp|m|30 s|40|revplank|tp es gl|Sentado con las manos detrás, sube la cadera hasta que el cuerpo quede recto mirando al techo. Aprieta glúteos y escápulas.
 Remo australiano en barra baja|tr|peso|p|m|10 reps|60|invrow|es bi|Bajo una barra a la altura de la cintura, cuerpo recto y talones apoyados. Sube el pecho a la barra y baja controlando.
 Remo australiano con agarre supino|tr|peso|p|m|10 reps|60|invrow|bi es|Igual que el remo australiano pero con las palmas hacia ti, para dar más trabajo al bíceps.
 Dominadas con salto|tr|peso|gp||8 reps|60|pullup|es bi|Salta para ayudarte a subir la barbilla por encima de la barra y baja controlando.
@@ -1285,13 +1286,13 @@ Curl de bíceps con kettlebell|tr|kb|||12 reps|40|curl:kb1|bi an|Agarra la kettl
 Remo renegado con kettlebells|tr|kb||mD|8 por lado|60|renegade:kb2|es ab|En plancha sobre las kettlebells, rema con un brazo sin girar la cadera y alterna.
 Remo Kroc con mancuerna|tr|mc||D|15 por lado|60|row1:db1|es bi an|Remo a una mano con más peso y más repeticiones, permitiendo un poco de impulso controlado al final.
 Curl Zottman con mancuernas|tr|mc|||10 reps|45|curlAlt:db2|bi an|Sube con las palmas hacia arriba, gíralas arriba y baja con las palmas hacia abajo.
-Curl araña con mancuernas|tr|mc|||12 reps|45|curlInc:db2|bi|Boca abajo en un banco inclinado con los brazos colgando, sube las mancuernas sin mover los codos.
+Curl araña con mancuernas|tr|mc|||12 reps|45|spider:db2|bi|Boca abajo en un banco inclinado con los brazos colgando, sube las mancuernas sin mover los codos.
 Pájaro sentado con mancuernas|tr|mc|||12 reps|40|revfly:db2|ho tp|Sentado al borde del banco con el pecho sobre los muslos, abre los brazos hasta la altura de los hombros.
-Elevación en Y en banco inclinado|tr|mc|||12 reps|40|trxY:db2|tp ho|Boca abajo en un banco inclinado, sube las mancuernas en forma de Y con los pulgares hacia arriba.
+Elevación en Y en banco inclinado|tr|mc|||12 reps|40|inclY:db2|tp ho|Boca abajo en un banco inclinado, sube las mancuernas en forma de Y con los pulgares hacia arriba.
 Remo con banda de pie|tr|ban|||15 reps|40|bandrow|es bi|Banda anclada a la altura del pecho. Tira llevando los codos atrás y junta las escápulas.
 Jalón con banda de rodillas|tr|ban|||15 reps|40|pulldown|es bi|Banda anclada arriba. De rodillas, tira hacia el pecho llevando los codos hacia las costillas.
 Separación de banda (pull-apart)|tr|ban|||20 reps|30|revfly|ho tp|Brazos estirados al frente con la banda tensa. Ábrelos hasta tocar el pecho con la banda.
-Remo con banda a una mano|tr|ban|||12 por lado|40|row1|es bi|Pisa la banda, inclina el tronco y tira hacia la cadera con un brazo.
+Remo con banda a una mano|tr|ban|||12 por lado|40|bandRow1|es bi|Pisa la banda, inclina el tronco y tira hacia la cadera con un brazo.
 Remo en máquina con apoyo en el pecho|tr|maq|||12 reps|60|cablerow|es bi|Pecho apoyado en el respaldo. Tira de las asas llevando los codos atrás sin despegarte.
 Jalón al pecho con agarre estrecho|tr|pol|||12 reps|60|pulldown|es bi|Agarre en V. Tira hasta la parte alta del pecho inclinándote un poco atrás.
 Remo en T con barra|tr|bar|g|l|10 reps|75|bbrow:bb|es tp|Barra anclada en una esquina. Con el tronco inclinado y la espalda recta, tira del extremo hacia el pecho.
@@ -1321,7 +1322,7 @@ Extensión de tríceps con kettlebell|em|kb|||12 reps|40|ohext:kbc|tc|Agarra la 
 Press de banca con agarre neutro con mancuernas|em|mc|||10 reps|60|benchpress:db2|pe tc|Palmas enfrentadas y codos cerca del cuerpo. Más amable con los hombros.
 Aperturas en banco inclinado con mancuernas|em|mc|||12 reps|45|fly:db2|pe|Codos un poco doblados. Abre hasta notar el estiramiento del pecho y vuelve en arco.
 Elevación lateral inclinado con mancuerna|em|mc|||12 por lado|40|lateral:db1|ho|Agárrate a un apoyo e inclínate hacia el lado contrario: el hombro trabaja en todo el recorrido.
-Press de pecho con banda|em|ban|||15 reps|40|machinepress|pe tc|Banda por la espalda o anclada detrás. Empuja al frente hasta estirar los brazos.
+Press de pecho con banda|em|ban|||15 reps|40|standpress|pe tc|Banda por la espalda o anclada detrás. Empuja al frente hasta estirar los brazos.
 Flexiones con banda|em|ban||hm|10 reps|60|pushup|pe tc|Banda por la espalda sujeta con las manos: añade resistencia arriba del todo.
 Press de hombros con banda|em|ban||h|12 reps|40|ohp|ho tc|Pisa la banda y empuja hacia arriba desde los hombros.
 Aperturas con banda|em|ban|||15 reps|30|cross|pe|Banda anclada detrás a la altura del pecho. Junta las manos al frente en arco.
@@ -1391,7 +1392,7 @@ Leñador en polea alta|co|pol|||12 por lado|30|chop|ab|Tira en diagonal de arrib
 Burpee sin salto|ca|peso|cgp|r|10 reps|40|burpee|ca cu|Como el burpee, pero subiendo sin saltar. Más suave para las rodillas.
 Saltos en estrella|ca|peso|cgp|erD|12 reps|40|jacks|ca|Desde media sentadilla, salta abriendo brazos y piernas en forma de estrella.
 Toques de rodilla cruzados de pie|ca|peso|cgp||30 s|20|march|ca ab|Lleva cada rodilla hacia el codo contrario a buen ritmo.
-Talones al glúteo|ca|peso|cgp||30 s|20|skip|ca|Corre en el sitio llevando los talones hacia los glúteos.
+Talones al glúteo|ca|peso|cgp||30 s|20|buttkick|ca|Corre en el sitio llevando los talones hacia los glúteos.
 Saltos laterales|ca|peso|cgp|r|30 s|30|skater|ca|Salta de lado a lado con los pies juntos, cayendo suave.
 Saltos de tijera|ca|peso|cgp|r|30 s|30|lungejump|ca cu|Alterna las piernas adelante y atrás en el aire.
 Carrera en el sitio|ca|peso|cgp||45 s|20|jog|ca|Trote suave en el sitio moviendo los brazos.
@@ -1401,7 +1402,7 @@ Subidas rápidas a escalón|ca|peso|c||45 s|30|stepup|ca cu|Sube y baja de un es
 Subir y bajar escaleras|ca|peso|cp||2 min|60|stair|ca|Sube a buen ritmo y baja con calma, agarrado a la barandilla si hace falta.
 Saltos al banco del parque|ca|peso|p|rD|8 reps|60|boxjump|ca cu|Salta al banco con los dos pies y baja andando, sin saltar hacia atrás.
 Carrera continua suave|ca|peso|p||10 min|60|run|ca|Ritmo cómodo en el que puedas hablar.
-Series de 200 metros|ca|peso|p|D|200 m|90|run|ca|Corre fuerte 200 m y recupera andando antes de la siguiente.
+Series de 200 metros|ca|peso|p|D|200 m|90|sprint|ca|Corre fuerte 200 m y recupera andando antes de la siguiente.
 Caminata rápida en cuesta|ca|peso|p||5 min|60|walkInc|ca|Paso rápido cuesta arriba, sin llegar a correr.
 Comba a una pierna|ca|peso|cgp|rD|30 s|30|rope|ca ge|Salta a la comba sobre un pie y cambia a mitad del tiempo.
 Swing rápido con kettlebell|ca|kb||l|30 s|40|swing:kbc|ca gl|Swings seguidos a buen ritmo con la técnica intacta.
@@ -1411,6 +1412,14 @@ const MATP={maq:'g',pol:'g',bar:'cg'};
 EX2.trim().split('\n').forEach(l=>{const[n,c,m,p,x,r,d,an,g,cue]=l.split('|'),[a,h]=an.split(':');EX.push({n,c,m,p:p||MATP[m]||'cgp',x,r,d:+d,a,h:h||'',g:g.split(' '),cue:cue||'',id:EX.length})});
 
 const PAT={
+ inclY:{k:[{T:45,th:-20,sh:-20,ua:0,fa:0},{T:45,th:-20,sh:-20,ua:135,fa:135}],env:'inclPad',cue:'Pecho apoyado en un banco inclinado y brazos colgando. Sube las mancuernas en forma de Y hasta la línea del cuerpo, con los pulgares hacia arriba.'},
+ inclRow:{k:[{T:45,th:-20,sh:-20,ua:0,fa:0},{T:45,th:-20,sh:-20,ua:-105,fa:5}],env:'inclPad',cue:'Pecho apoyado en el banco inclinado. Tira de las mancuernas hacia la cadera llevando los codos atrás y baja despacio.'},
+ spider:{k:[{T:45,th:-20,sh:-20,ua:0,fa:3},{T:45,th:-20,sh:-20,ua:3,fa:150}],env:'inclPad',cue:'Boca abajo en un banco inclinado con los brazos colgando en vertical. Sube las mancuernas doblando solo los codos.'},
+ proneY:{anc:'hf',k:[{T:90,th:-90,sh:-90,ua:90,fa:90},{T:85,th:-90,sh:-90,ua:114,fa:114}],ms:1000,cue:'Tumbado boca abajo con los brazos estirados. Despega los brazos del suelo juntando las escápulas, sin levantar los pies.'},
+ revplank:{k:[{T:-48,th:100,sh:62,ua:-8,fa:-8},{T:-64,th:64,sh:64,ua:0,fa:0}],ms:1200,cue:'Sentado con las manos detrás. Sube la cadera hasta que el cuerpo quede recto de hombros a talones y aguanta.'},
+ towelrow:{k:[{T:55,th:20,sh:-6,ua:-55,fa:20},{T:55,th:20,sh:-6,ua:-62,fa:18}],ms:1500,env:'bandFoot',cue:'Pisa el centro de una toalla, agárrala por los extremos y tira hacia ti con fuerza durante todo el tiempo, sin moverte.'},
+ bandRow1:{k:[{T:80,th:10,sh:-5,ua:0,fa:0,ua2:0,fa2:0},{T:80,th:10,sh:-5,ua:-100,fa:0,ua2:0,fa2:0}],env:'bandFoot',cue:'Pisa la banda, inclina el tronco y tira hacia la cadera llevando el codo atrás.'},
+ buttkick:{anc:'hg',k:[{T:4,th:2,sh:-155,th2:-5,sh2:-5,ua:-30,fa:50,ua2:30,fa2:120,lift:4},{T:4,th:-5,sh:-5,th2:2,sh2:-155,ua:30,fa:120,ua2:-30,fa2:50,lift:4}],ms:320,cue:'Corre en el sitio llevando los talones hacia los glúteos.'},
  squat:{k:[{},{T:40,th:85,sh:-20,ua:85,fa:85}],cue:'Pies a la anchura de los hombros. Lleva la cadera atrás y abajo con la espalda recta y el pecho alto, y sube empujando el suelo.'},
  squatHang:{k:[{ua:0,fa:0},{T:40,th:85,sh:-20,ua:0,fa:0}],cue:'Mancuernas a los lados y espalda neutra. Baja hasta que los muslos queden paralelos al suelo y sube apretando glúteos.'},
  goblet:{k:[{ua:15,fa:165},{T:30,th:85,sh:-20,ua:30,fa:165}],cue:'Kettlebell pegada al pecho y codos hacia abajo. Baja con el tronco erguido, con las rodillas siguiendo la punta de los pies.'},
@@ -1688,6 +1697,7 @@ Object.assign(ENV,{
   bike:(F,F0,G)=>({s:ln([F0.H[0]+2,F0.H[1]+8],[F0.H[0]+16,G],'wallL')+ln([F0.W[0]+2,F0.W[1]+4],[F0.W[0]-6,G],'wallL')+ci([F0.H[0]+30,G-18],15,'env')+bx(F0.H[0]-14,F0.H[1]+5,28,6,'eq'),p:[[F0.H[0]+48,G]]}),
   ropes:(F,F0,G,pt,q)=>{const pl=[fX(F0)+80,G-4],w=(a,u)=>{const m=mid(a,pl);return`<path d="M${f1(a[0])} ${f1(a[1])}Q${f1(m[0])} ${f1(m[1]+u)} ${f1(pl[0])} ${f1(pl[1])}" class="strap"/>`};return{s:w(F.W,(q.ua-60)*1.4)+w(F.W2,(60-q.ua2)*1.4)+ci(pl,5,'pin'),p:[pl]}},
   sled:(F,F0,G)=>({s:bx(F0.W[0]+6,G-30,46,30)+ln([F0.W[0]+2,F0.W[1]],[F0.W[0]+10,G-30],'wallL'),p:[[F0.W[0]+56,G-30]]}),
+  inclPad:(F,F0,G)=>{const H=F0.H,S=F0.S,L=Math.hypot(H[0]-S[0],H[1]-S[1]),n=[(H[1]-S[1])/L,-(H[0]-S[0])/L],o=v=>[v[0]+n[0]*14,v[1]+n[1]*14],a=o(mid(S,H,-.05)),b=o(mid(S,H,1.25)),m=mid(a,b,.6);return{s:ln(a,b,'rest')+ln(m,[m[0],G],'wallL')+ln(b,[b[0],G],'wallL'),p:[a,b]}},
   boxAhead:(F,F0,G)=>({s:bx(F0.A[0]+30,G-40,52,40),p:[[F0.A[0]+86,G-40]]})
 });
 /* Precálculo por patrón: fotogramas clave, anclajes y encuadre */
@@ -2855,11 +2865,17 @@ const renderSupl=()=>{
 const renderN=()=>{
   if($('vn').hidden)return;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===NS.sec));
-  if(!NS.plan||!NS.prof){nBody.innerHTML='<p class="empty">Rellena tus datos y pulsa «Crear mi dieta».</p>';return}
+  const vacio=!NS.plan||!NS.prof;$('nEdit').hidden=vacio;document.querySelector('#nOut .seg').hidden=vacio;
+  if(vacio){nBody.innerHTML='<div class="nvac"><button type="button" class="nadd" id="nAdd" aria-label="Añadir mis datos">+</button><b>Añade tus datos</b><p>Pulsa + y rellena tu peso, tu objetivo y tus alergias aquí mismo. Con eso te creamos la dieta, la lista de la compra y la suplementación.</p></div>';return}
   NS.sec==='compra'?renderShop():NS.sec==='supl'?renderSupl():renderDiet();
 };
-nf.addEventListener('submit',ev=>{ev.preventDefault();NS.prof=readProf();NS.plan=buildPlan(NS.prof);NS.day=0;NS.got=[];NS.sec='dieta';nsave();renderN();location.hash='#dieta'});
+nf.addEventListener('submit',ev=>{ev.preventDefault();NS.prof=readProf();NS.plan=buildPlan(NS.prof);NS.day=0;NS.got=[];NS.sec='dieta';nsave();location.hash='#dieta';route();renderN();scrollTo(0,0)});
+/* Datos dentro de Nutrición: el + (o «Cambiar mis datos») abre el formulario aquí mismo, sin cambiar de pantalla */
+const abrirDatos=()=>{nf.hidden=false;$('nOut').hidden=true;$('nCan').hidden=false;scrollTo(0,0);const i=nf.querySelector('input,select');i&&i.focus({preventScroll:true})};
+$('nCan').onclick=()=>{nf.hidden=true;$('nOut').hidden=false;$('nCan').hidden=true;renderN();scrollTo(0,0)};
+$('nEdit').onclick=abrirDatos;
 $('nOut').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='nAdd')return abrirDatos();
   if(b.dataset.s){NS.sec=b.dataset.s;nsave();renderN();return}
   if(b.dataset.day){NS.day=+b.dataset.day;nsave();renderN();return}
   if(b.dataset.sw){const[mi,ii]=b.dataset.sw.split('.').map(Number),m=NS.plan[NS.day][mi];if(!swapItem(m.items[ii],NS.prof,m.slot)){b.textContent='Sin alternativas';return}fitDay(NS.plan[NS.day],targets(NS.prof));nsave();renderN();return}
@@ -2897,7 +2913,7 @@ const route=()=>{let h=location.hash.slice(1);
   vc.hidden=GRUPO[h]!=='compite';
   $('vn').hidden=GRUPO[h]!=='nutricion';
   $('va').hidden=h!=='admin';if(h==='admin')renderAdm();
-  nf.hidden=h!=='ndatos';$('nOut').hidden=!NSEC[h];
+  nf.hidden=h!=='ndatos';$('nOut').hidden=!NSEC[h];$('nCan').hidden=true;
   if(h==='programas'||h==='carreras'){const v=h==='carreras'?'race':'obj';if(PR.view!==v){PR.view=v;psave()}renderProgs()}
   if(NSEC[h]&&NS.sec!==NSEC[h]){NS.sec=NSEC[h];nsave()}
   $('aTit').textContent=h==='reto'?(RETOS.find(r=>r.id===selR)||{}).n||TIT[h]:TIT[h];document.title=h==='inicio'?'Ufit':TIT[h]+' · Ufit';
