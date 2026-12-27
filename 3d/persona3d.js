@@ -311,7 +311,7 @@ vec3 ropaCol() {
     put(near, kind, kind + 'R'); if (two) put(far, kind, kind + 'L');
   }
 
-  let renderer = null, canvas = null;
+  let renderer = null, canvas = null, snapR = null;
   return {
     _fing(ax, ang) { FAX = ax; FANG = ang; },
     attach(cv) {
@@ -330,6 +330,15 @@ vec3 ropaCol() {
       pose(P, q, front, rot);
       equipar(eq, front);
       renderer.render(scene, camera);
+    },
+    // Foto fija para las miniaturas (con un dibujador propio, sin tocar el lienzo de la vista grande)
+    snap({ P, q, front, vb, mus, cBase, cMus, cJoint, h: eq = '' }, w, h) {
+      if (!snapR) { const cv = document.createElement('canvas'); snapR = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); snapR.outputColorSpace = THREE.SRGBColorSpace; snapR.setPixelRatio(1); }
+      snapR.setSize(w, h, false);
+      const [x0, y0, vw, vh] = vb; camera.left = x0; camera.right = x0 + vw; camera.top = -y0; camera.bottom = -(y0 + vh); camera.updateProjectionMatrix();
+      paint(mus, cBase, cMus, cJoint); pose(P, q, front, 0); equipar(eq, front);
+      snapR.render(scene, camera);
+      return snapR.domElement.toDataURL('image/png');
     },
   };
 }
