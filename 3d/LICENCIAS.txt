@@ -5,9 +5,14 @@ three.module.min.js y GLTFLoader.js
   Copyright 2010-2024 Three.js Authors - Licencia MIT
   (GLTFLoader.js: importación de "three" cambiada a ruta local.)
 
-persona.glb
-  Basado en "Xbot.glb" de los ejemplos de Three.js (personaje de Mixamo, Adobe),
-  sin animaciones ni coordenadas de textura. Uso dentro de la app según las condiciones de Mixamo.
+chica.glb y chico.glb
+  Hechos a partir del cuerpo base de MakeHuman (malla, formas, esqueleto y pesos) y de los peinados
+  "ponytail01" y "short02", tal como los publica el proyecto CharacterCreator (github.com/kblood/CharacterCreator).
+  Licencia CC0 1.0 (dominio público): sin condiciones. Ufit les aplica las formas (sexo, músculo), cambia los
+  nombres de los huesos, pinta la ropa y quita la cara (ojos, cejas, dientes) y las texturas de piel.
+
+logo.png
+  Logo de Ufit.
 
 The MIT License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
