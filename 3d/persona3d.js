@@ -311,6 +311,68 @@ vec3 ropaCol() {
     put(near, kind, kind + 'R'); if (two) put(far, kind, kind + 'L');
   }
 
+  // Aparatos del escenario en 3D (bancos, barras, poleas, cajones...): giran con la persona
+  const PG = new THREE.Group(); scene.add(PG);
+  const M = (c, me, ro) => new THREE.MeshStandardMaterial({ color: c, metalness: me, roughness: ro });
+  const mSteel = M(0x3d4149, .6, .4), mPad = M(0x2b2e35, 0, .7), mBench = M(0x575c68, .15, .65), mWood = M(0xb88a5c, 0, .8),
+    mCable = M(0x18191c, .2, .5), mStrap = M(0xe9a92e, 0, .6), mWall = M(0x8f877e, 0, .95), mRope = M(0x6a5a45, 0, .9);
+  mWall.transparent = true; mWall.opacity = .45; mWall.depthWrite = false;
+  const GB = new THREE.BoxGeometry(1, 1, 1), GC = new THREE.CylinderGeometry(1, 1, 1, 28);
+  const pool = []; let pi = 0, PH = 0;
+  const get = (geo, mat) => { let m = pool[pi]; if (!m) { m = new THREE.Mesh(geo, mat); m.frustumCulled = false; PG.add(m); pool.push(m); }
+    m.geometry = geo; m.material = mat; m.visible = true; m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); pi++; return m; };
+  const L2 = (p, z = 0) => new V(p[0] - PH, -p[1], z);
+  const boxAt = (cx, cy, w, h, d, mat, z = 0) => { const m = get(GB, mat); m.position.set(cx - PH, -cy, z); m.scale.set(w, h, d); };
+  const seg = (a, c, t, d, mat, z = 0) => { const dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy) || 1, m = get(GB, mat);
+    m.position.set((a[0] + c[0]) / 2 - PH, -(a[1] + c[1]) / 2, z); m.rotation.set(0, 0, Math.atan2(-dy, dx)); m.scale.set(L + t * .5, t, d); };
+  const rod = (A, B, r, mat) => { const d = B.clone().sub(A), L = d.length() || 1, m = get(GC, mat);
+    m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(Yax, d.divideScalar(L)); m.scale.set(r, L, r); };
+  const zbar = (p, len, r, mat, z = 0) => { const m = get(GC, mat); m.position.set(p[0] - PH, -p[1], z); m.rotation.set(Math.PI / 2, 0, 0); m.scale.set(r, len, r); };
+  const xbar = (p, len, r, mat, z = 0) => { const m = get(GC, mat); m.position.set(p[0] - PH, -p[1], z); m.rotation.set(0, 0, Math.PI / 2); m.scale.set(r, len, r); };
+  const CAJON = { step: 1, feetBox: 1, boxAhead: 1, sled: 1, benchHand: 0 };
+  function escenario(env, front, P, rot) {
+    pi = 0; for (const m of pool) m.visible = false;
+    if (!env || !env.p || !env.p.length) return;
+    PH = P.H[0]; PG.position.set(PH, 0, 0); PG.rotation.set(0, rot, 0); PG.updateMatrixWorld(true);
+    const k = env.k, BAR = k === 'barTop' || k === 'barLow', DIP = k === 'bars', RACK = k === 'rack', WALL = k === 'wall' || k === 'wallF',
+      TORRE = /^cable|^cross/.test(k);
+    const near = front ? 'Left' : 'Right', far = front ? 'Right' : 'Left';
+    const loc = w => PG.worldToLocal(w);
+    const gz = s => loc(grip(s)).z;
+    const pegar = p => {
+      const opts = [[P.W, () => grip(near)], [P.W2, () => grip(far)], [P.A, () => wp(b(near + 'Foot'))], [P.A2, () => wp(b(far + 'Foot'))],
+        [P.F, () => wp(b(near + 'ToeBase'))], [P.F2, () => wp(b(far + 'ToeBase'))], [P.K, () => wp(b(near + 'Leg'))], [P.K2, () => wp(b(far + 'Leg'))]];
+      for (const [q, f] of opts) if (q && Math.hypot(q[0] - p[0], q[1] - p[1]) < 1.5) return loc(f());
+      return L2(p);
+    };
+    for (const e of env.p) {
+      const c = String(e.c || '').split(' ')[0];
+      if (e.k === 'l') {
+        const a = e.a, z = e.b;
+        if (c === 'wallL') {
+          if (WALL) { seg(a, z, 4, 90, mWall); continue; }
+          const zs = BAR || RACK ? [-58, 58] : DIP ? [gz(near), gz(far)] : TORRE ? [0] : [-12, 12], t = TORRE ? 7 : 3.4;
+          for (const zz of zs) seg(a, z, t, t, mSteel, zz);
+        } else if (c === 'rest') seg(a, z, 7, 28, mPad);
+        else if (c === 'rail') { if (k === 'smith') for (const zz of [-60, 60]) seg(a, z, 3, 3, chrome, zz); else seg(a, z, 4, 26, mSteel); }
+        else if (c === 'plate') { if (k === 'pulldown') zbar([(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], 90, 1.3, chrome); else seg(a, z, 3.5, 34, mSteel); }
+        else if (c === 'cable' || c === 'strap' || c === 'rope') rod(pegar(a), pegar(z), c === 'cable' ? .55 : c === 'strap' ? 1.1 : 1.8, c === 'cable' ? mCable : c === 'strap' ? mStrap : mRope);
+      } else if (e.k === 'b') {
+        const caja = CAJON[k], blando = c === 'pad' || c === 'eq', lejos = / far/.test(e.c || '');
+        if (lejos) { boxAt(e.x + e.w / 2, e.y + e.h / 2, e.w, e.h, 8, mPad, -22); continue; }   // respaldo: detrás de la persona
+        boxAt(e.x + e.w / 2, e.y + e.h / 2, e.w, e.h, blando ? (c === 'pad' ? 26 : 16) : caja ? 44 : 30, blando ? mPad : caja ? mWood : mBench);
+      } else if (e.k === 'c') {
+        if (c === 'pin') {
+          if (BAR) zbar(e.p, 124, 1.5, chrome);
+          else if (DIP) for (const zz of [gz(near), gz(far)]) xbar(e.p, 56, 1.8, chrome, zz);
+          else if (RACK) for (const zz of [-58, 58]) boxAt(e.p[0], e.p[1], 7, 3, 7, mSteel, zz);
+          else zbar(e.p, 5, e.r, mSteel);
+        } else if (c === 'pad') zbar(e.p, 26, e.r, mPad);
+        else if (c === 'env') zbar(e.p, 5, e.r, mSteel);
+      }
+    }
+  }
+
   let renderer = null, canvas = null, snapR = null;
   return {
     _fing(ax, ang) { FAX = ax; FANG = ang; },
@@ -321,22 +383,22 @@ vec3 ropaCol() {
       renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
     },
-    frame({ P, q, front, vb, rot = 0, mus, cBase, cMus, cJoint, h: eq = '' }) {
+    frame({ P, q, front, vb, rot = 0, mus, cBase, cMus, cJoint, h: eq = '', env = null }) {
       if (!renderer) return;
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       const s = renderer.getSize(new THREE.Vector2()); if (s.x !== w || s.y !== h) renderer.setSize(w, h, false);
       const [x0, y0, vw, vh] = vb; camera.left = x0; camera.right = x0 + vw; camera.top = -y0; camera.bottom = -(y0 + vh); camera.updateProjectionMatrix();
       paint(mus, cBase, cMus, cJoint);
       pose(P, q, front, rot);
-      equipar(eq, front);
+      equipar(eq, front); escenario(env, front, P, rot);
       renderer.render(scene, camera);
     },
     // Foto fija para las miniaturas (con un dibujador propio, sin tocar el lienzo de la vista grande)
-    snap({ P, q, front, vb, mus, cBase, cMus, cJoint, h: eq = '' }, w, h) {
+    snap({ P, q, front, vb, mus, cBase, cMus, cJoint, h: eq = '', env = null }, w, h) {
       if (!snapR) { const cv = document.createElement('canvas'); snapR = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); snapR.outputColorSpace = THREE.SRGBColorSpace; snapR.setPixelRatio(1); }
       snapR.setSize(w, h, false);
       const [x0, y0, vw, vh] = vb; camera.left = x0; camera.right = x0 + vw; camera.top = -y0; camera.bottom = -(y0 + vh); camera.updateProjectionMatrix();
-      paint(mus, cBase, cMus, cJoint); pose(P, q, front, 0); equipar(eq, front);
+      paint(mus, cBase, cMus, cJoint); pose(P, q, front, 0); equipar(eq, front); escenario(env, front, P, 0);
       snapR.render(scene, camera);
       return snapR.domElement.toDataURL('image/png');
     },

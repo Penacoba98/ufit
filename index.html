@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem('ufit-tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ufit-tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t}catch(e){}
+window.ufitBarra=function(){var t=document.documentElement.dataset.tema,o=t?t==='oscuro':matchMedia('(prefers-color-scheme: dark)').matches,c=o?'#1E1915':'#F7F4EE',m=document.getElementById('mtc');if(m)m.setAttribute('content',c);document.documentElement.style.backgroundColor=c};document.addEventListener('DOMContentLoaded',function(){window.ufitBarra()});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ufit</title>
-<meta name="theme-color" content="#0B1238" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#B5533C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" id="mtc" content="#F7F4EE">
 <meta name="description" content="Ufit: entrenamientos a medida, preparación de carreras y triatlón, nutrición y retos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="iconos/favicon-48.png?v=3">
@@ -1735,9 +1736,12 @@ const armIK=(o,u,f,a,b,e)=>{
 };
 /* Escenario: bancos, barras, máquinas, TRX */
 const f1=n=>n.toFixed(1);
-const ln=(a,b,c)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${c}"/>`;
-const bx=(x,y,w,h,c='env')=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(w,1))}" height="${f1(Math.max(h,1))}" rx="3" class="${c}"/>`;
-const ci=(p,r,c)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${c}"/>`;
+let CAP=null;
+const ln=(a,b,c)=>(CAP&&CAP.push({k:'l',a,b,c}),`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${c}"/>`);
+const bx=(x,y,w,h,c='env')=>(CAP&&CAP.push({k:'b',x,y,w:Math.max(w,1),h:Math.max(h,1),c}),`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(w,1))}" height="${f1(Math.max(h,1))}" rx="3" class="${c}"/>`);
+const ci=(p,r,c)=>(CAP&&CAP.push({k:'c',p,r,c}),`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" class="${c}"/>`);
+/* Aparatos como piezas sueltas para montarlos en 3D (así no se pierden al girar a la persona) */
+const envPrims=(C,F,q)=>{const pt=C.pt;if(!pt.env)return null;CAP=[];try{ENV[pt.env](F,C.F0,C.G,pt,q)}catch(e){}const r=CAP;CAP=null;return{k:pt.env,p:r,G:C.G}};
 const seat=(F0,G,w=50)=>bx(F0.H[0]-24,F0.H[1]+8,w,G-F0.H[1]-8)+ln(mid(F0.H,F0.S,.05).map((v,i)=>v+(i?6:-9)),mid(F0.H,F0.S,.95).map((v,i)=>v+(i?6:-9)),'rest');
 const ENV={
   wall:(F,F0,G)=>{const x=Math.min(F0.H[0],F0.S[0])-10;return{s:ln([x,G],[x,G-175],'wallL'),p:[[x-6,G-175]]}},
@@ -1795,7 +1799,7 @@ Object.assign(ENV,{
   captain:(F,F0,G)=>({s:ln([F0.H[0]-16,G],[F0.H[0]-16,F0.S[1]-6],'wallL')+ln([F0.H[0]-9,F0.H[1]+2],[F0.S[0]-9,F0.S[1]-4],'rest')+ln([F0.E[0]-4,F0.E[1]+7],[F0.W[0]+4,F0.W[1]+7],'rest'),p:[]}),
   tread:(F,F0,G)=>{const x=F0.H[0];return{s:ln([x-80,G-4],[x+70,G-4],'rail')+ln([x+70,G-4],[x+84,F0.H[1]-26],'wallL'),p:[[x-80,G],[x+90,F0.H[1]-30]]}},
   bike:(F,F0,G)=>({s:ln([F0.H[0]+2,F0.H[1]+8],[F0.H[0]+16,G],'wallL')+ln([F0.W[0]+2,F0.W[1]+4],[F0.W[0]-6,G],'wallL')+ci([F0.H[0]+30,G-18],15,'env')+bx(F0.H[0]-14,F0.H[1]+5,28,6,'eq'),p:[[F0.H[0]+48,G]]}),
-  ropes:(F,F0,G,pt,q)=>{const pl=[fX(F0)+80,G-4],w=(a,u)=>{const m=mid(a,pl);return`<path d="M${f1(a[0])} ${f1(a[1])}Q${f1(m[0])} ${f1(m[1]+u)} ${f1(pl[0])} ${f1(pl[1])}" class="strap"/>`};return{s:w(F.W,(q.ua-60)*1.4)+w(F.W2,(60-q.ua2)*1.4)+ci(pl,5,'pin'),p:[pl]}},
+  ropes:(F,F0,G,pt,q)=>{const pl=[fX(F0)+80,G-4],w=(a,u)=>{CAP&&CAP.push({k:'l',a,b:pl,c:'rope'});const m=mid(a,pl);return`<path d="M${f1(a[0])} ${f1(a[1])}Q${f1(m[0])} ${f1(m[1]+u)} ${f1(pl[0])} ${f1(pl[1])}" class="strap"/>`};return{s:w(F.W,(q.ua-60)*1.4)+w(F.W2,(60-q.ua2)*1.4)+ci(pl,5,'pin'),p:[pl]}},
   sled:(F,F0,G)=>({s:bx(F0.W[0]+6,G-30,46,30)+ln([F0.W[0]+2,F0.W[1]],[F0.W[0]+10,G-30],'wallL'),p:[[F0.W[0]+56,G-30]]}),
   inclPad:(F,F0,G)=>{const H=F0.H,S=F0.S,L=Math.hypot(H[0]-S[0],H[1]-S[1]),n=[(H[1]-S[1])/L,-(H[0]-S[0])/L],o=v=>[v[0]+n[0]*14,v[1]+n[1]*14],a=o(mid(S,H,-.05)),b=o(mid(S,H,1.25)),m=mid(a,b,.6);return{s:ln(a,b,'rest')+ln(m,[m[0],G],'wallL')+ln(b,[b[0],G],'wallL'),p:[a,b]}},
   boxAhead:(F,F0,G)=>({s:bx(F0.A[0]+30,G-40,52,40),p:[[F0.A[0]+86,G-40]]})
@@ -1855,6 +1859,7 @@ const trail=(C,t)=>{
 const drawFig=(ex,t,vest,layer)=>{
   const C=prep(ex.a),pt=C.pt,q=poseAt(C,t),F=place(q,pt,C),G=C.G,h=ex.h,fr=pt.v==='f',m=musOf(ex);
   let s=ln([C.x0,G],[C.x0+C.w,G],'gr');
+  if(layer==='bg')return pt.env==='belly'?s+ENV.belly(F,C.F0,G,pt,q).s:s;
   if(pt.env)s+=ENV[pt.env](F,C.F0,G,pt,q).s;
   const two=h==='db2'||h==='kb2';
   /* Con la persona 3D: el fondo (suelo y aparatos) va detrás y la trayectoria y las pesas delante */
@@ -1928,7 +1933,7 @@ const foto=(svg,a)=>{const C=prep(a.ex.a),pt=C.pt,t=.5,q=poseAt(C,t),P=place(q,p
   let im=w.querySelector('.im3');if(!im){im=document.createElement('img');im.className='im3';im.alt='';im.setAttribute('aria-hidden','true');w.insertBefore(im,fg)}
   const cols=colsOf(svg,a.ex,a.vest),r=svg.getBoundingClientRect(),dp=Math.max(2,Math.min(3,devicePixelRatio||1)),W=Math.max(260,Math.round((r.width||160)*dp)),H=Math.round(W*(r.height&&r.width?r.height/r.width:.75));
   const key=[D3.p,a.ex.id,a.vest?1:0,cols.cMus,W].join('|');let url=FOTOS.get(key);
-  if(!url){url=D3.mod.snap({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),mus:musOf(a.ex),...cols,h:a.ex.h},W,H);FOTOS.set(key,url)}
+  if(!url){url=D3.mod.snap({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),mus:musOf(a.ex),...cols,h:a.ex.h,env:envPrims(C,P,q)},W,H);FOTOS.set(key,url)}
   im.src=url;svg.innerHTML=drawFig(a.ex,t,a.vest,'bg');fg.innerHTML=drawFig(a.ex,t,a.vest,'tr');a.still=true};
 /* Chica o chico: se recuerda la elección; cada persona tiene su propio lienzo */
 const setPersona=k=>{if(k===D3.p)return;localStorage.setItem('ufit-persona',k);
@@ -1956,8 +1961,8 @@ const off3D=svg=>{const w=svg.parentNode;if(w&&w.classList.contains('f3')){w.cla
 const draw3D=(svg,a)=>{const C=prep(a.ex.a),pt=C.pt,q=poseAt(C,a.t),P=place(q,pt,C);
   if(!D3.drag&&Math.abs(D3.rot)>.002)D3.rot*=.94;else if(!D3.drag)D3.rot=0;
   const girado=Math.abs(D3.rot)>.08;
-  svg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'bg');a.fg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'tr');
-  const c=a.cols;D3.mod.frame({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),rot:D3.rot,mus:musOf(a.ex),cBase:c.cBase,cMus:c.cMus,cJoint:c.cJoint,h:a.ex.h});
+  svg.innerHTML=drawFig(a.ex,a.t,a.vest,'bg');a.fg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'tr');
+  const c=a.cols;D3.mod.frame({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),rot:D3.rot,mus:musOf(a.ex),cBase:c.cBase,cMus:c.cMus,cJoint:c.cJoint,h:a.ex.h,env:envPrims(C,P,q)});
 };
 const mount=(svg,ex,vest,auto=true)=>{
   const C=prep(ex.a);svg.setAttribute('viewBox',C.vb);
@@ -3111,9 +3116,9 @@ const temaAct=()=>{try{const t=localStorage.getItem('ufit-tema');return t==='cla
 function pintarTema(){const t=temaAct();document.querySelectorAll('.temas button').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===t));
   const h=$('ajTH');if(h)h.textContent=t==='auto'?'Ahora mismo tu móvil está en modo '+(TEMA_MQ.matches?'oscuro':'claro')+'. Ufit cambiará solo cuando lo cambie el móvil.':t==='oscuro'?'Ufit se verá siempre en oscuro.':'Ufit se verá siempre en claro.'}
 function ponerTema(t){try{if(t==='auto')localStorage.removeItem('ufit-tema');else localStorage.setItem('ufit-tema',t)}catch(e){}
-  if(t==='auto')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=t;pintarTema();retema()}
+  if(t==='auto')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=t;window.ufitBarra?.();pintarTema();retema()}
 const retema=()=>{if(typeof FOTOS!=='undefined'){live.forEach((a,svg)=>{if(a.th&&a.still&&D3.st===2)pedirFoto(svg,a);else if(svg.dataset.d3!=null&&a.d3)on3D(svg,a)})}};
-TEMA_MQ.addEventListener?.('change',()=>{pintarTema();if(temaAct()==='auto')retema()});
+TEMA_MQ.addEventListener?.('change',()=>{window.ufitBarra?.();pintarTema();if(temaAct()==='auto')retema()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('.temas button');if(b)ponerTema(b.dataset.t)});
 if(!window.UFIT_API){const c=$('ajCuenta');if(c)c.innerHTML='<p class="hint" style="margin:0">Aquí usas Ufit con tu cuenta de Claude. Tu contraseña se cambia desde Claude.</p>'}
 
