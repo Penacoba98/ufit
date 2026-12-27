@@ -155,7 +155,7 @@ export async function crear(base, file = 'chica.glb') {
       uY: { value: new THREE.Vector4(...UF.y) }, uY2: { value: new THREE.Vector4(...UF.y2) },
       uSL: { value: v3_(UF.sl) }, uEL: { value: v3_(UF.el) },
       uSkin: { value: c3(UF.skin) }, uTop: { value: c3(UF.top) }, uLeg: { value: c3(UF.leg) }, uShoe: { value: c3(UF.shoe) }, uSole: { value: c3(UF.sole) },
-      uC: { value: new THREE.Vector4(0, shY - H * (UF.sexo ? .3 : .23), ch * .5 * 176 / 300, ch * .5) },
+      uC: { value: new THREE.Vector4(0, shY - H * .23, ch * .5 * 176 / 300, ch * .5) },
       uT: { value: new THREE.Vector4(hipY0 - (hipY0 - kneeY) * .38, UF.hipZ || 0, ty * .5 * 176 / 300, ty * .5) } };
     matBody.onBeforeCompile = sh_ => {
       Object.assign(sh_.uniforms, U);
@@ -171,22 +171,18 @@ vec3 ropaCol() {
   float arm = vUF.x, leg = vUF.y, foot = vUF.z, head = vUF.w;
   vec3 v = uEL - uSL; float t = dot(vec3(ax, y, vBP.z) - uSL, v) / dot(v, v);
   if (foot > .5 || (leg > .5 && y < ankY + .035)) return y < .022 ? uSole : uShoe;
-  float waist = hipY + (uSex > .5 ? .035 : .06);
-  if (uSex > .5) {
-    if (y < waist && arm < .5) return y > ankY + .045 ? uLeg : uSkin;
-    // camiseta de tirantes: escote en curva por delante, espalda nadadora y tirantes por encima del hombro
-    float front = shY - .055 + .05 * smoothstep(0., .075, ax);
-    float backL = shY - .04 + .045 * smoothstep(.0, .07, ax);
-    float edge = mix(backL, front, smoothstep(-.2, .2, n.z));
-    bool strap = ax > .05 && ax < .09 - .012 * smoothstep(shY - .03, shY + .02, y) && y < neckY + .015;
-    if (y > shY - .03 && !strap && ax > .05) return uSkin;
-    if (arm < .4 && head < .45 && (y < edge || strap)) return uTop;
-  } else {
-    if (arm > .5) return t < .42 ? uTop : uSkin;
-    if (y < waist && head < .5) { if (leg > .5 && y < kneeY + .09) return y < ankY + .09 ? uSole : uSkin; return uLeg; }
-    float collar = neckY - .03 - .03 * max(0., (vBP.z - nz) / .08);
-    if (head < .5 && y < collar) return uTop;
+  float waist = hipY + .05;
+  // pantalón: mallas largas (chica) o pantalón corto (chico)
+  if (y < waist && arm < .5 && head < .5) {
+    if (uSex > .5) return y > ankY + .045 ? uLeg : uSkin;
+    if (leg > .5 && y < kneeY + .09) return y < ankY + .09 ? uSole : uSkin;
+    return uLeg;
   }
+  // camiseta normal de manga corta y cuello redondo (los dos)
+  if (arm > .5) return t < .42 ? uTop : uSkin;
+  float collar = neckY - .03 - .03 * max(0., (vBP.z - nz) / .08);
+  float rN = length(vec2(ax, (vBP.z - nz) * .9));
+  if (head < .5 && (y < collar || rN > .07)) return uTop;
   return uSkin;
 }`)
         .replace('#include <color_fragment>', `diffuseColor.rgb = ropaCol();
