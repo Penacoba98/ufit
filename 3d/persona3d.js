@@ -1,0 +1,201 @@
+// Persona 3D de Ufit: un modelo humano que reproduce los mismos movimientos que el monigote.
+// Recibe cada fotograma los puntos 2D del monigote (cadera, hombro, codo, muñeca, rodilla, tobillo, pie)
+// y orienta los huesos del modelo para que, vistos de lado (o de frente), caigan exactamente en esos puntos.
+// Así la persona encaja con los bancos, barras y poleas que se dibujan detrás.
+
+const L_UA = 28, L_FA = 26, L_TH = 40, L_SH = 38, L_TRUNK = 46, L_FOOT = 9;
+
+export async function crear(base) {
+  const THREE = await import(base + 'three.module.min.js');
+  const { GLTFLoader } = await import(base + 'GLTFLoader.js');
+  const gltf = await new GLTFLoader().loadAsync(base + 'persona.glb');
+  const V = THREE.Vector3, Q = THREE.Quaternion;
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f78, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(120, 260, 380); scene.add(sun);
+  const back = new THREE.DirectionalLight(0xffffff, .55); back.position.set(-200, 80, -300); scene.add(back);
+  const camera = new THREE.OrthographicCamera(-100, 100, 75, -75, 1, 4000);
+  camera.position.set(0, 0, 1500);
+
+  const root = new THREE.Group(); scene.add(root);
+  const model = gltf.scene; root.add(model);
+
+  const byName = {};
+  model.traverse(o => { if (o.isBone) byName[o.name.replace(/^mixamorig:?/, '')] = o; });
+  const b = n => byName[n];
+  const SIDES = ['Right', 'Left'];
+
+  // Escala: largo de pierna del modelo = largo de pierna del monigote
+  model.updateMatrixWorld(true);
+  const wp = (o, v = new V()) => o.getWorldPosition(v);
+  const legLen = wp(b('LeftUpLeg')).distanceTo(wp(b('LeftLeg'))) + wp(b('LeftLeg')).distanceTo(wp(b('LeftFoot')));
+  model.scale.multiplyScalar((L_TH + L_SH) / legLen);
+  model.updateMatrixWorld(true);
+
+  // Mismas proporciones que el monigote (la malla se estira un poco con los huesos)
+  const setLen = (child, L) => { const ws = child.parent.getWorldScale(new V()).x; child.position.setLength(L / ws); };
+  for (const s of SIDES) {
+    setLen(b(s + 'ForeArm'), L_UA); setLen(b(s + 'Hand'), L_FA);
+    setLen(b(s + 'Leg'), L_TH); setLen(b(s + 'Foot'), L_SH);
+  }
+  for (let it = 0; it < 4; it++) {
+    model.updateMatrixWorld(true);
+    const hy = (wp(b('LeftUpLeg')).y + wp(b('RightUpLeg')).y) / 2, ay = (wp(b('LeftArm')).y + wp(b('RightArm')).y) / 2;
+    const k = L_TRUNK / (ay - hy);
+    for (const n of ['Spine', 'Spine1', 'Spine2']) b(n).position.multiplyScalar(k);
+  }
+  model.updateMatrixWorld(true);
+
+  // Datos de reposo (pose en T, mirando a +Z, izquierda en +X)
+  const AIM = [];
+  const restLocal = new Map();
+  model.traverse(o => { if (o.isBone) restLocal.set(o, o.quaternion.clone()); });
+  const rootInv = new Q();
+  const addAim = (name, childName, pitRest) => {
+    const bone = b(name), child = b(childName);
+    const a = wp(child).sub(wp(bone)).normalize();
+    const p = pitRest.clone().addScaledVector(a, -pitRest.dot(a)).normalize();
+    const qr = bone.getWorldQuaternion(new Q());
+    AIM.push({ name, bone, a, p, qr });
+  };
+  const Zp = new V(0, 0, 1), Zn = new V(0, 0, -1), Yp = new V(0, 1, 0);
+  addAim('Hips', 'Spine', Zp); addAim('Spine', 'Spine1', Zp); addAim('Spine1', 'Spine2', Zp); addAim('Spine2', 'Neck', Zp);
+  addAim('Neck', 'Head', Zp); addAim('Head', 'HeadTop_End', Zp);
+  for (const s of SIDES) {
+    addAim(s + 'UpLeg', s + 'Leg', Zn); addAim(s + 'Leg', s + 'Foot', Zn); addAim(s + 'Foot', s + 'ToeBase', Yp); addAim(s + 'ToeBase', s + 'Toe_End', Yp);
+    addAim(s + 'Arm', s + 'ForeArm', Zp); addAim(s + 'ForeArm', s + 'Hand', Zp); addAim(s + 'Hand', s + 'HandMiddle1', Zp);
+  }
+  const aimOf = Object.fromEntries(AIM.map(x => [x.name, x]));
+
+  // Mano cerrada (agarre)
+  const FING = []; let FAX = new V(0, 0, 1), FANG = 1.1;
+  for (const s of SIDES) for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (const i of [1, 2, 3]) if (b(s + 'Hand' + f + i)) FING.push(b(s + 'Hand' + f + i));
+
+  // Materiales y zonas musculares (por hueso dominante y cara delante/detrás en reposo)
+  let body = null, joints = null;
+  model.traverse(o => { if (o.isSkinnedMesh) { if (/Joints/i.test(o.name) || /Joints/i.test(o.material.name)) joints = o; else body = o; } });
+  if (!body) model.traverse(o => { if (o.isSkinnedMesh && !body) body = o; });
+  const hipY = (wp(b('LeftUpLeg')).y + wp(b('RightUpLeg')).y) / 2, armY = (wp(b('LeftArm')).y + wp(b('RightArm')).y) / 2;
+  const zone = (() => {
+    const g = body.geometry, pos = g.attributes.position, nor = g.attributes.normal, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+    const bones = body.skeleton.bones.map(x => x.name.replace(/^mixamorig:?/, ''));
+    const mw = body.matrixWorld, nm = new THREE.Matrix3().getNormalMatrix(mw);
+    const out = new Array(pos.count), p = new V(), n = new V();
+    const sh = { Left: wp(b('LeftArm')), Right: wp(b('RightArm')) }, el = { Left: wp(b('LeftForeArm')), Right: wp(b('RightForeArm')) };
+    for (let i = 0; i < pos.count; i++) {
+      let bi = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; bi = si.getComponent(i, k); } }
+      const name = bones[bi] || ''; p.fromBufferAttribute(pos, i).applyMatrix4(mw); n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+      const side = name.startsWith('Left') ? 'Left' : 'Right', bare = name.replace(/^(Left|Right)/, '');
+      let z = '';
+      if (bare === 'Arm') { const t = (Math.abs(p.x) - Math.abs(sh[side].x)) / Math.max(1, Math.abs(el[side].x) - Math.abs(sh[side].x)); z = t < .3 ? 'ho' : n.z > .15 ? 'bi' : n.z < -.15 ? 'tc' : (n.y < 0 ? 'bi' : 'tc'); }
+      else if (bare === 'Shoulder') z = n.y > .45 || (n.z < -.2 && p.y > armY - 2) ? 'tp' : Math.abs(p.x) > Math.abs(sh[side].x) - 4 ? 'ho' : n.z > 0 ? 'pe' : 'tp';
+      else if (bare === 'ForeArm' || bare === 'Hand' || /Hand(Index|Middle|Ring|Pinky|Thumb)/.test(bare)) z = bare === 'ForeArm' ? 'an' : '';
+      else if (name === 'Neck') z = n.z < .1 ? 'tp' : '';
+      else if (name === 'Spine2') z = n.z > .2 ? (p.y > armY - 17 ? 'pe' : 'ab') : n.z < -.15 ? (p.y > armY - 3 ? 'tp' : 'es') : (p.y > armY - 17 ? 'pe' : 'es');
+      else if (name === 'Spine1') z = n.z > .15 ? (p.y > armY - 15 ? 'pe' : 'ab') : n.z < -.1 ? 'es' : 'ab';
+      else if (name === 'Spine') z = n.z > 0 ? 'ab' : 'es';
+      else if (name === 'Hips') z = n.z < -.1 ? (p.y < hipY + 3 ? 'gl' : 'es') : (p.y > hipY + 4 ? 'ab' : '');
+      else if (bare === 'UpLeg') z = n.z < -.1 && p.y > hipY - 13 ? 'gl' : n.z > 0 ? 'cu' : 'fe';
+      else if (bare === 'Leg') z = n.z < -.05 ? 'ge' : '';
+      out[i] = z;
+    }
+    return out;
+  })();
+  const colors = new Float32Array(body.geometry.attributes.position.count * 3);
+  body.geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const matBody = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .04 });
+  body.material = matBody;
+  const matJoint = new THREE.MeshStandardMaterial({ color: 0x1b2148, roughness: .5, metalness: .1 });
+  if (joints) joints.material = matJoint;
+  model.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+  let lastKey = '';
+  const paint = (mus, cBase, cMus, cJoint) => {
+    const key = [...mus].sort().join() + cBase + cMus + cJoint; if (key === lastKey) return; lastKey = key;
+    const A = new THREE.Color(cBase), M = new THREE.Color(cMus);
+    for (let i = 0; i < zone.length; i++) { const c = zone[i] && mus.has(zone[i]) ? M : A; colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b; }
+    body.geometry.attributes.color.needsUpdate = true; matJoint.color.set(cJoint);
+  };
+
+  // Pose
+  const tmpQ = new Q(), tmpQ2 = new Q(), m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4();
+  const basisQ = (a, p) => { const c = new V().crossVectors(a, p); return new Q().setFromRotationMatrix(m1.makeBasis(a, p, c)); };
+  for (const x of AIM) { x.Br = basisQ(x.a, x.p); x.BrInv = x.Br.clone().invert(); }
+  const orth = (p, a) => { const r = p.clone().addScaledVector(a, -p.dot(a)); return r.lengthSq() > 1e-4 ? r.normalize() : null; };
+  const pick = (a, ...cands) => { for (const c of cands) { if (!c) continue; const r = orth(c, a); if (r && c.clone().addScaledVector(a, -c.dot(a)).length() > .2) return r; } return orth(new V(1, 0, 0), a) || orth(new V(0, 1, 0), a); };
+  const setAim = (name, aModel, pModel, rootQ) => {
+    const x = aimOf[name]; if (!x || !aModel) return;
+    const a = aModel.clone().normalize(), p = pick(a, pModel);
+    const R = basisQ(a, p).multiply(x.BrInv);                    // rotación de reposo -> deseada (espacio del modelo)
+    const qw = rootQ.clone().multiply(R).multiply(x.qr);          // orientación mundial deseada
+    x.bone.parent.getWorldQuaternion(tmpQ);
+    x.bone.quaternion.copy(tmpQ.invert().multiply(qw));
+    x.bone.updateMatrixWorld(true);
+  };
+
+  const v3 = (x, y, z) => new V(x, y, z);
+  const st = { P: null };
+  function pose(P, q, front, rot) {
+    model.traverse(o => { if (o.isBone && restLocal.has(o)) o.quaternion.copy(restLocal.get(o)); });
+    root.position.set(0, 0, 0);
+    root.rotation.set(0, (front ? 0 : Math.PI / 2) + rot, 0);
+    root.updateMatrixWorld(true);
+    const rootQ = root.quaternion.clone();
+    const d = (A, B, al = 1, out = 0) => {           // dirección 2D (y hacia abajo) -> dirección en el modelo
+      const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1;
+      if (front) return v3(dx / L, -dy / L, 0);
+      const k = Math.min(1, al), lat = Math.sqrt(Math.max(0, 1 - k * k));
+      return v3(out * lat, -dy / L * k, dx / L * k);
+    };
+    const trunk = d(P.H, P.S);
+    // pecho: perpendicular al tronco y hacia delante (de perfil es el tronco girado 90°)
+    function chestFor(t) { return front ? v3(0, 0, 1) : v3(0, -t.z, t.y); }
+    for (const n of ['Hips', 'Spine', 'Spine1', 'Spine2']) setAim(n, trunk, chestFor(trunk), rootQ);
+    const neckDir = d(P.S, P.Hd); setAim('Neck', neckDir, chestFor(neckDir), rootQ); setAim('Head', neckDir, chestFor(neckDir), rootQ);
+    // lados: de perfil el brazo/pierna "cercano" (ua, th) es el derecho; de frente, el de la derecha de la pantalla es el izquierdo
+    const near = front ? 'Left' : 'Right', far = front ? 'Right' : 'Left';
+    const limbs = [[near, P.S, P.E, P.W, P.H, P.K, P.A, P.F, q.al ?? 1, front ? 1 : -1, front ? P.Sr : null, front ? P.Hr : null],
+                   [far, P.S, P.E2, P.W2, P.H, P.K2, P.A2, P.F2, q.al2 ?? q.al ?? 1, front ? -1 : 1, front ? P.Sl : null, front ? P.Hl : null]];
+    const back = chestFor(trunk).negate();
+    for (const [s, S, E, W, H, K, A, F, al, out, Sx, Hx] of limbs) {
+      const up = d(Hx || H, K), lo = d(K, A), ft = d(A, F);
+      setAim(s + 'UpLeg', up, pick(up, lo.clone().addScaledVector(up, -lo.dot(up)).length() > .15 ? lo : null, back, trunk.clone().negate()), rootQ);
+      setAim(s + 'Leg', lo, pick(lo, ft.clone().negate(), back), rootQ);
+      const footUp = d(A, K);
+      setAim(s + 'Foot', ft, footUp, rootQ); setAim(s + 'ToeBase', ft, footUp, rootQ);
+      const ua = d(Sx || S, E, al, out), fa = d(E, W, al, out);
+      const bend = fa.clone().addScaledVector(ua, -fa.dot(ua));
+      const pit = bend.length() > .12 ? bend : (front ? v3(0, 0, 1) : chestFor(trunk));
+      setAim(s + 'Arm', ua, pit, rootQ);
+      setAim(s + 'ForeArm', fa, bend.length() > .12 ? bend : pit, rootQ);
+      setAim(s + 'Hand', fa, bend.length() > .12 ? bend : pit, rootQ);
+    }
+    for (const f of FING) { f.quaternion.multiply(tmpQ2.setFromAxisAngle(FAX, FANG)); }
+    model.updateMatrixWorld(true);
+    // Colocar: la cadera del modelo (entre las dos piernas) en la cadera del monigote
+    const hm = wp(b('LeftUpLeg')).add(wp(b('RightUpLeg'))).multiplyScalar(.5);
+    root.position.set(P.H[0] - hm.x, -P.H[1] - hm.y, -hm.z);
+    root.updateMatrixWorld(true);
+  }
+
+  let renderer = null, canvas = null;
+  return {
+    _fing(ax, ang) { FAX = ax; FANG = ang; },
+    attach(cv) {
+      if (canvas === cv) return;
+      if (renderer) renderer.dispose();
+      canvas = cv; renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+    },
+    frame({ P, q, front, vb, rot = 0, mus, cBase, cMus, cJoint }) {
+      if (!renderer) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+      const s = renderer.getSize(new THREE.Vector2()); if (s.x !== w || s.y !== h) renderer.setSize(w, h, false);
+      const [x0, y0, vw, vh] = vb; camera.left = x0; camera.right = x0 + vw; camera.top = -y0; camera.bottom = -(y0 + vh); camera.updateProjectionMatrix();
+      paint(mus, cBase, cMus, cJoint);
+      pose(P, q, front, rot);
+      renderer.render(scene, camera);
+    },
+  };
+}

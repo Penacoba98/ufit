@@ -490,6 +490,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 .zon .ses li{font-size:15px}
 
 #barra{grid-template-columns:repeat(5,1fr)!important;background:var(--barBg)!important;border-top:0!important;box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}#barra a{color:var(--barTx)!important}#barra a[aria-current=page]{color:var(--barOn)!important}#barra a[aria-current=page] svg{filter:none}#barra a.ctr{justify-content:flex-end;overflow:visible}#barra a.ctr svg{width:30px;height:30px;padding:14px;margin-top:-34px;border-radius:50%;background:var(--grad);color:#1A2142;border:4px solid var(--barBg);box-shadow:0 6px 16px -6px rgba(0,0,0,.45);box-sizing:content-box}#barra a.ctr[aria-current=page] svg{filter:none}header.band::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--barBg)}
+.f3{position:relative;display:block}.f3>svg.fig{display:block;width:100%;transition:opacity .25s}.f3 .cv3,.f3 .fg3{display:none}.f3.on .cv3,.f3.on .fg3{display:block;position:absolute;inset:0;width:100%;height:100%;background:none!important}.f3.on .fg3{pointer-events:none}.f3.on::after{content:'↔ Desliza para girar';position:absolute;right:10px;bottom:6px;font-size:11.5px;font-weight:600;color:var(--muted);pointer-events:none}.pfig .f3.on::after{display:none}.f3.on .cv3{touch-action:pan-y;cursor:grab}.f3.on .cv3:active{cursor:grabbing}.f3.on>svg.fig:first-child .s,.f3.on>svg.fig:first-child .sf{display:none}
 </style>
 <script>window.UFIT_API="https://ufit-api.onrender.com";</script>
 <script>/* Cuentas de Ufit: página de inicio (entrar / crear cuenta) y conexión de Compite con el servidor.
@@ -902,7 +903,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 
 <div id="vid" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="vname">
   <div class="vbox">
-    <svg id="vbig" class="fig" aria-hidden="true"></svg>
+    <svg id="vbig" class="fig" data-d3 aria-hidden="true"></svg>
     <p id="vley" class="vley"></p>
     <h2 id="vname"></h2>
     <p id="vmeta" class="vmeta"></p>
@@ -929,7 +930,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
       <small id="plNext"></small>
       <h2 id="plName"></h2>
       <p id="plReps"></p>
-      <div class="pfig"><svg id="plFig" class="fig" aria-hidden="true"></svg></div>
+      <div class="pfig"><svg id="plFig" class="fig" data-d3 aria-hidden="true"></svg></div>
       <p id="plAfter" class="pafter"></p>
     </div>
   </div>
@@ -1776,12 +1777,18 @@ const trail=(C,t)=>{
   const L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),u=[(p1[0]-p0[0])/L,(p1[1]-p0[1])/L],n=[-u[1],u[0]],tip=ad(p1,u,6),b=ad(p1,u,-6);
   return s+`<path d="M${f1(tip[0])} ${f1(tip[1])}L${f1(b[0]+n[0]*6)} ${f1(b[1]+n[1]*6)}L${f1(b[0]-n[0]*6)} ${f1(b[1]-n[1]*6)}Z" class="arw"/>`;
 };
-const drawFig=(ex,t,vest)=>{
+const drawFig=(ex,t,vest,layer)=>{
   const C=prep(ex.a),pt=C.pt,q=poseAt(C,t),F=place(q,pt,C),G=C.G,h=ex.h,fr=pt.v==='f',m=musOf(ex);
   let s=ln([C.x0,G],[C.x0+C.w,G],'gr');
   if(pt.env)s+=ENV[pt.env](F,C.F0,G,pt,q).s;
-  s+=trail(C,t);
   const two=h==='db2'||h==='kb2';
+  /* Con la persona 3D: el fondo (suelo y aparatos) va detrás y la trayectoria y las pesas delante */
+  if(layer==='bg')return s;
+  if(layer==='fg'){let o=trail(C,t);
+    if(fr){if(h==='kbc'||h==='dbc')o+=equip(h,mid(F.W,F.W2));else if(h==='bb'){const a=ad(F.W2,[-1,0],16),b=ad(F.W,[1,0],16);o+=ln(a,b,'barL')+bx(a[0]-3,a[1]-15,7,30,'eq')+bx(b[0]-4,b[1]-15,7,30,'eq')}else if(h){o+=equip(h,F.W);if(two)o+=equip(h,F.W2)}}
+    else{if(two)o+=equip(h,F.W2,1);if(h)o+=equip(h,pt.wr?ad(F.W,dv(q.fa+q.wr),8):F.W)}
+    return o}
+  s+=trail(C,t);
   /* Tronco: se dibuja de hombros (S) a cadera (H). Pecho y abdomen delante; espalda, trapecio y glúteo detrás */
   const torso=(H,S,w)=>{let o=sg(H,S,w,'s');
     if(!fr){
@@ -1823,17 +1830,47 @@ const drawFig=(ex,t,vest)=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const live=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const a=live.get(e.target);if(a)a.vis=e.isIntersecting}));
+/* Persona 3D (vista ampliada y entrenamiento): se carga aparte la primera vez; si falla, queda el monigote */
+const D3={st:0,mod:null,cv:null,rot:0,drag:false};
+const B3D=/^https?:$/.test(location.protocol)&&!/ufit\.local$/.test(location.hostname)?new URL('3d/',location.href).href:'https://penacoba98.github.io/ufit/3d/';
+const ok3D=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}};
+const load3D=()=>{if(D3.st)return;D3.st=1;
+  import(B3D+'persona3d.js').then(m=>m.crear(B3D)).then(mod=>{D3.mod=mod;D3.st=2;live.forEach((a,svg)=>{if(svg.dataset.d3!=null)on3D(svg,a)})}).catch(e=>{console.warn('Ufit 3D:',e);D3.st=-1});
+};
+const wrap3D=svg=>{let w=svg.parentNode;if(!w.classList.contains('f3')){w=document.createElement('div');w.className='f3';svg.replaceWith(w);w.appendChild(svg);
+  const fg=document.createElementNS('http://www.w3.org/2000/svg','svg');fg.setAttribute('class','fig fg3');fg.setAttribute('aria-hidden','true');w.appendChild(fg)}return w};
+const colOf=(svg,c,dflt)=>{const e=svg.querySelector('.'+c);if(!e)return dflt;const v=getComputedStyle(e).stroke||getComputedStyle(e).fill;return v&&v!=='none'?v:dflt};
+const on3D=(svg,a)=>{
+  const w=wrap3D(svg);if(!D3.cv){D3.cv=document.createElement('canvas');D3.cv.className='cv3';D3.cv.setAttribute('aria-hidden','true');
+    let x0=0;D3.cv.addEventListener('pointerdown',ev=>{D3.drag=true;x0=ev.clientX;D3.cv.setPointerCapture(ev.pointerId)});
+    D3.cv.addEventListener('pointermove',ev=>{if(!D3.drag)return;D3.rot+=(ev.clientX-x0)*.012;x0=ev.clientX});
+    const up=()=>{D3.drag=false};D3.cv.addEventListener('pointerup',up);D3.cv.addEventListener('pointercancel',up)}
+  w.insertBefore(D3.cv,w.querySelector('.fg3'));D3.mod.attach(D3.cv);
+  if(!a.cols){svg.innerHTML=drawFig(a.ex,.1,a.vest);const ink=colOf(svg,'s','rgb(26,35,80)'),n=(ink.match(/\d+/g)||[0,0,0]).slice(0,3).reduce((x,y)=>x+ +y,0),osc=n>380;
+    a.cols=osc?{cBase:'#A3AFEB',cJoint:'#3B4589',cMus:colOf(svg,'sm','#FF7F61')}:{cBase:'#6F7FC4',cJoint:'#232B5E',cMus:colOf(svg,'sm','#C8553D')}}
+  a.d3=true;a.fg=w.querySelector('.fg3');w.classList.add('on');draw3D(svg,a);
+};
+const off3D=svg=>{const w=svg.parentNode;if(w&&w.classList.contains('f3')){w.classList.remove('on');const fg=w.querySelector('.fg3');if(fg)fg.innerHTML=''}};
+const draw3D=(svg,a)=>{const C=prep(a.ex.a),pt=C.pt,q=poseAt(C,a.t),P=place(q,pt,C);
+  if(!D3.drag&&Math.abs(D3.rot)>.002)D3.rot*=.94;else if(!D3.drag)D3.rot=0;
+  const girado=Math.abs(D3.rot)>.08;
+  svg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'bg');a.fg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'fg');
+  const c=a.cols;D3.mod.frame({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),rot:D3.rot,mus:musOf(a.ex),cBase:c.cBase,cMus:c.cMus,cJoint:c.cJoint});
+};
 const mount=(svg,ex,vest,auto=true)=>{
   const C=prep(ex.a);svg.setAttribute('viewBox',C.vb);
   const a={ex,vest,vis:true,play:auto&&!RM.matches,t:0,per:(C.pt.ms||900)*C.K.length};
+  if(svg.dataset.d3!=null){const w=wrap3D(svg);w.querySelector('.fg3').setAttribute('viewBox',C.vb);a.t=a.play?0:.5/C.K.length}
   svg.innerHTML=drawFig(ex,a.play?0:.5/C.K.length,vest);
-  live.set(svg,a);io.observe(svg);return a;
+  live.set(svg,a);io.observe(svg);
+  if(svg.dataset.d3!=null){if(D3.st===2)on3D(svg,a);else if(!D3.st&&ok3D())load3D()}
+  return a;
 };
-const unmount=svg=>{live.delete(svg);io.unobserve(svg)};
+const unmount=svg=>{live.delete(svg);io.unobserve(svg);if(svg.dataset.d3!=null)off3D(svg)};
 let last=0;
 const tick=ts=>{
   if(ts-last>33){const dt=Math.min(ts-last,100);last=ts;
-    live.forEach((a,svg)=>{if(!a.play||!a.vis||!svg.isConnected)return;a.t=(a.t+dt/a.per)%1;svg.innerHTML=drawFig(a.ex,a.t,a.vest)});}
+    live.forEach((a,svg)=>{if(!a.vis||!svg.isConnected)return;if(a.d3){if(a.play)a.t=(a.t+dt/a.per)%1;if(a.play||D3.drag||D3.rot)draw3D(svg,a);return}if(!a.play)return;a.t=(a.t+dt/a.per)%1;svg.innerHTML=drawFig(a.ex,a.t,a.vest)});}
   requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
