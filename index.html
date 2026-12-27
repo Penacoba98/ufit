@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('ufit-tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ufit</title>
 <meta name="theme-color" content="#0B1238" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#B5533C" media="(prefers-color-scheme: light)">
@@ -78,14 +79,14 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 .fig .eq{fill:var(--hero)}.fig .eqs{fill:none;stroke:var(--hero);stroke-width:3.5}
 .fig .far{opacity:.55}#cMed{margin-top:14px}.medh{display:flex;align-items:center;justify-content:space-between;gap:10px}.medh h2{margin:0;font-size:20px}.medc{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--ink)}.medc i{width:12px;height:12px;border-radius:50%;margin-left:6px}.medc .m1{background:#E0A92B}.medc .m2{background:#AEB6C2}.medc .m3{background:#C27A45}.medl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.medb{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 8px;border-radius:16px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}.medb b{font-size:14px;line-height:1.25;margin-top:4px}.medb small{color:var(--muted);font-size:12.5px}.medb .mv{color:var(--ink);font-weight:700}.medl .pend .medb{opacity:.75;border-style:dashed}.medv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.medv svg{opacity:.35;filter:grayscale(.6)}.medv p{flex:1 1 200px;margin:0 0 0 6px;color:var(--muted);line-height:1.45}.lb tr.gap td{text-align:center;color:var(--muted);padding:4px}.cbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cdel{width:auto}.cdel.danger{background:#C8323F;color:#fff;border-color:#C8323F}.mipos{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:14.5px;color:var(--ink)}.mipos b{font-size:16px}.mipos small{color:var(--muted);font-size:12px}.podt{margin:14px 0 4px;font-size:15px}.mpill{flex:none;display:inline-flex;align-items:center;gap:2px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:15px;color:var(--ink)}.mpill small{font-size:11.5px;font-weight:700;color:var(--muted)}.mpill svg{margin-right:3px}.mipos .vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vivo);margin-right:6px;vertical-align:1px;animation:latir 1.6s ease-in-out infinite}@keyframes latir{50%{opacity:.35}}.nfcab{display:flex;align-items:center;justify-content:space-between;gap:10px}.nfcab .ghost{width:auto;padding:8px 14px}.nvac{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 10px 18px}.nvac b{font-size:19px;color:var(--ink)}.nvac p{margin:0;color:var(--muted);max-width:34ch;line-height:1.5}.nadd{width:76px;height:76px;border-radius:50%;border:0;background:var(--grad);color:var(--onacc);font:700 44px/1 system-ui,sans-serif;box-shadow:0 10px 22px -10px rgba(200,100,20,.7);cursor:pointer;display:grid;place-items:center;padding:0 0 4px}.nadd:active{transform:scale(.95)}.nedit{margin-top:14px;width:100%}.vley{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13.5px;color:var(--muted)}.vley span{display:inline-flex;align-items:center;gap:6px}.vley b{color:var(--ink)}.vley .lm{width:18px;height:8px;border-radius:4px;background:light-dark(#C8553D,#FF7F61)}.vley .la{width:18px;height:0;border-top:2.6px dotted var(--hero)}#vslow[aria-pressed=true]{background:var(--hero);color:#fff;border-color:var(--hero)}.fig .s,.fig .sf,.fig .sm,.fig .smf{fill:none;stroke-linecap:round}.fig .s{stroke:var(--ink)}.fig .sf{stroke:light-dark(#a3a6bd,#5d6190)}.fig .sm{stroke:light-dark(#C8553D,#FF7F61)}.fig .smf{stroke:light-dark(#E3A08F,#9C4A3B)}.fig .smc{fill:light-dark(#C8553D,#FF7F61)}.fig .hdf{fill:light-dark(#a3a6bd,#5d6190)}.fig .trl{fill:none;stroke:var(--hero);stroke-width:2.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.75}.fig .arw{fill:var(--hero)}
 #adm .seg button{padding:0 10px;flex:auto}
-.amk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid #28326F}
+.amk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .amk .aval{font-size:22px;font-weight:900;margin:2px 0}.amk .aval small{font-size:13px;font-weight:600;opacity:.8}
 .aact,.aed{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:end}
-.mini{border:1.5px solid #2E3A85;background:transparent;color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:36px}
-.mini.okb{background:#2E3A85;color:#fff}.mini.bad{border-color:#FF6B7A;color:#ffb4b4}
+.mini{border:1.5px solid var(--line2);background:transparent;color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:36px}
+.mini.okb{background:var(--line3);color:#fff}.mini.bad{border-color:#FF6B7A;color:#ffb4b4}
 .ast{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:4px}
-.ast.p{background:#28326F}.ast.ok2{background:#11803c;color:#fff}.ast.no{background:#8f2424;color:#fff}
-.aed label,.arol{display:grid;gap:4px;font-size:13px;font-weight:700}.aed input,.arol select{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid #2E3A85;background:#0B1238;color:#fff;min-width:110px}
+.ast.p{background:var(--line2)}.ast.ok2{background:#11803c;color:#fff}.ast.no{background:#8f2424;color:#fff}
+.aed label,.arol{display:grid;gap:4px;font-size:13px;font-weight:700}.aed input,.arol select{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);min-width:110px}
 @media(max-width:620px){.amk{grid-template-columns:minmax(0,1fr)}.aact,.aed{justify-content:flex-start}}
 .fig .hub{fill:var(--bg,#0B1238)}.fig .barL{stroke:var(--hero);stroke-width:4;stroke-linecap:round}.fig path.strap{fill:none}
 .fig .strap,.fig .cable{stroke:var(--acc);stroke-width:3}
@@ -116,14 +117,14 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
 @keyframes fl{from{background:light-dark(#fff1ec,#3a1f22)}to{background:transparent}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}.chips span{transition:none}}
 .simple{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.simple li{background:light-dark(#f2f2f7,#14162b);border-radius:12px;padding:10px 12px;font-size:15px}
+.simple li{background:light-dark(#f2f2f7,#2B241E);border-radius:12px;padding:10px 12px;font-size:15px}
 .simple b{display:block}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:600;padding:0 18px}
 .empty{padding:30px 0;color:var(--muted)}
 footer.band{color:var(--muted);font-size:13px}
 @media(max-width:520px){.ex{grid-template-columns:96px minmax(0,1fr)}.th{width:96px;height:72px}.acts{grid-column:2}}
-.mode{background:light-dark(#f2f3fb,#14162b);border-radius:16px;padding:16px;margin:18px 0 4px}
+.mode{background:light-dark(#f2f3fb,#2B241E);border-radius:16px;padding:16px;margin:18px 0 4px}
 .cust{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.cust[hidden]{display:none}
 .cust label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
 .cust input{font:inherit;font-size:16px;width:120px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
@@ -177,12 +178,12 @@ select,.cform input[type=text],.cform input[type=number]{font:inherit;font-size:
 .cstat.warn{color:var(--ink);background:light-dark(#fff1ec,#3a1f22);padding:10px 12px;border-radius:12px}
 .feed{display:flex;gap:10px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
 .feed:empty{display:none}
-.fi{flex:none;min-width:200px;background:light-dark(#f2f3fb,#14162b);border-radius:14px;padding:10px 12px;font-size:14px}
+.fi{flex:none;min-width:200px;background:light-dark(#f2f3fb,#2B241E);border-radius:14px;padding:10px 12px;font-size:14px}
 .fi b{display:block;font-size:18px}
 .cgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .rlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.rc{width:100%;text-align:left;background:light-dark(#f2f3fb,#14162b);color:var(--ink);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.rc{width:100%;text-align:left;background:light-dark(#f2f3fb,#2B241E);color:var(--ink);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .rc[aria-current=true]{background:var(--hero);color:#fff}
 .rc[aria-current=true] small{color:#d9dcff}
 .rc b{font-size:16px}.rc small{color:var(--muted);font-size:13px;grid-column:1}
@@ -202,7 +203,7 @@ select,.cform input[type=text],.cform input[type=number]{font:inherit;font-size:
 .pdg{color:var(--muted);font-size:13px}
 .crown{display:inline-block;font-size:12px;font-weight:800;background:#f2c230;color:#14151f;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .vb{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:0 12px;font-weight:600;font-size:14px}
-.cform{margin-top:22px;background:light-dark(#f2f3fb,#14162b);border-radius:16px;padding:16px;display:grid;gap:12px}
+.cform{margin-top:22px;background:light-dark(#f2f3fb,#2B241E);border-radius:16px;padding:16px;display:grid;gap:12px}
 .cform h3{margin:0;color:var(--ink);font-size:18px;font-weight:800}
 .cform .fr{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 .cform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
@@ -218,11 +219,11 @@ select,.cform input[type=text],.cform input[type=number]{font:inherit;font-size:
 .nl{margin-bottom:18px}
 #nf input[type=number],#nf select,#nBody input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 #nf .chips span{min-height:40px;padding:0 13px;font-size:15px}
-.seg{display:flex;gap:4px;background:light-dark(#eceef6,#14162b);padding:4px;border-radius:999px;margin-bottom:18px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:light-dark(#eceef6,#2B241E);padding:4px;border-radius:999px;margin-bottom:18px;flex-wrap:wrap}
 .seg button{flex:1;background:transparent;color:var(--ink);font-weight:700;padding:0 14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--hero);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.kpis div{background:light-dark(#f2f3fb,#14162b);border-radius:14px;padding:12px}
+.kpis div{background:light-dark(#f2f3fb,#2B241E);border-radius:14px;padding:12px}
 .kpis b{display:block;font-size:clamp(22px,3vw,30px);line-height:1}
 .kpis small{color:var(--muted);font-size:13px}
 .kpis .k1 b{color:var(--acc)}
@@ -265,8 +266,8 @@ select,.cform input[type=text],.cform input[type=number]{font:inherit;font-size:
 .ev.no{background:light-dark(#fde6e1,#3a1f22);color:var(--acc)}
 .dose{font-weight:700}
 /* ---------- Estilo UDog: azul marino + naranja del logo, siempre en oscuro ---------- */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0B1238;--bg2:#121B4F;--bg3:#070C28;--card:#141D52;--card2:#10184A;--ink:#F1F3FB;--muted:#A7AFD6;--line:#28326F;--line2:#2E3A85;--line3:#3C4789;--fig:#8A93CC;--hero:#4FD1C5;--acc:#FFA62B;--accTx:#FFC46B;--accIc:#FF9F2E;--barBg:#121B4F;--barTx:#A7AFD6;--barOn:#FFC46B;--onacc:#0B1238;--focus:#FFD166;--tagTx:#9FE6DE;--accSoft:rgba(255,166,43,.16);--grad:linear-gradient(160deg,#FFC94D 0%,#FF9F2E 50%,#FF7A1A 100%);--vivo:#3DD68C;--aviso:#FF6B7A;--sh:var(--sh)}
-@media (prefers-color-scheme:light){:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#F7F4EE;--bg2:#FBF9F4;--bg3:#EFEAE0;--card:#FFFFFF;--card2:#F3EFE7;--ink:#1A2142;--muted:#5E6585;--line:#E3DDD0;--line2:#D9D2C2;--line3:#C9C1AF;--fig:#6B7194;--hero:#0F7F76;--acc:#F29A1F;--accTx:#A9580A;--accIc:#E07E12;--barBg:#B5533C;--barTx:#FBE7E0;--barOn:#FFFFFF;--onacc:#1A2142;--focus:#C77800;--tagTx:#0B6B63;--accSoft:rgba(242,154,31,.14);--grad:linear-gradient(160deg,#FFC24A 0%,#F7A12C 50%,#F2851F 100%);--vivo:#178A4C;--aviso:#C8323F;--sh:rgba(80,60,20,.12)}}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#16120F;--bg2:#1E1915;--bg3:#100D0B;--card:#241E19;--card2:#2B241E;--ink:#F5EFE7;--muted:#BCB0A3;--line:#3A3029;--line2:#4A3D33;--line3:#5B4C40;--fig:#AD9F92;--hero:#4FC7BA;--acc:#F7A33C;--accTx:#FFC37A;--accIc:#F79A38;--barBg:#8A3E2C;--barTx:#F3D5CB;--barOn:#FFFFFF;--onacc:#1C1511;--focus:#FFD166;--tagTx:#9FE6DE;--accSoft:rgba(255,166,43,.16);--grad:linear-gradient(160deg,#FFC94D 0%,#FF9F2E 50%,#FF7A1A 100%);--vivo:#3DD68C;--aviso:#FF6B7A;--sh:var(--sh)}
+@media (prefers-color-scheme:light){:root:not([data-tema=oscuro]){color-scheme:light;--bg:#F7F4EE;--bg2:#FBF9F4;--bg3:#EFEAE0;--card:#FFFFFF;--card2:#F3EFE7;--ink:#1A2142;--muted:#5E6585;--line:#E3DDD0;--line2:#D9D2C2;--line3:#C9C1AF;--fig:#6B7194;--hero:#0F7F76;--acc:#F29A1F;--accTx:#A9580A;--accIc:#E07E12;--barBg:#B5533C;--barTx:#FBE7E0;--barOn:#FFFFFF;--onacc:#1A2142;--focus:#C77800;--tagTx:#0B6B63;--accSoft:rgba(242,154,31,.14);--grad:linear-gradient(160deg,#FFC24A 0%,#F7A12C 50%,#F2851F 100%);--vivo:#178A4C;--aviso:#C8323F;--sh:rgba(80,60,20,.12)}}:root[data-tema=claro]{color-scheme:light;--bg:#F7F4EE;--bg2:#FBF9F4;--bg3:#EFEAE0;--card:#FFFFFF;--card2:#F3EFE7;--ink:#1A2142;--muted:#5E6585;--line:#E3DDD0;--line2:#D9D2C2;--line3:#C9C1AF;--fig:#6B7194;--hero:#0F7F76;--acc:#F29A1F;--accTx:#A9580A;--accIc:#E07E12;--barBg:#B5533C;--barTx:#FBE7E0;--barOn:#FFFFFF;--onacc:#1A2142;--focus:#C77800;--tagTx:#0B6B63;--accSoft:rgba(242,154,31,.14);--grad:linear-gradient(160deg,#FFC24A 0%,#F7A12C 50%,#F2851F 100%);--vivo:#178A4C;--aviso:#C8323F;--sh:rgba(80,60,20,.12)}
 .num{color:var(--onacc)}.th:hover{outline-color:var(--accTx)}
 body{font-family:Nunito,"Varela Round","Segoe UI",system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,var(--bg2) 0%,var(--bg) 45%,var(--bg3) 100%) fixed}
 h1,h2,h3,legend,.name,.stats b,.kpis b,.tot b,#plSec,.ptop b,.pinfo h2{font-weight:900}
@@ -312,13 +313,13 @@ select,input[type=number],input[type=text],.cust input,#nf input[type=number],#n
 .fig .rest,.fig .plate,.fig .wallL,.fig .rail{stroke:var(--line3)}
 .fig .eq{fill:#FFA62B}.fig .eqs{stroke:#FFA62B}.fig .barL{stroke:#FFA62B}.fig .hub{fill:var(--bg)}
 .fig .strap,.fig .cable,.fig .vest,.fig .air{stroke:var(--accTx)}.fig .pin,.fig .pad,.fig .air{fill:var(--focus)}
-.ov{background:rgba(7,12,40,.8)}
-#pl{background:#0B1238}
+.ov{background:rgba(16,12,10,.8)}
+#pl{background:#16120F}
 #pl[data-k=work]{background:radial-gradient(120% 90% at 50% 0%,#F5A33A 0%,#E07B22 55%,#A8531A 100%)}
-#pl[data-k=prep]{background:radial-gradient(120% 90% at 50% 0%,#141D52 0%,#0B1238 100%)}
+#pl[data-k=prep]{background:radial-gradient(120% 90% at 50% 0%,#3A2A22 0%,#16120F 100%)}
 #pl[data-k=prep] .rfg{stroke:#FFD166}
-#pl[data-k=rest]{background:radial-gradient(120% 90% at 50% 0%,#1F6F78 0%,#163E63 55%,#0B1238 100%)}
-#pl[data-k=end]{background:#070C28}
+#pl[data-k=rest]{background:radial-gradient(120% 90% at 50% 0%,#1F6F78 0%,#163E63 55%,#16120F 100%)}
+#pl[data-k=end]{background:#100D0B}
 .pc.big{background:#fff;color:#0B1238}
 .pfig{background:#ffffff}
 .pfig .fig .bf,.pfig .fig .sf{stroke:#9aa2d6}.pfig .fig .hdf{fill:#9aa2d6}.pfig .fig .smf{stroke:#E3A08F}.pfig .fig .gr{stroke:#d5d9f2}.pfig .fig .env{fill:#d5d9f2}.pfig .fig .eq{fill:#FFA62B}
@@ -367,7 +368,7 @@ header .top{display:none}
 header.band{padding-top:calc(env(safe-area-inset-top) + 7px)!important;padding-bottom:7px!important}
 .abar .ham{width:42px;height:42px;border-radius:13px;box-sizing:border-box}
 #barra{padding-top:4px!important;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 14px))!important}#barra a{min-height:50px!important;padding:4px 2px!important}
-@media (prefers-color-scheme:light){.lsim{width:36px;height:36px;border-radius:11px;background:var(--usim) 50% 52%/58% auto no-repeat,radial-gradient(circle at 50% 46%,#C25E42,#A2452F);filter:none;box-shadow:0 2px 6px rgba(120,50,30,.25)}.abar .lsim{width:36px;height:36px}header.band{background:#F7F4EE!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-bottom:1px solid var(--line)!important}.abar .ham{background:transparent;border:0;box-shadow:none;width:40px;height:40px;margin-left:-8px;color:var(--ink)}.abar .ham:active{background:var(--card2)}}
+@media (prefers-color-scheme:light){:root:not([data-tema=oscuro]) .lsim{width:36px;height:36px;border-radius:11px;background:var(--usim) 50% 52%/58% auto no-repeat,radial-gradient(circle at 50% 46%,#C25E42,#A2452F);filter:none;box-shadow:0 2px 6px rgba(120,50,30,.25)}:root:not([data-tema=oscuro]) .abar .lsim{width:36px;height:36px}:root:not([data-tema=oscuro]) header.band{background:#F7F4EE!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-bottom:1px solid var(--line)!important}:root:not([data-tema=oscuro]) .abar .ham{background:transparent;border:0;box-shadow:none;width:40px;height:40px;margin-left:-8px;color:var(--ink)}:root:not([data-tema=oscuro]) .abar .ham:active{background:var(--card2)}}:root[data-tema=claro] .lsim{width:36px;height:36px;border-radius:11px;background:var(--usim) 50% 52%/58% auto no-repeat,radial-gradient(circle at 50% 46%,#C25E42,#A2452F);filter:none;box-shadow:0 2px 6px rgba(120,50,30,.25)}:root[data-tema=claro] .abar .lsim{width:36px;height:36px}:root[data-tema=claro] header.band{background:#F7F4EE!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-bottom:1px solid var(--line)!important}:root[data-tema=claro] .abar .ham{background:transparent;border:0;box-shadow:none;width:40px;height:40px;margin-left:-8px;color:var(--ink)}:root[data-tema=claro] .abar .ham:active{background:var(--card2)}
 .abar .logo{display:inline-flex;align-items:center;gap:7px;font-size:25px;font-weight:900;letter-spacing:-.3px;text-decoration:none;color:var(--ink);line-height:1}
 .abar .logo .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .abar .tit{margin:0 0 0 4px;font-size:17px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
@@ -385,7 +386,7 @@ footer.band{padding-bottom:110px!important}
 /* Menú lateral */
 #menu{position:fixed;inset:0;z-index:90;visibility:hidden}
 #menu.abierto{visibility:visible}
-#menu .velo{position:absolute;inset:0;background:rgba(7,12,40,.7);opacity:0;transition:opacity .2s}
+#menu .velo{position:absolute;inset:0;background:rgba(16,12,10,.7);opacity:0;transition:opacity .2s}
 #menu.abierto .velo{opacity:1}
 #menu .caja{position:absolute;top:0;bottom:0;left:0;width:min(86vw,340px);background:var(--bg2);border-right:2px solid var(--line2);transform:translateX(-100%);transition:transform .22s ease;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 #menu.abierto .caja{transform:none}
@@ -491,6 +492,28 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 
 #barra{grid-template-columns:repeat(5,1fr)!important;background:var(--barBg)!important;border-top:0!important;box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}#barra a{color:var(--barTx)!important}#barra a[aria-current=page]{color:var(--barOn)!important}#barra a[aria-current=page] svg{filter:none}#barra a.ctr{justify-content:flex-end;overflow:visible}#barra a.ctr svg{width:30px;height:30px;padding:14px;margin-top:-34px;border-radius:50%;background:var(--grad);color:#1A2142;border:4px solid var(--barBg);box-shadow:0 6px 16px -6px rgba(0,0,0,.45);box-sizing:content-box}#barra a.ctr[aria-current=page] svg{filter:none}header.band::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--barBg)}
 .f3{position:relative;display:block}.f3>svg.fig{display:block;width:100%;transition:opacity .25s}.f3 .cv3,.f3 .fg3{display:none}.f3.on .cv3,.f3.on .fg3{display:block;position:absolute;inset:0;width:100%;height:100%;background:none!important}.f3.on .fg3{pointer-events:none}.f3.th3 .im3,.f3.th3 .fg3{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.f3.th3.on .im3{display:none}.mpers{padding:4px 14px 10px}.mpers>span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.mpers .pers{display:flex;gap:6px}.f3 .pers{display:none;position:absolute;left:8px;top:8px;gap:4px;z-index:2}.f3.on .pers{display:flex}.pers button{font:inherit;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card,#fff);color:var(--muted);cursor:pointer}.pers button[aria-pressed=true]{background:#B5533C;border-color:#B5533C;color:#fff}.f3.on::after{content:'↔ Desliza para girar';position:absolute;right:10px;bottom:6px;font-size:11.5px;font-weight:600;color:var(--muted);pointer-events:none}.pfig .f3.on::after{display:none}.f3.on .cv3{touch-action:pan-y;cursor:grab}.f3.on .cv3:active{cursor:grabbing}.f3.on>svg.fig:first-child .s,.f3.on>svg.fig:first-child .sf{display:none}
+.abar .perf{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);border:1.5px solid var(--line)}
+.abar .perf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body[data-s=ajustes] .abar .perf{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.ajw{display:grid;gap:16px;max-width:620px;margin-inline:auto}.ajw h2{margin:0 0 6px;font-size:20px}
+.temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.temas button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.temas button[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--accSoft)}
+.tmini{display:block;width:100%;max-width:92px;aspect-ratio:3/4;border-radius:10px;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.tmini b{position:absolute;left:12%;right:12%;border-radius:4px}.tmini b:nth-child(1){top:14%;height:14%}.tmini b:nth-child(2){top:34%;height:26%}.tmini b:nth-child(3){left:0;right:0;bottom:0;height:13%;border-radius:0}
+.mc{background:#F7F4EE}.mc b{background:#fff;box-shadow:0 1px 3px rgba(80,60,20,.18)}.mc b:nth-child(3){background:#B5533C}
+.mo{background:#16120F}.mo b{background:#262019}.mo b:nth-child(3){background:#7E3A2A}
+.ma{background:linear-gradient(90deg,#F7F4EE 50%,#16120F 50%)}.ma b{background:linear-gradient(90deg,#fff 50%,#2B241E 50%)}.ma b:nth-child(3){background:linear-gradient(90deg,#B5533C 50%,#8A3E2C 50%)}.mo b{background:#2B241E}.mo b:nth-child(3){background:#8A3E2C}
+.pers.aj{display:flex;gap:8px;position:static}.pers.aj button{flex:1;min-height:44px;font-size:15px}
+.ajf{display:grid;gap:10px;margin-top:6px}.ajf label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.ajf input{font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink)}
+.ajf .go{margin-top:4px;font-size:16px;padding:11px}.ajmsg{font-size:14px;font-weight:700;margin:2px 0 0}.ajmsg.ok{color:var(--vivo)}.ajmsg.err{color:var(--aviso)}
+.ajrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ajrow button,.ajbtn{font:inherit;font-weight:800;border-radius:999px;cursor:pointer;min-height:40px;padding:0 16px;border:1.5px solid var(--line2);background:transparent;color:var(--ink)}
+.ajrow .peligro{color:var(--aviso);border-color:color-mix(in srgb,var(--aviso) 50%,transparent)}
+.ajyo{display:flex;align-items:center;gap:12px;margin-bottom:6px}.ajav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--onacc);font-weight:900;font-size:22px;flex:none}
+.ajyo b{display:block;font-size:18px}.ajyo small{color:var(--muted);font-size:13.5px}
+details.ajd{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}details.ajd summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between}details.ajd summary::after{content:'›';transform:rotate(90deg);font-size:24px;line-height:1;color:var(--muted)}details.ajd[open] summary::after{transform:rotate(-90deg)}
 </style>
 <script>window.UFIT_API="https://ufit-api.onrender.com";</script>
 <script>/* Cuentas de Ufit: página de inicio (entrar / crear cuenta) y conexión de Compite con el servidor.
@@ -653,6 +676,46 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   }
   window.ufitLogin=function(){modo='entrar';pintarInicio()};
 
+  /* ---------- Ajustes y perfil ---------- */
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function pintarAjustes(){
+    var box=document.getElementById('ajCuenta');if(!box)return;
+    if(!yo){
+      box.innerHTML='<p class="hint" style="margin:0 0 12px">Estás usando Ufit sin cuenta. Tus entrenos y tu dieta se guardan en este móvil. Con una cuenta puedes competir y subir tus marcas.</p><button type="button" class="ajbtn ue" data-a="entrar" style="background:var(--grad);color:var(--onacc);border:0">Entrar o crear cuenta</button>';
+      box.onclick=function(ev){if(ev.target.closest('[data-a=entrar]')){ls.del(INV);modo='entrar';pintarInicio()}};return;
+    }
+    var rol=yo.admin?'Administrador':yo.juez?'Juez de Compite':'Cuenta de Ufit';
+    box.innerHTML='<div class="ajyo"><span class="ajav" aria-hidden="true">'+esc((yo.nombre||'?').trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(yo.nombre)+'</b><small>'+rol+'</small></div></div>'
+      +'<details class="ajd"><summary>Cambiar nombre</summary><form class="ajf" data-f="nombre" novalidate><label>Nombre o apodo<input name="nombre" maxlength="30" autocomplete="nickname" value="'+esc(yo.nombre)+'"></label><button class="go" type="submit">Guardar nombre</button><p class="ajmsg" role="status"></p></form></details>'
+      +'<details class="ajd"><summary>Cambiar contraseña</summary><form class="ajf" data-f="clave" novalidate>'
+      +'<label>Contraseña actual<input type="password" name="actual" autocomplete="current-password"></label>'
+      +'<label>Nueva contraseña<input type="password" name="nueva" autocomplete="new-password" minlength="8"></label>'
+      +'<label>Repite la nueva contraseña<input type="password" name="nueva2" autocomplete="new-password" minlength="8"></label>'
+      +'<p class="hint" style="margin:0">Al menos 8 caracteres.</p><button class="go" type="submit">Cambiar contraseña</button><p class="ajmsg" role="status"></p></form></details>'
+      +'<div class="ajrow"><button type="button" data-a="salir">Salir de la cuenta</button><button type="button" class="peligro" data-a="borrar">Borrar mi cuenta</button></div>';
+    box.onclick=function(ev){var b=ev.target.closest('button[data-a]');if(!b)return;
+      if(b.dataset.a==='salir'&&confirm('¿Salir de tu cuenta? Tus entrenos y tu dieta siguen guardados en este móvil.')){ls.del(TK);recargar()}
+      if(b.dataset.a==='borrar'&&confirm('¿Borrar tu cuenta de Ufit? Se borran tus marcas y tus vídeos de Compite. No se puede deshacer.'))
+        req('DELETE','/yo').then(function(){ls.del(TK);recargar('#inicio')},function(e){alert(e.red?'No hay conexión con el servidor.':e.message)});
+    };
+    box.querySelectorAll('form').forEach(function(f){f.onsubmit=function(ev){ev.preventDefault();
+      var m=f.querySelector('.ajmsg'),bt=f.querySelector('.go'),v=function(n){return f.elements[n].value};
+      var mal=function(t,n){m.className='ajmsg err';m.textContent=t;if(n)f.elements[n].focus()},bien=function(t){m.className='ajmsg ok';m.textContent=t};
+      var p;
+      if(f.dataset.f==='nombre'){var n=v('nombre').replace(/\s+/g,' ').trim();if(n.length<2)return mal('Escribe al menos 2 letras.','nombre');
+        p=req('PUT','/yo/nombre',{nombre:n}).then(function(r){yo.nombre=r.nombre;document.querySelectorAll('.ucab b,.ucta b').forEach(function(x){x.textContent=r.nombre});pintarAjustes();var nm=document.querySelector('#ajCuenta .ajyo');if(nm)nm.insertAdjacentHTML('afterend','<p class="ajmsg ok" role="status">Nombre guardado.</p>')});
+      }else{
+        if(!v('actual'))return mal('Escribe tu contraseña actual.','actual');
+        if(v('nueva').length<8)return mal('La nueva contraseña necesita al menos 8 caracteres.','nueva');
+        if(v('nueva')!==v('nueva2'))return mal('Las dos contraseñas nuevas no coinciden.','nueva2');
+        if(v('nueva')===v('actual'))return mal('La nueva contraseña tiene que ser distinta de la actual.','nueva');
+        p=req('PUT','/yo/clave',{actual:v('actual'),nueva:v('nueva')}).then(function(){f.reset();bien('Contraseña cambiada. La próxima vez entra con la nueva.')});
+      }
+      bt.disabled=true;m.textContent='';
+      p.then(function(){bt.disabled=false},function(e){bt.disabled=false;mal(e.red?'No podemos conectar con el servidor de Ufit. Inténtalo en un momento.':e.message)});
+    }});
+  }
+
   /* ---------- Al cargar: inicio o barra de cuenta ---------- */
   document.addEventListener('DOMContentLoaded',function(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -672,6 +735,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
           if(b.dataset.a==='salir'&&confirm('¿Salir de tu cuenta? Tus entrenos y tu dieta siguen guardados en este móvil.')){ls.del(TK);recargar()}
         };
       }
+      pintarAjustes();
       var vc=document.querySelector('#vc .chead');
       if(vc){var cb=document.createElement('div');cb.className='ucta';
         cb.innerHTML=yo?'<span>Compites como <b></b></span><button type="button" data-a="borrar">Borrar mi cuenta</button>':'<span>Para subir tus marcas necesitas una cuenta.</span><button type="button" class="ue" data-a="entrar">Entrar o crear cuenta</button>';
@@ -689,7 +753,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
 </head>
 <body>
 <header class="band">
-<div class="abar"><button type="button" class="ham" id="ham" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#inicio" aria-label="Ufit, inicio"><i class="lsim" aria-hidden="true"></i><span>UFit</span></a><p class="tit" id="aTit" aria-live="polite"></p></div>
+<div class="abar"><button type="button" class="ham" id="ham" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#inicio" aria-label="Ufit, inicio"><i class="lsim" aria-hidden="true"></i><span>UFit</span></a><p class="tit" id="aTit" aria-live="polite"></p><a class="perf" href="#ajustes" aria-label="Ajustes y perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 4-6 7.5-6s6.7 2 7.5 6"/></svg></a></div>
   <div class="in top">
     <div>
       <h1><span class="u">U</span><span class="d">fit</span></h1>
@@ -703,7 +767,7 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   </div>
 </header>
 
-<div id="menu" aria-hidden="true"><div class="velo" data-cerrar></div><nav class="caja" aria-label="Menú de Ufit"><div class="mcab"><b><i class="lsim" aria-hidden="true"></i>UFit</b><button type="button" class="cerrar" data-cerrar aria-label="Cerrar el menú">✕</button></div><a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><h3>Entrenar</h3><a href="#entrena" data-k="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar hoy</a><a href="#sesion" data-k="sesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Mi sesión</a><a href="#programas" data-k="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas por objetivo</a><a href="#carreras" data-k="carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Preparar una carrera</a><h3>Competir</h3><a href="#compite" data-k="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><h3>Nutrición</h3><a href="#ndatos" data-k="ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mis datos</a><a href="#dieta" data-k="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Mi dieta</a><a href="#compra" data-k="compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Lista de la compra</a><a href="#supl" data-k="supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg>Suplementación</a><a href="#admin" data-k="admin" id="mAdm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Administración</a><h3>Ajustes</h3><div class="mpers"><span>Persona de los ejercicios</span><div class="pers" role="group" aria-label="Persona de los ejercicios"><button type="button" data-p="chica">Chica</button><button type="button" data-p="chico">Chico</button></div></div><div id="menuCuenta"></div></nav></div>
+<div id="menu" aria-hidden="true"><div class="velo" data-cerrar></div><nav class="caja" aria-label="Menú de Ufit"><div class="mcab"><b><i class="lsim" aria-hidden="true"></i>UFit</b><button type="button" class="cerrar" data-cerrar aria-label="Cerrar el menú">✕</button></div><a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><h3>Entrenar</h3><a href="#entrena" data-k="entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrenar hoy</a><a href="#sesion" data-k="sesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Mi sesión</a><a href="#programas" data-k="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas por objetivo</a><a href="#carreras" data-k="carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Preparar una carrera</a><h3>Competir</h3><a href="#compite" data-k="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><h3>Nutrición</h3><a href="#ndatos" data-k="ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mis datos</a><a href="#dieta" data-k="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Mi dieta</a><a href="#compra" data-k="compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Lista de la compra</a><a href="#supl" data-k="supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg>Suplementación</a><a href="#admin" data-k="admin" id="mAdm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Administración</a><h3>Cuenta</h3><a href="#ajustes" data-k="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ajustes y perfil</a><div id="menuCuenta"></div></nav></div>
 <nav id="barra" aria-label="Secciones principales"><a href="#inicio" data-g="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="#programas" data-g="planes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Planes</a><a href="#entrena" data-g="entrena" class="ctr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Entrena</a><a href="#compite" data-g="compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Compite</a><a href="#dieta" data-g="nutricion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Nutrición</a></nav>
 <main id="vh" class="band" hidden><div class="in"><h2>Hola, ¿qué hacemos hoy?</h2><p class="hint" style="margin:0">Elige a dónde ir. También tienes todo en el menú ☰.</p><div class="tiles"><a class="tile big" href="#entrena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><div><b style="display:block;font-size:19px">Empezar a entrenar</b><span>Tiempo, lugar y material: lo montamos por ti</span></div></a><a class="tile" href="#programas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Programas</b><span>Planes de varias semanas</span></a><a class="tile" href="#carreras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>Preparar carrera</b><span>10k, maratón, Hyrox, triatlón</span></a><a class="tile" href="#compite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><b>Compite</b><span>Retos con vídeo y clasificación</span></a><a class="tile" href="#dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg><b>Mi dieta</b><span>Menú según tus datos</span></a><a class="tile" href="#compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><b>Lista de la compra</b><span>Con tu presupuesto</span></a><a class="tile" href="#supl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8l4 9"/></svg><b>Suplementación</b><span>Según tu objetivo</span></a><a class="tile" href="#ndatos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>Mis datos</b><span>Peso, alergias y salud</span></a></div></div></main>
 <main id="ve" class="band" style="padding-top:0">
@@ -822,6 +886,17 @@ body:has(#pl:not([hidden])) #barra,body:has(#pl:not([hidden])) header.band{visib
   </div>
 </div>
 </main>
+<main id="vaj" class="band" style="padding-top:0" hidden><div class="in ajw">
+  <section class="panel" id="ajPerfil" aria-labelledby="ajPT"><h2 id="ajPT">Perfil</h2><div id="ajCuenta"><p class="hint">Cargando tu cuenta…</p></div></section>
+  <section class="panel" aria-labelledby="ajAT"><h2 id="ajAT">Apariencia</h2><p class="hint">Elige cómo quieres ver Ufit.</p>
+    <div class="temas" role="radiogroup" aria-label="Tema de la aplicación">
+      <button type="button" role="radio" data-t="claro"><i class="tmini mc" aria-hidden="true"><b></b><b></b><b></b></i>Claro</button>
+      <button type="button" role="radio" data-t="oscuro"><i class="tmini mo" aria-hidden="true"><b></b><b></b><b></b></i>Oscuro</button>
+      <button type="button" role="radio" data-t="auto"><i class="tmini ma" aria-hidden="true"><b></b><b></b><b></b></i>Automático</button>
+    </div><p class="hint" id="ajTH"></p></section>
+  <section class="panel" aria-labelledby="ajXT"><h2 id="ajXT">Persona de los ejercicios</h2><p class="hint">Quién hace los ejercicios en las animaciones.</p>
+    <div class="pers aj" role="group" aria-label="Persona de los ejercicios"><button type="button" data-p="chica">Chica</button><button type="button" data-p="chico">Chico</button></div></section>
+</div></main>
 <main id="va" class="band" style="padding-top:0" hidden><div class="in"><section class="panel" id="adm" aria-live="polite"></section></div></main>
 <main id="vn" class="band" style="padding-top:0" hidden>
 <div class="in grid">
@@ -3030,10 +3105,22 @@ $('nOut').addEventListener('change',ev=>{const t=ev.target;
 });
 writeProf(NS.prof);
 
+/* Tema: claro, oscuro o automático (el del móvil) */
+const TEMA_MQ=matchMedia('(prefers-color-scheme: dark)');
+const temaAct=()=>{try{const t=localStorage.getItem('ufit-tema');return t==='claro'||t==='oscuro'?t:'auto'}catch(e){return 'auto'}};
+function pintarTema(){const t=temaAct();document.querySelectorAll('.temas button').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===t));
+  const h=$('ajTH');if(h)h.textContent=t==='auto'?'Ahora mismo tu móvil está en modo '+(TEMA_MQ.matches?'oscuro':'claro')+'. Ufit cambiará solo cuando lo cambie el móvil.':t==='oscuro'?'Ufit se verá siempre en oscuro.':'Ufit se verá siempre en claro.'}
+function ponerTema(t){try{if(t==='auto')localStorage.removeItem('ufit-tema');else localStorage.setItem('ufit-tema',t)}catch(e){}
+  if(t==='auto')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=t;pintarTema();retema()}
+const retema=()=>{if(typeof FOTOS!=='undefined'){live.forEach((a,svg)=>{if(a.th&&a.still&&D3.st===2)pedirFoto(svg,a);else if(svg.dataset.d3!=null&&a.d3)on3D(svg,a)})}};
+TEMA_MQ.addEventListener?.('change',()=>{pintarTema();if(temaAct()==='auto')retema()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.temas button');if(b)ponerTema(b.dataset.t)});
+if(!window.UFIT_API){const c=$('ajCuenta');if(c)c.innerHTML='<p class="hint" style="margin:0">Aquí usas Ufit con tu cuenta de Claude. Tu contraseña se cambia desde Claude.</p>'}
+
 /* Pantallas: cada sección en su pantalla, con menú ☰ y barra inferior */
 function irSesion(){if(location.hash==='#sesion')route();else location.hash='#sesion'}
-const TIT={admin:'Administración',inicio:'Inicio',entrena:'Entrenar hoy',sesion:'Mi sesión',programas:'Programas',carreras:'Preparar una carrera',compite:'Compite',reto:'Reto',ndatos:'Mis datos',dieta:'Mi dieta',compra:'Lista de la compra',supl:'Suplementación'};
-const GRUPO={admin:'admin',inicio:'inicio',entrena:'entrena',sesion:'entrena',programas:'planes',carreras:'planes',compite:'compite',reto:'compite',ndatos:'nutricion',dieta:'nutricion',compra:'nutricion',supl:'nutricion'};
+const TIT={ajustes:'Ajustes y perfil',admin:'Administración',inicio:'Inicio',entrena:'Entrenar hoy',sesion:'Mi sesión',programas:'Programas',carreras:'Preparar una carrera',compite:'Compite',reto:'Reto',ndatos:'Mis datos',dieta:'Mi dieta',compra:'Lista de la compra',supl:'Suplementación'};
+const GRUPO={ajustes:'ajustes',admin:'admin',inicio:'inicio',entrena:'entrena',sesion:'entrena',programas:'planes',carreras:'planes',compite:'compite',reto:'compite',ndatos:'nutricion',dieta:'nutricion',compra:'nutricion',supl:'nutricion'};
 const NSEC={dieta:'dieta',compra:'compra',supl:'supl'};
 let pant=null;
 const route=()=>{let h=location.hash.slice(1);
@@ -3047,7 +3134,7 @@ const route=()=>{let h=location.hash.slice(1);
   f.hidden=h!=='entrena';$('sesW').hidden=h!=='sesion';
   vc.hidden=GRUPO[h]!=='compite';
   $('vn').hidden=GRUPO[h]!=='nutricion';
-  $('va').hidden=h!=='admin';if(h==='admin')renderAdm();
+  $('va').hidden=h!=='admin';$('vaj').hidden=h!=='ajustes';if(h==='ajustes')pintarTema();if(h==='admin')renderAdm();
   nf.hidden=h!=='ndatos';$('nOut').hidden=!NSEC[h];$('nCan').hidden=true;
   if(h==='programas'||h==='carreras'){const v=h==='carreras'?'race':'obj';if(PR.view!==v){PR.view=v;psave()}renderProgs()}
   if(NSEC[h]&&NS.sec!==NSEC[h]){NS.sec=NSEC[h];nsave()}
