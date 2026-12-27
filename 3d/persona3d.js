@@ -105,53 +105,94 @@ export async function crear(base, file = 'chica.glb') {
   })();
   // Modelo realista (con textura de piel y ropa): se conserva y el músculo se tiñe encima.
   const real = !!body.material.map;
-  // Persona con ropa pintada (colores por vértice en el archivo): se guardan como color base
-  const ropa = !real && !!body.geometry.attributes.color;
-  let base0 = null;
-  if (ropa) { const c = body.geometry.attributes.color; base0 = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { base0[i * 3] = c.getX(i); base0[i * 3 + 1] = c.getY(i); base0[i * 3 + 2] = c.getZ(i); } }
+  // Persona con ropa (chica / chico): la ropa se dibuja píxel a píxel en el sombreador a partir de la postura de reposo
+  // y de las zonas continuas del archivo (brazo, pierna, pie, cabeza), así los bordes quedan limpios
+  const UF = body.userData && body.userData.ufit, ropa = !real && !!UF;
   let matBody;
   if (real) { matBody = body.material.clone(); matBody.vertexColors = true; matBody.metalness = 0; matBody.metalnessMap = null; matBody.roughness = .75; matBody.roughnessMap = null; matBody.needsUpdate = true; }
   else matBody = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: ropa ? .78 : .62, metalness: ropa ? 0 : .04 });
   body.material = matBody;
-  // En el realista el color va con un peso (canal alfa): el músculo se mezcla sobre la piel o la ropa en vez de multiplicarse
-  const CH = real ? 4 : 3;
+  // En el realista y en la ropa el color va con un peso (canal alfa): el músculo se mezcla encima en vez de multiplicarse
+  const CH = real || ropa ? 4 : 3;
   const colors = new Float32Array(body.geometry.attributes.position.count * CH);
   body.geometry.setAttribute('color', new THREE.BufferAttribute(colors, CH));
-  if (ropa) ponerLogos();
+  if (ropa) vestir();
   if (real) matBody.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#if defined( USE_COLOR_ALPHA )\n diffuseColor.rgb = mix( diffuseColor.rgb, vColor.rgb, vColor.a );\n#elif defined( USE_COLOR )\n diffuseColor.rgb *= vColor;\n#endif'); };
   const matJoint = new THREE.MeshStandardMaterial({ color: 0x1b2148, roughness: .5, metalness: .1 });
   if (joints) joints.material = matJoint;
   model.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
   let lastKey = '';
+  // vecinos de cada vértice (para suavizar el contorno del músculo marcado)
+  let NB = null;
+  if (ropa) { const ix = body.geometry.index.array, n = body.geometry.attributes.position.count, sets = Array.from({ length: n }, () => new Set());
+    for (let i = 0; i < ix.length; i += 3) { const a = ix[i], b_ = ix[i + 1], c = ix[i + 2]; sets[a].add(b_).add(c); sets[b_].add(a).add(c); sets[c].add(a).add(b_); }
+    // vértices en la misma posición (costuras de la malla) se tratan como vecinos
+    const key = new Map(), P = body.geometry.attributes.position;
+    for (let i = 0; i < n; i++) { const k = P.getX(i).toFixed(4) + ',' + P.getY(i).toFixed(4) + ',' + P.getZ(i).toFixed(4); const o = key.get(k); if (o !== undefined) { sets[i].add(o); sets[o].add(i); for (const q of sets[o]) sets[i].add(q); } else key.set(k, i); }
+    NB = sets.map(x => Int32Array.from(x)); }
+  const suave = m => { let a = Float32Array.from(m); for (let it = 0; it < 3; it++) { const b_ = new Float32Array(a.length); for (let i = 0; i < a.length; i++) { let s_ = a[i] * 2, w = 2; for (const j of NB[i]) { s_ += a[j]; w++; } b_[i] = s_ / w; } a = b_; } return a; };
   const paint = (mus, cBase, cMus, cJoint) => {
     const key = [...mus].sort().join() + cBase + cMus + cJoint; if (key === lastKey) return; lastKey = key;
     const A = new THREE.Color(cBase), M = new THREE.Color(cMus);
+    const mk = NB ? suave(zone.map(z => z && mus.has(z) ? 1 : 0)) : null;
     for (let i = 0; i < zone.length; i++) {
       const on = zone[i] && mus.has(zone[i]), o = i * CH;
-      if (ropa) { const k = on ? .72 : 0; for (let c = 0; c < 3; c++) colors[o + c] = base0[i * 3 + c] * (1 - k) + [M.r, M.g, M.b][c] * k; continue; }
-      const c = on || real ? M : A; colors[o] = c.r; colors[o + 1] = c.g; colors[o + 2] = c.b; if (real) colors[o + 3] = on ? .72 : 0;
+      const c = on || real || ropa ? M : A; colors[o] = c.r; colors[o + 1] = c.g; colors[o + 2] = c.b;
+      if (ropa) { colors[o] = M.r; colors[o + 1] = M.g; colors[o + 2] = M.b; colors[o + 3] = mk[i]; continue; }
+      if (CH === 4) colors[o + 3] = on ? .72 : 0;
     }
     body.geometry.attributes.color.needsUpdate = true; matJoint.color.set(cJoint);
   };
 
-  // Logo de Ufit pintado sobre la ropa: se proyecta en la postura de reposo, así se dobla con la tela
-  function ponerLogos() {
+  // Ropa, músculo marcado (con contorno suavizado) y logo de Ufit en camiseta y pantalón
+  function vestir() {
     const tex = new THREE.TextureLoader().load(base + 'logo.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const loc = n => body.worldToLocal(wp(b(n)));
-    const sh = loc('LeftArm').add(loc('RightArm')).multiplyScalar(.5), hl = loc('LeftUpLeg'), kn = loc('LeftLeg');
-    const H = sh.y - hl.y;                                   // tronco en unidades del modelo
-    const ch = H * .16, ty = (hl.y - kn.y) * .2;
-    const U = { uLogo: { value: tex },
-      uC: { value: new THREE.Vector4(0, sh.y - H * .23, ch * .5 * 176 / 300, ch * .5) },
-      uT: { value: new THREE.Vector4(hl.y - (hl.y - kn.y) * .38, hl.z, ty * .5 * 176 / 300, ty * .5) } };
-    const prev = matBody.onBeforeCompile;
+    const [shY, neckY, hipY0, kneeY] = UF.y, [ankY, neckZ] = UF.y2;
+    const H = shY - hipY0, ch = H * .16, ty = (hipY0 - kneeY) * .2;
+    const v3_ = a => new THREE.Vector3(a[0], a[1], a[2]), c3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+    const U = {
+      uLogo: { value: tex }, uSex: { value: UF.sexo },
+      uY: { value: new THREE.Vector4(...UF.y) }, uY2: { value: new THREE.Vector4(...UF.y2) },
+      uSL: { value: v3_(UF.sl) }, uEL: { value: v3_(UF.el) },
+      uSkin: { value: c3(UF.skin) }, uTop: { value: c3(UF.top) }, uLeg: { value: c3(UF.leg) }, uShoe: { value: c3(UF.shoe) }, uSole: { value: c3(UF.sole) },
+      uC: { value: new THREE.Vector4(0, shY - H * (UF.sexo ? .3 : .23), ch * .5 * 176 / 300, ch * .5) },
+      uT: { value: new THREE.Vector4(hipY0 - (hipY0 - kneeY) * .38, UF.hipZ || 0, ty * .5 * 176 / 300, ty * .5) } };
     matBody.onBeforeCompile = sh_ => {
-      if (prev) prev(sh_);
       Object.assign(sh_.uniforms, U);
-      sh_.vertexShader = sh_.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBP; varying vec3 vBN;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBP = position; vBN = normal;');
-      sh_.fragmentShader = sh_.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBP; varying vec3 vBN; uniform sampler2D uLogo; uniform vec4 uC; uniform vec4 uT;')
-        .replace('#include <color_fragment>', `#include <color_fragment>
+      sh_.vertexShader = sh_.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 ufw; varying vec3 vBP; varying vec3 vBN; varying vec4 vUF;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBP = position; vBN = normal; vUF = ufw;');
+      sh_.fragmentShader = sh_.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vBP; varying vec3 vBN; varying vec4 vUF;
+uniform sampler2D uLogo; uniform vec4 uC; uniform vec4 uT; uniform float uSex; uniform vec4 uY; uniform vec4 uY2; uniform vec3 uSL; uniform vec3 uEL;
+uniform vec3 uSkin; uniform vec3 uTop; uniform vec3 uLeg; uniform vec3 uShoe; uniform vec3 uSole;
+vec3 ropaCol() {
+  vec3 n = normalize(vBN); float ax = abs(vBP.x), y = vBP.y;
+  float shY = uY.x, neckY = uY.y, hipY = uY.z, kneeY = uY.w, ankY = uY2.x, nz = uY2.y;
+  float arm = vUF.x, leg = vUF.y, foot = vUF.z, head = vUF.w;
+  vec3 v = uEL - uSL; float t = dot(vec3(ax, y, vBP.z) - uSL, v) / dot(v, v);
+  if (foot > .5 || (leg > .5 && y < ankY + .035)) return y < .022 ? uSole : uShoe;
+  float waist = hipY + (uSex > .5 ? .035 : .06);
+  if (uSex > .5) {
+    if (y < waist && arm < .5) return y > ankY + .045 ? uLeg : uSkin;
+    // camiseta de tirantes: escote en curva por delante, espalda nadadora y tirantes por encima del hombro
+    float front = shY - .055 + .05 * smoothstep(0., .075, ax);
+    float backL = shY - .04 + .045 * smoothstep(.0, .07, ax);
+    float edge = mix(backL, front, smoothstep(-.2, .2, n.z));
+    bool strap = ax > .05 && ax < .09 - .012 * smoothstep(shY - .03, shY + .02, y) && y < neckY + .015;
+    if (y > shY - .03 && !strap && ax > .05) return uSkin;
+    if (arm < .4 && head < .45 && (y < edge || strap)) return uTop;
+  } else {
+    if (arm > .5) return t < .42 ? uTop : uSkin;
+    if (y < waist && head < .5) { if (leg > .5 && y < kneeY + .09) return y < ankY + .09 ? uSole : uSkin; return uLeg; }
+    float collar = neckY - .03 - .03 * max(0., (vBP.z - nz) / .08);
+    if (head < .5 && y < collar) return uTop;
+  }
+  return uSkin;
+}`)
+        .replace('#include <color_fragment>', `diffuseColor.rgb = ropaCol();
+#if defined( USE_COLOR_ALPHA )
+  diffuseColor.rgb = mix(diffuseColor.rgb, vColor.rgb, .72 * smoothstep(.38, .55, vColor.a));
+#endif
   vec4 lg = vec4(0.);
   if (vBN.z > .15 && abs(vBP.x - uC.x) < uC.z && abs(vBP.y - uC.y) < uC.w) lg = texture2D(uLogo, vec2((vBP.x - uC.x) / (2. * uC.z) + .5, (vBP.y - uC.y) / (2. * uC.w) + .5));
   float sx = sign(vBP.x);
