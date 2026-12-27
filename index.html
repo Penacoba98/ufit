@@ -517,6 +517,9 @@ body[data-s=ajustes] .abar .perf{background:var(--acc);border-color:var(--acc);c
 details.ajd{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}details.ajd summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between}details.ajd summary::after{content:'›';transform:rotate(90deg);font-size:24px;line-height:1;color:var(--muted)}details.ajd[open] summary::after{transform:rotate(-90deg)}
 /* iPhone (iOS 26) pinta la zona de arriba con el color de fondo de la cabecera: que sea un color liso */
 header.band{background-color:#1E1915}
+#tinte{position:fixed;top:0;left:0;right:0;height:max(2px,env(safe-area-inset-top));background-color:#1E1915;z-index:41;pointer-events:none}
+:root[data-tema=claro] #tinte{background-color:#F7F4EE}
+@media (prefers-color-scheme:light){:root:not([data-tema=oscuro]) #tinte{background-color:#F7F4EE}}
 body{background-color:var(--bg)}
 </style>
 <script>window.UFIT_API="https://ufit-api.onrender.com";</script>
@@ -756,6 +759,7 @@ body{background-color:var(--bg)}
 </script>
 </head>
 <body>
+<div id="tinte" aria-hidden="true"></div>
 <header class="band">
 <div class="abar"><button type="button" class="ham" id="ham" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#inicio" aria-label="Ufit, inicio"><i class="lsim" aria-hidden="true"></i><span>UFit</span></a><p class="tit" id="aTit" aria-live="polite"></p><a class="perf" href="#ajustes" aria-label="Ajustes y perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 4-6 7.5-6s6.7 2 7.5 6"/></svg></a></div>
   <div class="in top">
