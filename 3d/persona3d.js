@@ -178,6 +178,58 @@ export async function crear(base) {
     root.updateMatrixWorld(true);
   }
 
+  // Material de gimnasio en 3D: mancuernas, kettlebells y barra olímpica
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xd9dde3, metalness: .95, roughness: .22 });
+  const iron = new THREE.MeshStandardMaterial({ color: 0x2a2b2e, metalness: .55, roughness: .45 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x1e1f22, metalness: .05, roughness: .8 });
+  const bump = new THREE.MeshStandardMaterial({ color: 0xb5533c, metalness: .05, roughness: .65 });
+  const cyl = (r, l, m, seg = 28) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg), m);
+  const mkDumb = () => { const g = new THREE.Group(); g.add(cyl(1.5, 13, chrome));
+    for (const s of [-1, 1]) { const h = cyl(5, 6.5, rubber, 6); h.position.y = s * 9.8; g.add(h); const c = cyl(2.2, 1.2, chrome); c.position.y = s * 6.2; g.add(c); }
+    return g; };
+  const mkKb = () => { const g = new THREE.Group();
+    const bell = new THREE.Mesh(new THREE.SphereGeometry(7.5, 32, 24), iron); bell.scale.set(1, .92, 1); bell.position.y = -10; g.add(bell);
+    const base = cyl(4.2, 1.5, iron); base.position.y = -16.6; g.add(base);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(4.6, 1.15, 14, 32, Math.PI), iron); hd.rotation.z = 0; hd.position.y = -3.2; g.add(hd);
+    for (const s of [-1, 1]) { const leg = cyl(1.15, 4, iron); leg.position.set(s * 4.6, -5, 0); g.add(leg); }
+    return g; };
+  const mkBar = () => { const g = new THREE.Group(); g.add(cyl(1.25, 150, chrome));
+    for (const s of [-1, 1]) {
+      const sl = cyl(2.4, 34, chrome); sl.position.y = s * 92; g.add(sl);
+      const col = cyl(3.2, 2.5, chrome); col.position.y = s * 74; g.add(col);
+      const p1 = cyl(17, 4.5, bump, 40); p1.position.y = s * 78; g.add(p1);
+      const p2 = cyl(13.5, 3.2, rubber, 40); p2.position.y = s * 82.5; g.add(p2);
+      const hub = cyl(4, 5.2, chrome); hub.position.y = s * 78; g.add(hub);
+    }
+    return g; };
+  const EQ = { dR: mkDumb(), dL: mkDumb(), kR: mkKb(), kL: mkKb(), bar: mkBar() };
+  for (const k in EQ) { EQ[k].visible = false; scene.add(EQ[k]); EQ[k].traverse(o => { if (o.isMesh) o.frustumCulled = false; }); }
+  const Yax = new V(0, 1, 0);
+  const grip = s => { const h = wp(b(s + 'Hand')), m = b(s + 'HandMiddle1') ? wp(b(s + 'HandMiddle1')) : h.clone(); return h.lerp(m, .75); };
+  const axis = (o, dir) => o.quaternion.setFromUnitVectors(Yax, dir.clone().normalize());
+  const mB = new THREE.Matrix4();
+  function orientKb(o, dn, lat) { const y = dn.clone().negate().normalize(), x = lat.clone().addScaledVector(y, -lat.dot(y)); if (x.lengthSq() < 1e-4) x.set(0, 0, 1); x.normalize(); const z = new V().crossVectors(x, y); o.quaternion.setFromRotationMatrix(mB.makeBasis(x, y, z)); }
+  function equipar(h, front) {
+    for (const k in EQ) EQ[k].visible = false;
+    if (!h) return;
+    const rq = root.quaternion, lat = new V(1, 0, 0).applyQuaternion(rq), up = new V(0, 1, 0), backV = new V(0, 0, -1).applyQuaternion(rq);
+    const near = front ? 'Left' : 'Right', far = front ? 'Right' : 'Left';
+    const gR = grip(near), gL = grip(far);
+    if (h === 'bb') { const c = gR.clone().add(gL).multiplyScalar(.5); EQ.bar.position.copy(c); axis(EQ.bar, lat); EQ.bar.visible = true; return; }
+    if (h === 'dbc') { const c = gR.clone().add(gL).multiplyScalar(.5); EQ.dR.position.copy(c).addScaledVector(up, -4); axis(EQ.dR, up); EQ.dR.visible = true; return; }
+    if (h === 'kbc') { const c = gR.clone().add(gL).multiplyScalar(.5); EQ.kR.position.copy(c).addScaledVector(up, 3); orientKb(EQ.kR, up.clone().negate(), lat); EQ.kR.visible = true; return; }
+    const put = (s, kind, key) => {
+      const g = grip(s), el = wp(b(s + 'ForeArm')), fa = g.clone().sub(el).normalize(), o = EQ[key];
+      o.position.copy(g); o.visible = true;
+      if (kind === 'd') { axis(o, lat); return; }
+      // kettlebell: cuelga si el antebrazo va hacia abajo; si va hacia arriba, descansa detrás del antebrazo
+      const dn = fa.y > .35 ? backV.clone().addScaledVector(fa, -backV.dot(fa)).normalize() : up.clone().negate();
+      orientKb(o, dn, lat);
+    };
+    const kind = h[0] === 'd' ? 'd' : 'k', two = h.endsWith('2');
+    put(near, kind, kind + 'R'); if (two) put(far, kind, kind + 'L');
+  }
+
   let renderer = null, canvas = null;
   return {
     _fing(ax, ang) { FAX = ax; FANG = ang; },
@@ -188,13 +240,14 @@ export async function crear(base) {
       renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
     },
-    frame({ P, q, front, vb, rot = 0, mus, cBase, cMus, cJoint }) {
+    frame({ P, q, front, vb, rot = 0, mus, cBase, cMus, cJoint, h: eq = '' }) {
       if (!renderer) return;
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       const s = renderer.getSize(new THREE.Vector2()); if (s.x !== w || s.y !== h) renderer.setSize(w, h, false);
       const [x0, y0, vw, vh] = vb; camera.left = x0; camera.right = x0 + vw; camera.top = -y0; camera.bottom = -(y0 + vh); camera.updateProjectionMatrix();
       paint(mus, cBase, cMus, cJoint);
       pose(P, q, front, rot);
+      equipar(eq, front);
       renderer.render(scene, camera);
     },
   };

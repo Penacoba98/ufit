@@ -1784,6 +1784,7 @@ const drawFig=(ex,t,vest,layer)=>{
   const two=h==='db2'||h==='kb2';
   /* Con la persona 3D: el fondo (suelo y aparatos) va detrás y la trayectoria y las pesas delante */
   if(layer==='bg')return s;
+  if(layer==='tr')return trail(C,t);
   if(layer==='fg'){let o=trail(C,t);
     if(fr){if(h==='kbc'||h==='dbc')o+=equip(h,mid(F.W,F.W2));else if(h==='bb'){const a=ad(F.W2,[-1,0],16),b=ad(F.W,[1,0],16);o+=ln(a,b,'barL')+bx(a[0]-3,a[1]-15,7,30,'eq')+bx(b[0]-4,b[1]-15,7,30,'eq')}else if(h){o+=equip(h,F.W);if(two)o+=equip(h,F.W2)}}
     else{if(two)o+=equip(h,F.W2,1);if(h)o+=equip(h,pt.wr?ad(F.W,dv(q.fa+q.wr),8):F.W)}
@@ -1854,8 +1855,8 @@ const off3D=svg=>{const w=svg.parentNode;if(w&&w.classList.contains('f3')){w.cla
 const draw3D=(svg,a)=>{const C=prep(a.ex.a),pt=C.pt,q=poseAt(C,a.t),P=place(q,pt,C);
   if(!D3.drag&&Math.abs(D3.rot)>.002)D3.rot*=.94;else if(!D3.drag)D3.rot=0;
   const girado=Math.abs(D3.rot)>.08;
-  svg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'bg');a.fg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'fg');
-  const c=a.cols;D3.mod.frame({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),rot:D3.rot,mus:musOf(a.ex),cBase:c.cBase,cMus:c.cMus,cJoint:c.cJoint});
+  svg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'bg');a.fg.innerHTML=girado?'':drawFig(a.ex,a.t,a.vest,'tr');
+  const c=a.cols;D3.mod.frame({P,q,front:pt.v==='f',vb:C.vb.split(' ').map(Number),rot:D3.rot,mus:musOf(a.ex),cBase:c.cBase,cMus:c.cMus,cJoint:c.cJoint,h:a.ex.h});
 };
 const mount=(svg,ex,vest,auto=true)=>{
   const C=prep(ex.a);svg.setAttribute('viewBox',C.vb);
